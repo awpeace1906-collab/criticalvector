@@ -14,7 +14,7 @@
     size: letter;
     margin: 0.55in 0.55in 0.65in 0.55in;
     @bottom-center {
-        content: "The Critical Vector  |  EM Clinical Documentation Binder v2";
+        content: "The Critical Vector  |  EM Clinical Documentation Binder v2.1";
         font-family: 'Syne', sans-serif;
         font-size: 7.5pt;
         color: #8a9ab5;
@@ -44,6 +44,7 @@ h2 { bookmark-level: 2; bookmark-label: content(); }
 h3 { bookmark-level: 3; bookmark-label: content(); }
 
 .cover {
+    page: cover;
     background: #0a0e14;
     color: #e8edf5;
     width: 8.5in;
@@ -209,6 +210,25 @@ p { orphans: 3; widows: 3; }
     @media (max-width: 600px) { .noindex-badge { font-size: 7.6pt; padding: 6px 10px; } }
 }
 @media print { .noindex-badge { display: none; } }
+
+/* ---------- NIHSS calculator (screen only; print shows the blank template) ---------- */
+.print-only { display: none; }
+.nihss-calc { margin: 8px 0 4px 0; font-family: 'Syne', sans-serif; font-size: 9pt; }
+.nihss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.nihss-grid label { display: flex; flex-direction: column; gap: 2px; }
+.nihss-grid label span { color: #4a5670; font-weight: 600; }
+.nihss-calc select, .nihss-calc textarea, .nihss-calc button {
+    font: inherit; border: 1px solid var(--hue-border); border-radius: 6px; padding: 5px 7px; background: #fff; color: #0f1923;
+}
+.nihss-out { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hue-border); }
+.nihss-total { font-size: 12pt; color: var(--hue-dark); margin-bottom: 6px; }
+.nihss-total b { font-size: 16pt; }
+.nihss-total span { font-size: 9pt; background: var(--hue-tint); border: 1px solid var(--hue-border); border-radius: 4px; padding: 1px 6px; }
+.nihss-modes { margin-bottom: 6px; color: #4a5670; }
+.nihss-calc textarea { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; resize: vertical; }
+.nihss-calc button { cursor: pointer; background: var(--hue-tint); color: var(--hue-dark); font-weight: 700; margin-top: 4px; }
+@media (max-width: 600px) { .nihss-grid { grid-template-columns: 1fr; } }
+@media print { .nihss-calc { display: none; } .print-only { display: block; } }
 </style>
 </head>
 <body>
@@ -231,6 +251,7 @@ p { orphans: 3; widows: 3; }
     <strong>Andrew Peace, OMS-IV</strong> &nbsp;|&nbsp; Burrell College School of Osteopathic Medicine &nbsp;|&nbsp; Compiled July 2026<br>
     Sources adapted from institutional SmartPhrases, procedure note templates, and this binder's own ED chart series.
     <div class="rev">v2 - rebuilt for plain-text EMR paste-in (no bullet glyphs), ROS Short added, Procedure Library expanded.</div>
+    <div class="rev">v2.1 (Nov 2026) - Normal PE and Chest Pain discharge updated; NIHSS calculator (Epic + Cerner), PECARN head trauma MDM, survey-format Trauma PE, syncope and trauma MDM add-ons, disposition lines, and a 16-item quick-discharge set added.</div>
   </div>
 </div>
 
@@ -284,6 +305,7 @@ p { orphans: 3; widows: 3; }
 <a class="toc-link" href="#s04-6"><div class="toc-row2"><span>Neurologic, Toxicologic &amp; Substance Use</span></div></a>
 <a class="toc-link" href="#s04-7"><div class="toc-row2"><span>OB-GYN, ID &amp; Sexual Health</span></div></a>
 <a class="toc-link" href="#s04-8"><div class="toc-row2"><span>Patient Education &amp; Medication Counseling</span></div></a>
+<a class="toc-link" href="#s04-9"><div class="toc-row2"><span>ED Quick-Discharge SmartPhrases</span></div></a>
 </div>
 <div class="c-red">
 <a class="toc-link" href="#s05"><div class="toc-row1"><span class="toc-num">05</span><span class="toc-title">Pronouncement of Death</span></div></a>
@@ -438,6 +460,22 @@ p { orphans: 3; widows: 3; }
 <p>Time last known well: [ ] - Time of arrival/exam: [ ] - drives tPA/thrombectomy eligibility.</p>
 </div>
 <div class="card ">
+<span class="tag">Neuro - NIHSS Calc</span>
+<h4>NIHSS Calculator (Epic &amp; Cerner Note Text)</h4>
+<p>Screen version: pick each item below and the total, severity band, and note text build themselves. Copy the Epic or Cerner version straight into the chart.</p>
+<p class="print-only">Print version: score each item, total out of 42, then use the Epic (***) or Cerner (_) text in Section 06.</p>
+<div class="nihss-calc" id="nihss-calc">
+<div class="nihss-grid"><label><span>1a. Level of consciousness</span><select data-item="1a" data-name="Level of consciousness"><option value="0">0 - Alert</option><option value="1">1 - Not alert, arousable to minor stimulation</option><option value="2">2 - Not alert, requires repeated/painful stimulation</option><option value="3">3 - Unresponsive / reflex responses only</option></select></label><label><span>1b. LOC questions (month, age)</span><select data-item="1b" data-name="LOC questions (month, age)"><option value="0">0 - Answers both correctly</option><option value="1">1 - Answers one correctly</option><option value="2">2 - Answers neither correctly</option></select></label><label><span>1c. LOC commands (blink eyes, squeeze hands)</span><select data-item="1c" data-name="LOC commands (blink eyes, squeeze hands)"><option value="0">0 - Performs both</option><option value="1">1 - Performs one</option><option value="2">2 - Performs neither</option></select></label><label><span>2. Best gaze (horizontal EOM)</span><select data-item="2" data-name="Best gaze (horizontal EOM)"><option value="0">0 - Normal</option><option value="1">1 - Partial gaze palsy</option><option value="2">2 - Forced deviation / total paresis</option></select></label><label><span>3. Visual fields</span><select data-item="3" data-name="Visual fields"><option value="0">0 - No visual loss</option><option value="1">1 - Partial hemianopia</option><option value="2">2 - Complete hemianopia</option><option value="3">3 - Bilateral hemianopia / blind</option></select></label><label><span>4. Facial palsy</span><select data-item="4" data-name="Facial palsy"><option value="0">0 - Normal</option><option value="1">1 - Minor paralysis</option><option value="2">2 - Partial paralysis</option><option value="3">3 - Complete paralysis</option></select></label><label><span>5a. Motor arm, left</span><select data-item="5a" data-name="Motor arm, left"><option value="0">0 - No drift</option><option value="1">1 - Drift</option><option value="2">2 - Some effort against gravity</option><option value="3">3 - No effort against gravity</option><option value="4">4 - No movement</option></select></label><label><span>5b. Motor arm, right</span><select data-item="5b" data-name="Motor arm, right"><option value="0">0 - No drift</option><option value="1">1 - Drift</option><option value="2">2 - Some effort against gravity</option><option value="3">3 - No effort against gravity</option><option value="4">4 - No movement</option></select></label><label><span>6a. Motor leg, left</span><select data-item="6a" data-name="Motor leg, left"><option value="0">0 - No drift</option><option value="1">1 - Drift</option><option value="2">2 - Some effort against gravity</option><option value="3">3 - No effort against gravity</option><option value="4">4 - No movement</option></select></label><label><span>6b. Motor leg, right</span><select data-item="6b" data-name="Motor leg, right"><option value="0">0 - No drift</option><option value="1">1 - Drift</option><option value="2">2 - Some effort against gravity</option><option value="3">3 - No effort against gravity</option><option value="4">4 - No movement</option></select></label><label><span>7. Limb ataxia</span><select data-item="7" data-name="Limb ataxia"><option value="0">0 - Absent</option><option value="1">1 - Present in one limb</option><option value="2">2 - Present in two limbs</option></select></label><label><span>8. Sensory</span><select data-item="8" data-name="Sensory"><option value="0">0 - Normal</option><option value="1">1 - Mild-moderate loss</option><option value="2">2 - Severe or total loss</option></select></label><label><span>9. Best language / aphasia</span><select data-item="9" data-name="Best language / aphasia"><option value="0">0 - No aphasia</option><option value="1">1 - Mild-moderate aphasia</option><option value="2">2 - Severe aphasia</option><option value="3">3 - Mute / global aphasia</option></select></label><label><span>10. Dysarthria</span><select data-item="10" data-name="Dysarthria"><option value="0">0 - Normal</option><option value="1">1 - Mild-moderate</option><option value="2">2 - Severe</option></select></label><label><span>11. Extinction / inattention</span><select data-item="11" data-name="Extinction / inattention"><option value="0">0 - No abnormality</option><option value="1">1 - Inattention in one modality</option><option value="2">2 - Profound hemi-inattention / more than one modality</option></select></label></div>
+<div class="nihss-out">
+<div class="nihss-total">NIHSS <b id="nihss-total">0</b> / 42 &nbsp;<span id="nihss-band">no stroke symptoms</span></div>
+<div class="nihss-modes"><label><input type="radio" name="nihss-emr" value="epic" checked> Epic (*** / SmartPhrase)</label> <label><input type="radio" name="nihss-emr" value="cerner"> Cerner (_ / Auto Text)</label></div>
+<textarea id="nihss-text" readonly rows="9"></textarea>
+<button type="button" id="nihss-copy">Copy note text</button> <button type="button" id="nihss-reset">Reset</button>
+</div>
+</div>
+<p class="note">Added Nov 2026. Severity bands: 0 = no stroke symptoms; 1-4 = minor; 5-15 = moderate; 16-20 = moderate-severe; 21-42 = severe. UN (untestable, e.g. amputation or joint fusion) scores 0 for motor and ataxia items; document the reason. True auto-summing inside the EMR needs the local NIHSS flowsheet or PowerForm; this text is for the note.</p>
+</div>
+<div class="card ">
 <span class="tag">PE - Trauma - ATLS</span>
 <h4>PE - Trauma (ATLS Primary + Secondary Survey)</h4>
 <p>Airway: Patent, speaking full sentences, no stridor. C-spine immobilized.</p>
@@ -496,6 +534,17 @@ p { orphans: 3; widows: 3; }
 <p class="line">- Intermediate risk (CT vs. observation, shared decision-making): any history of LOC, history of vomiting, severe mechanism, severe headache.</p>
 <p>If none of the above present in either age group: CT not recommended - very low risk of clinically important traumatic brain injury.</p>
 <p class="note">Rule applies only to GCS 14-15; unlike the Canadian CT Head Rule, PECARN explicitly supports an observation period (typically 4-6 hours) as an alternative to immediate CT for intermediate-risk patients rather than treating intermediate risk as an automatic imaging trigger.</p>
+</div>
+<div class="card ">
+<span class="tag">CDR - Head Injury MDM</span>
+<h4>ED Head Trauma MDM (PECARN Negative, No Imaging)</h4>
+<p>Upon initial presentation, airway, breathing, and circulation were found to be intact, and no emergent interventions were necessary. Initial vital signs were within normal limits. Following the history and physical examination, the following differential was considered:</p>
+<p>Differential diagnoses: Most likely diagnoses include concussion, contusion, seizure. However, would not want to miss: basilar skull fracture, epidural hemorrhage, subdural hemorrhage, SNAT.</p>
+<p>ED course: PECARN negative (normal mental status, no vomiting, no loss of consciousness, non-severe mechanism of injury, no signs of basilar skull fracture on physical exam, and no severe headache). Therefore, decision was made not to image.</p>
+<p>Re-examination / re-evaluation: On reassessment, the patient was clinically stable and had no new concerning findings on physical examination. I discussed physical exam findings with the caregiver. At this point, diagnosis of [minor head injury / head laceration] was most likely, and the patient was deemed appropriate for discharge home. Return to ED immediately if altered mental status, intractable vomiting, seizures, or loss of consciousness. This was discussed with the caregiver, who was in agreement and verbalized understanding.</p>
+<p>The Emergency Department attending physician was actively involved in all aspects of the patient's emergency department interaction.</p>
+<p>Swap for age &lt; 2 years: PECARN negative (normal mental status, no scalp hematoma or frontal scalp hematoma only, no loss of consciousness, non-severe mechanism of injury, no palpable skull fracture, acting normally per caregiver).</p>
+<p class="note">Added Nov 2026. SNAT = suspected non-accidental trauma. The ED course line above is the age &gt;= 2 years criteria set; use the swap line for children under 2.</p>
 </div>
 <h2 class="subhead" id="s01-5">Clinical Decision Tools - Chest Pain &amp; PE/DVT</h2>
 <div class="card ">
@@ -862,6 +911,18 @@ p { orphans: 3; widows: 3; }
 <p>Overall, presentation is consistent with [ ]. Findings and diagnosis were discussed with the patient. The patient was determined to be appropriate for [outpatient management / admission / observation]. The patient is in agreement with the plan. All questions answered. [No prescriptions were needed. / Prescriptions given: ( ).] Discussed need to follow up on any pending diagnostic results. Discharged with instructions for supportive care, outpatient follow-up, and ED return precautions.</p>
 <p class="note">This note is deliberately organized around the three 2023 MDM elements (problems, data, risk) so each section maps directly to a billing element rather than reading as generic narrative - see the MDM & Billing Level Reference table in Section 2 for how these elements translate to a code level.</p>
 </div>
+<div class="card ">
+<span class="tag">Chart - MDM Add-On</span>
+<h4>MDM Add-On: Syncope EKG High-Risk Features Absent</h4>
+<p>The patient's EKG did not show any high-risk features of syncope, including ischemia/infarction, WPW, QT prolongation, heart block, HOCM, ARVD, or Brugada syndrome.</p>
+<p class="note">Added Nov 2026. Drops into the MDM after the Syncope EKG Read in Section 02; pairs with the San Francisco Syncope Rule card.</p>
+</div>
+<div class="card ">
+<span class="tag">Chart - MDM Add-On</span>
+<h4>Trauma Differential</h4>
+<p>Differential diagnoses considered: intracranial hemorrhage, cranial fracture, facial fracture, intra-abdominal injury, retroperitoneal hemorrhage, pneumothorax/hemothorax, cardiac contusion, spine fracture/dislocation or spinal cord injury, ligamentous injury, extremity contusion/abrasion/fracture/dislocation, laceration/abrasion, concussion, hollow viscus injury, solid organ injury.</p>
+<p class="note">Added Nov 2026. Paste into the differential section of the ED MDM Note; trim to what the mechanism supports.</p>
+</div>
 <h2 class="subhead" id="s01-9">Procedure Note (Generic Template)</h2>
 <div class="card ">
 <span class="tag">Chart - Procedure</span>
@@ -891,6 +952,18 @@ p { orphans: 3; widows: 3; }
 <h4>Handoff Documentation (For Chart, "Plan" Section)</h4>
 <p>Patient's care was signed out to Dr. [Name] at [time] due to end of shift. At time of handoff, patient was [stable / awaiting results / pending disposition], with the following pending: [brief list]. Receiving physician was updated on history, working diagnosis, and pending action items, and assumed care of the patient at this time.</p>
 <p class="note">Shorter version: Care transferred to Dr. [Name] at [time] at change of shift. Patient [stable/pending workup], full verbal sign-out given including pending studies and contingency plan. Receiving physician accepted care.</p>
+</div>
+<div class="card ">
+<span class="tag">Chart - Disposition</span>
+<h4>Disposition: Discharge</h4>
+<p>The patient was discharged in stable condition with strict return precautions.</p>
+<p class="note">Added Nov 2026.</p>
+</div>
+<div class="card ">
+<span class="tag">Chart - Disposition</span>
+<h4>Disposition: Handoff</h4>
+<p>The patient was handed off to the incoming provider in stable condition. Please refer to their documentation regarding the continuation of their clinical course.</p>
+<p class="note">Added Nov 2026. Short end-of-note line; the fuller sign-out language is in Handoff Documentation above.</p>
 </div>
 <div class="card ">
 <span class="tag">Handout - Patient-Facing</span>
@@ -995,13 +1068,19 @@ p { orphans: 3; widows: 3; }
 <div class="card ">
 <span class="tag">Complete PE</span>
 <h4>Normal PE (Complete)</h4>
-<p>GEN: NAD, well appearing, appears stated age - HEAD: Normocephalic</p>
-<p>EYES: No conjunctival injection, pupils equal - ENT: Normal external inspection, grossly normal hearing, moist mucous membranes</p>
-<p>NECK: Normal appearance</p>
-<p>CV: RRR, no murmur/rub/gallop, 2+ peripheral pulses - RESP: Unlabored, equal chest rise, no adventitious sounds</p>
-<p>ABD: Soft, no TTP, no guarding - SKIN: Warm, dry, no lesions in areas examined</p>
-<p>MSK: Stable gait, no obvious deformities - NEURO: CN II-XII grossly intact, no focal deficits</p>
+<p>GEN: Well appearing, appears stated age, no acute distress</p>
+<p>HEAD: Atraumatic, normocephalic</p>
+<p>EYES: No conjunctival injection, pupils equal</p>
+<p>ENT: Normal external inspection, grossly normal hearing, moist mucous membranes</p>
+<p>NECK: Supple, no JVD, no tracheal deviation</p>
+<p>CV: RRR, no murmur/rub/gallop, 2+ peripheral pulses</p>
+<p>RESP: Unlabored, equal chest rise, sounds clear and equal bilaterally</p>
+<p>ABD: Soft, no TTP, no guarding</p>
+<p>SKIN: Warm, dry, no lesions in areas examined</p>
+<p>MSK: Stable gait, no obvious deformities</p>
+<p>NEURO: Alert and oriented x3, CN II-XII grossly intact, no focal deficits</p>
 <p>PSYCH: Normal mood and affect, intact judgment</p>
+<p class="note">Updated Nov 2026. One system per line; neck now documents JVD and tracheal position, lungs document clear and equal breath sounds, neuro adds orientation.</p>
 </div>
 <div class="card ">
 <span class="tag">Limited Contact</span>
@@ -1033,6 +1112,25 @@ p { orphans: 3; widows: 3; }
 <p>Extremities: No cyanosis, no edema. 2+ [ ] pulses, cap refill &lt; 2 seconds.</p>
 <p>Neuro: CN II-XII grossly intact. Good gluteal tone. 5/5 strength all myotomes bilaterally. Sensation intact to light touch, all dermatomes. No paresthesias. 2/4 patellar and triceps DTRs. No focal deficits.</p>
 <p>Psych: Calm, appropriate. Skin: Warm, dry, no cuts or lesions.</p>
+</div>
+<div class="card ">
+<span class="tag">Trauma - Survey</span>
+<h4>Trauma PE (Primary / Secondary Survey Format)</h4>
+<p>Primary Survey: Airway, breathing, and circulation intact.</p>
+<p>Secondary Survey:</p>
+<p>HENT: Face and head atraumatic. No Battle sign, no hemotympanum bilaterally, TMs clear bilaterally. No broken teeth. No midface instability. No malocclusion. No septal hematoma.</p>
+<p>Eyes: PERRL, EOMI.</p>
+<p>Neck: Trachea midline. No midline cervical spine TTP. No palpable step-offs. No bilateral paraspinous muscle TTP.</p>
+<p>Chest: No chest wall tenderness to palpation, overlying skin changes, or crepitus.</p>
+<p>Cardiovascular: Normal rate, regular rhythm. Strong and symmetric distal pulses.</p>
+<p>Pulmonary: CTAB. Symmetric breath sounds and chest rise.</p>
+<p>Abdomen: No abrasions. Soft, nontender, nondistended. No guarding or rebound tenderness.</p>
+<p>Pelvis: Stable to anteroposterior and lateral compression. No pelvic tenderness to palpation.</p>
+<p>Back: No thoracic or lumbar midline spine tenderness to palpation. No palpable step-offs. No gross blood or lesions.</p>
+<p>Arms: No signs of trauma. No ecchymosis, abrasion, laceration, or deformity.</p>
+<p>Legs: No signs of trauma. No ecchymosis, abrasion, laceration, or deformity.</p>
+<p>Neuro: GCS 15 (E4V5M6). Moving all extremities symmetrically and spontaneously. CN II-XII grossly intact. Grip strength 5/5 bilaterally. Dorsiflexion/plantarflexion strength 5/5 bilaterally. Extremity sensation grossly intact.</p>
+<p class="note">Added Nov 2026. Alternative to the full template above, ordered the way the primary and secondary survey are actually performed. Pair with the Trauma Differential in Assessment / Plan and MDM.</p>
 </div>
 <div class="card ">
 <span class="tag">GU - Normal</span>
@@ -2545,8 +2643,10 @@ p { orphans: 3; widows: 3; }
 <h2 class="subhead" id="s04-2">Cardiopulmonary &amp; General Medical</h2>
 <div class="card ">
 <h4>Chest Pain</h4>
-<p>You have been seen in the emergency department for chest pain. Determining the exact cause for all patients with chest pain is extremely difficult in the ED. Our primary focus is to rule out immediate life-threatening disease. If this cannot be fully determined here, the definitive diagnosis is sometimes made over time, and may require specialists such as cardiologists, pulmonologists, gastroenterologists, or surgeons. Often a primary care physician can determine the cause by following symptoms over time.</p>
+<p>You have been seen in the emergency department for chest pain. Our primary focus is to rule out immediate life-threatening disease, and your evaluation has shown no signs of medical conditions requiring emergent intervention at this time. Determining the exact cause for all patients with chest pain is extremely difficult in the ED. If the cause cannot be fully determined here, the definitive diagnosis is sometimes made over time, and may require specialists such as cardiologists, pulmonologists, gastroenterologists, or surgeons. Often a primary care physician can determine the cause by following symptoms over time.</p>
 <p>Return immediately for: fever &gt; 101&deg;F, vomiting, shortness of breath, leg swelling, passing out, dizziness/lightheadedness, racing or pounding heart, worsening symptoms, pain with exertion, pain radiating to the arms/neck/jaw/back, chest pain with sweating, or any other concern.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Updated Nov 2026. Now tells the patient the workup was reassuring before explaining why the cause may stay undetermined.</p>
 </div>
 <div class="card ">
 <h4>Chest Pain, Discharge Against Medical Advice</h4>
@@ -2984,6 +3084,142 @@ p { orphans: 3; widows: 3; }
 <h4>Universal Discharge Statement</h4>
 <p>Patient received written and verbal instructions to do the following at home: [ ]</p>
 </div>
+<h2 class="subhead" id="s04-9">ED Quick-Discharge SmartPhrases</h2>
+<div class="callout">Added Nov 2026. A matched set of short, complaint-specific discharge SmartPhrases, each ending with the same thank-you line. Several overlap with longer handouts earlier in this section (back pain, URI, ear pain, laceration); use these when you want the shorter version. Brackets are per-case fills.</div>
+<div class="card ">
+<h4>Back Pain (Short)</h4>
+<p>You were evaluated in the Emergency Department today for your back pain. Your evaluation did not show signs of medical conditions requiring emergent intervention at this time.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p>Follow up with your family doctor if not improving; ask about a physical therapy referral.</p>
+<p>Return for: worsening pain, new pain radiating down the legs, weakness/numbness/tingling in the legs, difficulty urinating, loss of bowel control, fever, or any other new symptom.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Shorter alternative to the Back Pain handout in MSK, Trauma &amp; Wound Care.</p>
+</div>
+<div class="card ">
+<h4>Alcohol Intoxication</h4>
+<p>You have been evaluated in the Emergency Department today for alcohol intoxication. You have been observed in the Emergency Department and are now able to walk on your own and are tolerating fluids/food.</p>
+<p>Please follow up with your primary care physician.</p>
+<p>Return to the Emergency Department if you experience shaking, seizures, palpitations, inability to keep down fluids, worsening or uncontrolled pain, confusion, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+</div>
+<div class="card ">
+<h4>Allergic Reaction</h4>
+<p>You have been evaluated in the Emergency Department today for an allergic reaction. You have been given medications to control your symptoms. You have been observed for several hours in the Emergency Department and you are stable for discharge at this time. You can take Benadryl and Pepcid, which are available over the counter, to help control your symptoms at home.</p>
+<p>[You have also been given a prescription for steroids; please take them as directed.]</p>
+<p>Please schedule an appointment with your primary care physician for follow up.</p>
+<p>Return to the Emergency Department if you experience rashes, difficulty breathing or swallowing, lip/mouth/tongue swelling, vomiting, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Delete the bracketed steroid line if none prescribed. For anaphylaxis with an epinephrine prescription, add Anaphylaxis Precautions.</p>
+</div>
+<div class="card ">
+<h4>Cellulitis</h4>
+<p>You have been evaluated in the Emergency Department today for a skin infection. If the area of inflammation was outlined today in the ER, please return to the ER immediately if the area of redness increases beyond that border. Please take your prescribed antibiotics as directed for the full course of the medication.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p>Please schedule an appointment for follow up with your primary care physician as soon as possible.</p>
+<p>Return to the Emergency Department if you experience recurrent vomiting, fevers greater than 100.4&deg;F, increase in area of redness, warmth around the area, foul-smelling discharge from the area, increased tenderness around the area, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+</div>
+<div class="card ">
+<h4>Ear Infection</h4>
+<p>You were evaluated in the Emergency Department today for ear pain. Your evaluation suggests your pain is due to an ear infection.</p>
+<p>Please take your prescribed antibiotics or use your antibiotic drops as directed for the full course of the medication.</p>
+<p>Please use over-the-counter Debrox drops to help clean wax out of your ears. As discussed, please do not use cotton swabs in your ears.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience hearing loss, discharge from your ear, headaches, fevers, recurrent vomiting, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Covers otitis media or externa (oral antibiotics or drops). Skip the Debrox line if the TM is perforated or not visualized.</p>
+</div>
+<div class="card ">
+<h4>General Discharge Template</h4>
+<p>You were seen in the emergency department for [ ].</p>
+<p>Even though all of your blood work and imaging today were reassuring that nothing serious or life-threatening was causing your symptoms, and we felt you could safely go home, sometimes things change over time that may suggest a different (even serious) diagnosis. See your doctor, call 911, or return to the emergency department if you are feeling worse, or if:</p>
+<p class="line">- You develop severe vomiting and are unable to keep down your medications or fluids</p>
+<p class="line">- You have fevers of 100.4&deg;F or higher</p>
+<p class="line">- You have ANY severe, sudden-onset, or otherwise concerning symptoms</p>
+<p>Please schedule an appointment with your primary care provider in the next 3-5 days, even if you feel better, to update them on your ER visit and to review your medications.</p>
+<p>Thank you for choosing us for your care, and I hope you feel better.</p>
+<p class="note">Catch-all when no complaint-specific handout fits.</p>
+</div>
+<div class="card ">
+<h4>Head Injury (CT Negative)</h4>
+<p>You have been evaluated in the Emergency Department today for your head injury. Your CT scan did not show signs of bleeds or fractures in your head.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen.</p>
+<p>Please schedule an appointment for follow up with your primary care physician as soon as possible.</p>
+<p>Return to the Emergency Department if you experience worsening or uncontrolled pain, vision changes, recurrent vomiting, difficulty with normal activities, abnormal behavior, difficulty walking, numbness, weakness, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Pair with the Concussion handout when concussive symptoms are present.</p>
+</div>
+<div class="card ">
+<h4>Hemorrhoids</h4>
+<p>You have been evaluated in the Emergency Department today for your rectal pain. Your evaluation has revealed that your symptoms are due to hemorrhoids. You can apply hemorrhoid cream, which is available over the counter, and do sitz baths to soothe the area. Stay well hydrated, eat a high-fiber diet, and take stool softeners; you should not strain on the toilet.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience worsening bleeding, feel lightheaded, have shortness of breath, have headache, feel weak, have fever, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Non-thrombosed / no procedure. After excision of a thrombosed hemorrhoid, use Hemorrhoid, Thrombosed (Post-Drainage).</p>
+</div>
+<div class="card ">
+<h4>Laceration (Sutured)</h4>
+<p>You have been evaluated in the Emergency Department today for a laceration to your [ ]. Your laceration was repaired in the ED with sutures. Please keep the area surrounding the laceration clean and dry. Please keep the area out of the sunlight for the next 6 months to help prevent scarring. You should have the sutures removed in 7-10 days by your primary care physician, or at your local urgent care or ER. If you develop redness or swelling at the site of your laceration, please come back to the ER for a wound check.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p>Please follow up with your primary care physician in 7-10 days for suture removal. You can also return to the ER or another urgent care facility for this service.</p>
+<p>Return to the Emergency Department if you experience discharge from your laceration, redness around your laceration, warmth around your laceration, fever of 100.4&deg;F or higher, vomiting, numbness, tingling, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Adjust the 7-10 day removal window by site (face 3-5 days, scalp 7-10, extremity/joint 10-14).</p>
+</div>
+<div class="card ">
+<h4>Ibuprofen / Acetaminophen Alternating Instructions</h4>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p class="note">Stand-alone block to append to any handout. Check renal function, GI bleed risk, anticoagulation, and pregnancy before recommending ibuprofen.</p>
+</div>
+<div class="card ">
+<h4>Rash</h4>
+<p>You were evaluated in the Emergency Department today for a rash. Your evaluation suggests your symptoms are most likely due to [ ].</p>
+<p>Please follow up with your primary care physician within 2-3 days.</p>
+<p>Return to the Emergency Department if you experience worsening or spreading rash, worsening or uncontrolled pain, fevers 100.4&deg;F or greater, recurrent vomiting, shortness of breath, discharge from your rash, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+</div>
+<div class="card ">
+<h4>Shortness of Breath (Improved with Albuterol/Steroids)</h4>
+<p>You were evaluated in the Emergency Department today for shortness of breath. Your symptoms improved with albuterol and steroids, and your evaluation did not show evidence of medical conditions requiring emergent intervention at this time. [You have been given a prescription for steroids; please take them as directed.]</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience worsening shortness of breath, chest pain, headache, lightheadedness, a fever of 100.4&deg;F or higher, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Asthma/COPD exacerbation that responded in the ED. Delete the bracketed steroid line if none prescribed.</p>
+</div>
+<div class="card ">
+<h4>STI (Presumptive GC/CT Treatment)</h4>
+<p>You have been evaluated in the Emergency Department today for your [ ]. You were tested today for gonorrhea and chlamydia and the results are still pending; you have been given treatment for these infections presumptively anyway. You will receive a phone call in about 3 days if the results are positive. You should follow up with your primary care provider for further STI testing. Please refrain from sexual contact until you are done with the course of antibiotics to prevent spread.</p>
+<p>Please take your prescribed antibiotics for the full course of the medication as directed.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience fevers 100.4&deg;F or greater, worsening or uncontrolled pain, rashes, sores, vomiting, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Add partner-notification and barrier-protection counseling from Sexually Transmitted Infection (General) as needed.</p>
+</div>
+<div class="card ">
+<h4>Upper Respiratory Infection (Short)</h4>
+<p>You were evaluated in the Emergency Department today for your congestion and cough. Your evaluation suggests that your symptoms are most likely due to a viral illness, which will improve on its own with rest and fluids.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for fever. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p>Please schedule an appointment for follow up with your primary care physician this week.</p>
+<p>Return to the Emergency Department if you experience worsening cough, fever 100.4&deg;F or greater not controlled by Tylenol or ibuprofen, recurrent vomiting, chest pain, shortness of breath, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Shorter alternative to Upper Respiratory Infection (Adult) in ENT, Dental &amp; Eye.</p>
+</div>
+<div class="card ">
+<h4>Urinary Tract Infection</h4>
+<p>You have been evaluated in the Emergency Department today for your urinary symptoms. Your evaluation, including urinalysis, suggests that your symptoms are due to a urinary tract infection. Please take your prescribed antibiotics for the full course of the medication as directed.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience fevers 100.4&deg;F or greater, worsening or uncontrolled pain, vomiting, flank pain, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Cystitis. For upper-tract infection use Pyelonephritis.</p>
+</div>
+<div class="card ">
+<h4>Nausea / Vomiting (Viral)</h4>
+<p>You have been evaluated in the Emergency Department today for your nausea and vomiting. Your evaluation suggests that your symptoms are most likely due to a viral infection, which will improve on its own with rest and fluids.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Remember to drink plenty of fluids at home.</p>
+<p>Return to the Emergency Department if you experience worsening or uncontrolled pain, inability to tolerate fluids by mouth, difficulty breathing, fevers 100.4&deg;F or greater, recurrent vomiting, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+</div>
 </div>
 <div class="chapter c-red" id="s05">
 <span class="chapter-num">05</span>
@@ -3161,6 +3397,50 @@ p { orphans: 3; widows: 3; }
 <p>Time last known well: *** - Time of arrival/exam: *** - drives tPA/thrombectomy eligibility.</p>
 </div>
 <div class="card ">
+<span class="tag">.nihss_calc</span>
+<h4>NIHSS Calculated (Epic)</h4>
+<p>NIH Stroke Scale calculated based upon:</p>
+<p>1a. Level of consciousness: ***</p>
+<p>1b. LOC questions (month, age): ***</p>
+<p>1c. LOC commands (blink eyes, squeeze hands): ***</p>
+<p>2. Best gaze (horizontal EOM): ***</p>
+<p>3. Visual fields: ***</p>
+<p>4. Facial palsy: ***</p>
+<p>5a. Motor arm, left: ***</p>
+<p>5b. Motor arm, right: ***</p>
+<p>6a. Motor leg, left: ***</p>
+<p>6b. Motor leg, right: ***</p>
+<p>7. Limb ataxia: ***</p>
+<p>8. Sensory: ***</p>
+<p>9. Best language / aphasia: ***</p>
+<p>10. Dysarthria: ***</p>
+<p>11. Extinction / inattention: ***</p>
+<p>Total NIHSS: *** / 42. This indicates *** stroke severity. Each point increase is associated with increased likelihood of debilitating symptoms such as requiring rehabilitation, long-term nursing care, and decreased functional independence.</p>
+<p class="note">Added Nov 2026. Each *** is an F2 stop. If your build has an NIHSS flowsheet, a flowsheet SmartLink can pull the total instead of typing it. Severity: 0 = no stroke symptoms; 1-4 = minor; 5-15 = moderate; 16-20 = moderate-severe; 21-42 = severe.</p>
+</div>
+<div class="card ">
+<span class="tag">Cerner Auto Text</span>
+<h4>NIHSS Calculated (Cerner Auto Text)</h4>
+<p>NIH Stroke Scale calculated based upon:</p>
+<p>1a. Level of consciousness: _</p>
+<p>1b. LOC questions (month, age): _</p>
+<p>1c. LOC commands (blink eyes, squeeze hands): _</p>
+<p>2. Best gaze (horizontal EOM): _</p>
+<p>3. Visual fields: _</p>
+<p>4. Facial palsy: _</p>
+<p>5a. Motor arm, left: _</p>
+<p>5b. Motor arm, right: _</p>
+<p>6a. Motor leg, left: _</p>
+<p>6b. Motor leg, right: _</p>
+<p>7. Limb ataxia: _</p>
+<p>8. Sensory: _</p>
+<p>9. Best language / aphasia: _</p>
+<p>10. Dysarthria: _</p>
+<p>11. Extinction / inattention: _</p>
+<p>Total NIHSS: _ / 42. This indicates _ stroke severity. Each point increase is associated with increased likelihood of debilitating symptoms such as requiring rehabilitation, long-term nursing care, and decreased functional independence.</p>
+<p class="note">Added Nov 2026. Each _ is an F3 stop in PowerChart Auto Text. Save under a shared name such as /nihss_calc. Severity: 0 = no stroke symptoms; 1-4 = minor; 5-15 = moderate; 16-20 = moderate-severe; 21-42 = severe.</p>
+</div>
+<div class="card ">
 <span class="tag">.pe_trauma</span>
 <h4>PE - Trauma (ATLS Primary + Secondary Survey)</h4>
 <p>Airway: Patent, speaking full sentences, no stridor. C-spine immobilized.</p>
@@ -3219,6 +3499,17 @@ p { orphans: 3; widows: 3; }
 <p class="line">- Intermediate risk (CT vs. observation, shared decision-making): any history of LOC, history of vomiting, severe mechanism, severe headache.</p>
 <p>If none of the above present in either age group: CT not recommended - very low risk of clinically important traumatic brain injury.</p>
 <p class="note">Rule applies only to GCS 14-15; unlike the Canadian CT Head Rule, PECARN explicitly supports an observation period (typically 4-6 hours) as an alternative to immediate CT for intermediate-risk patients rather than treating intermediate risk as an automatic imaging trigger.</p>
+</div>
+<div class="card ">
+<span class="tag">.pecarn_mdm</span>
+<h4>ED Head Trauma MDM (PECARN Negative, No Imaging)</h4>
+<p>Upon initial presentation, airway, breathing, and circulation were found to be intact, and no emergent interventions were necessary. Initial vital signs were within normal limits. Following the history and physical examination, the following differential was considered:</p>
+<p>Differential diagnoses: Most likely diagnoses include concussion, contusion, seizure. However, would not want to miss: basilar skull fracture, epidural hemorrhage, subdural hemorrhage, SNAT.</p>
+<p>ED course: PECARN negative (normal mental status, no vomiting, no loss of consciousness, non-severe mechanism of injury, no signs of basilar skull fracture on physical exam, and no severe headache). Therefore, decision was made not to image.</p>
+<p>Re-examination / re-evaluation: On reassessment, the patient was clinically stable and had no new concerning findings on physical examination. I discussed physical exam findings with the caregiver. At this point, diagnosis of [minor head injury / head laceration] was most likely, and the patient was deemed appropriate for discharge home. Return to ED immediately if altered mental status, intractable vomiting, seizures, or loss of consciousness. This was discussed with the caregiver, who was in agreement and verbalized understanding.</p>
+<p>The Emergency Department attending physician was actively involved in all aspects of the patient's emergency department interaction.</p>
+<p>Swap for age &lt; 2 years: PECARN negative (normal mental status, no scalp hematoma or frontal scalp hematoma only, no loss of consciousness, non-severe mechanism of injury, no palpable skull fracture, acting normally per caregiver).</p>
+<p class="note">Added Nov 2026. SNAT = suspected non-accidental trauma. The ED course line above is the age &gt;= 2 years criteria set; use the swap line for children under 2.</p>
 </div>
 <h3 class="subsubhead">Clinical Decision Tools - Chest Pain &amp; PE/DVT</h3>
 <div class="card ">
@@ -3442,6 +3733,18 @@ p { orphans: 3; widows: 3; }
 <p>Overall, presentation is consistent with ***. Findings and diagnosis were discussed with the patient. The patient was determined to be appropriate for [outpatient management / admission / observation]. The patient is in agreement with the plan. All questions answered. [No prescriptions were needed. / Prescriptions given: ( ).] Discussed need to follow up on any pending diagnostic results. Discharged with instructions for supportive care, outpatient follow-up, and ED return precautions.</p>
 <p class="note">This note is deliberately organized around the three 2023 MDM elements (problems, data, risk) so each section maps directly to a billing element rather than reading as generic narrative - see the MDM & Billing Level Reference table in Section 2 for how these elements translate to a code level.</p>
 </div>
+<div class="card ">
+<span class="tag">.mdm_syncope</span>
+<h4>MDM Add-On: Syncope EKG High-Risk Features Absent</h4>
+<p>The patient's EKG did not show any high-risk features of syncope, including ischemia/infarction, WPW, QT prolongation, heart block, HOCM, ARVD, or Brugada syndrome.</p>
+<p class="note">Added Nov 2026. Drops into the MDM after the Syncope EKG Read in Section 02; pairs with the San Francisco Syncope Rule card.</p>
+</div>
+<div class="card ">
+<span class="tag">.trauma_ddx</span>
+<h4>Trauma Differential</h4>
+<p>Differential diagnoses considered: intracranial hemorrhage, cranial fracture, facial fracture, intra-abdominal injury, retroperitoneal hemorrhage, pneumothorax/hemothorax, cardiac contusion, spine fracture/dislocation or spinal cord injury, ligamentous injury, extremity contusion/abrasion/fracture/dislocation, laceration/abrasion, concussion, hollow viscus injury, solid organ injury.</p>
+<p class="note">Added Nov 2026. Paste into the differential section of the ED MDM Note; trim to what the mechanism supports.</p>
+</div>
 <h3 class="subsubhead">Procedure Note (Generic Template)</h3>
 <div class="card ">
 <span class="tag">.generic_procedure</span>
@@ -3471,6 +3774,18 @@ p { orphans: 3; widows: 3; }
 <h4>Handoff Documentation (For Chart, "Plan" Section)</h4>
 <p>Patient's care was signed out to Dr. [Name] at [time] due to end of shift. At time of handoff, patient was [stable / awaiting results / pending disposition], with the following pending: [brief list]. Receiving physician was updated on history, working diagnosis, and pending action items, and assumed care of the patient at this time.</p>
 <p class="note">Shorter version: Care transferred to Dr. [Name] at [time] at change of shift. Patient [stable/pending workup], full verbal sign-out given including pending studies and contingency plan. Receiving physician accepted care.</p>
+</div>
+<div class="card ">
+<span class="tag">.dispo_dc</span>
+<h4>Disposition: Discharge</h4>
+<p>The patient was discharged in stable condition with strict return precautions.</p>
+<p class="note">Added Nov 2026.</p>
+</div>
+<div class="card ">
+<span class="tag">.dispo_handoff</span>
+<h4>Disposition: Handoff</h4>
+<p>The patient was handed off to the incoming provider in stable condition. Please refer to their documentation regarding the continuation of their clinical course.</p>
+<p class="note">Added Nov 2026. Short end-of-note line; the fuller sign-out language is in Handoff Documentation above.</p>
 </div>
 <div class="card ">
 <span class="tag">.patient_discharge_instructions</span>
@@ -3571,13 +3886,19 @@ p { orphans: 3; widows: 3; }
 <div class="card ">
 <span class="tag">.normal_pe</span>
 <h4>Normal PE (Complete)</h4>
-<p>GEN: NAD, well appearing, appears stated age - HEAD: Normocephalic</p>
-<p>EYES: No conjunctival injection, pupils equal - ENT: Normal external inspection, grossly normal hearing, moist mucous membranes</p>
-<p>NECK: Normal appearance</p>
-<p>CV: RRR, no murmur/rub/gallop, 2+ peripheral pulses - RESP: Unlabored, equal chest rise, no adventitious sounds</p>
-<p>ABD: Soft, no TTP, no guarding - SKIN: Warm, dry, no lesions in areas examined</p>
-<p>MSK: Stable gait, no obvious deformities - NEURO: CN II-XII grossly intact, no focal deficits</p>
+<p>GEN: Well appearing, appears stated age, no acute distress</p>
+<p>HEAD: Atraumatic, normocephalic</p>
+<p>EYES: No conjunctival injection, pupils equal</p>
+<p>ENT: Normal external inspection, grossly normal hearing, moist mucous membranes</p>
+<p>NECK: Supple, no JVD, no tracheal deviation</p>
+<p>CV: RRR, no murmur/rub/gallop, 2+ peripheral pulses</p>
+<p>RESP: Unlabored, equal chest rise, sounds clear and equal bilaterally</p>
+<p>ABD: Soft, no TTP, no guarding</p>
+<p>SKIN: Warm, dry, no lesions in areas examined</p>
+<p>MSK: Stable gait, no obvious deformities</p>
+<p>NEURO: Alert and oriented x3, CN II-XII grossly intact, no focal deficits</p>
 <p>PSYCH: Normal mood and affect, intact judgment</p>
+<p class="note">Updated Nov 2026. One system per line; neck now documents JVD and tracheal position, lungs document clear and equal breath sounds, neuro adds orientation.</p>
 </div>
 <div class="card ">
 <span class="tag">.no_touch_limited_contact</span>
@@ -3609,6 +3930,25 @@ p { orphans: 3; widows: 3; }
 <p>Extremities: No cyanosis, no edema. 2+ *** pulses, cap refill &lt; 2 seconds.</p>
 <p>Neuro: CN II-XII grossly intact. Good gluteal tone. 5/5 strength all myotomes bilaterally. Sensation intact to light touch, all dermatomes. No paresthesias. 2/4 patellar and triceps DTRs. No focal deficits.</p>
 <p>Psych: Calm, appropriate. Skin: Warm, dry, no cuts or lesions.</p>
+</div>
+<div class="card ">
+<span class="tag">.trauma_pe_survey</span>
+<h4>Trauma PE (Primary / Secondary Survey Format)</h4>
+<p>Primary Survey: Airway, breathing, and circulation intact.</p>
+<p>Secondary Survey:</p>
+<p>HENT: Face and head atraumatic. No Battle sign, no hemotympanum bilaterally, TMs clear bilaterally. No broken teeth. No midface instability. No malocclusion. No septal hematoma.</p>
+<p>Eyes: PERRL, EOMI.</p>
+<p>Neck: Trachea midline. No midline cervical spine TTP. No palpable step-offs. No bilateral paraspinous muscle TTP.</p>
+<p>Chest: No chest wall tenderness to palpation, overlying skin changes, or crepitus.</p>
+<p>Cardiovascular: Normal rate, regular rhythm. Strong and symmetric distal pulses.</p>
+<p>Pulmonary: CTAB. Symmetric breath sounds and chest rise.</p>
+<p>Abdomen: No abrasions. Soft, nontender, nondistended. No guarding or rebound tenderness.</p>
+<p>Pelvis: Stable to anteroposterior and lateral compression. No pelvic tenderness to palpation.</p>
+<p>Back: No thoracic or lumbar midline spine tenderness to palpation. No palpable step-offs. No gross blood or lesions.</p>
+<p>Arms: No signs of trauma. No ecchymosis, abrasion, laceration, or deformity.</p>
+<p>Legs: No signs of trauma. No ecchymosis, abrasion, laceration, or deformity.</p>
+<p>Neuro: GCS 15 (E4V5M6). Moving all extremities symmetrically and spontaneously. CN II-XII grossly intact. Grip strength 5/5 bilaterally. Dorsiflexion/plantarflexion strength 5/5 bilaterally. Extremity sensation grossly intact.</p>
+<p class="note">Added Nov 2026. Alternative to the full template above, ordered the way the primary and secondary survey are actually performed. Pair with the Trauma Differential in Assessment / Plan and MDM.</p>
 </div>
 <div class="card ">
 <span class="tag">.pelvic_exam</span>
@@ -5091,8 +5431,10 @@ p { orphans: 3; widows: 3; }
 <div class="card ">
 <span class="tag">.chest_pain</span>
 <h4>Chest Pain</h4>
-<p>You have been seen in the emergency department for chest pain. Determining the exact cause for all patients with chest pain is extremely difficult in the ED. Our primary focus is to rule out immediate life-threatening disease. If this cannot be fully determined here, the definitive diagnosis is sometimes made over time, and may require specialists such as cardiologists, pulmonologists, gastroenterologists, or surgeons. Often a primary care physician can determine the cause by following symptoms over time.</p>
+<p>You have been seen in the emergency department for chest pain. Our primary focus is to rule out immediate life-threatening disease, and your evaluation has shown no signs of medical conditions requiring emergent intervention at this time. Determining the exact cause for all patients with chest pain is extremely difficult in the ED. If the cause cannot be fully determined here, the definitive diagnosis is sometimes made over time, and may require specialists such as cardiologists, pulmonologists, gastroenterologists, or surgeons. Often a primary care physician can determine the cause by following symptoms over time.</p>
 <p>Return immediately for: fever &gt; 101&deg;F, vomiting, shortness of breath, leg swelling, passing out, dizziness/lightheadedness, racing or pounding heart, worsening symptoms, pain with exertion, pain radiating to the arms/neck/jaw/back, chest pain with sweating, or any other concern.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Updated Nov 2026. Now tells the patient the workup was reassuring before explaining why the cause may stay undetermined.</p>
 </div>
 <div class="card ">
 <span class="tag">.chest_pain_discharge_against</span>
@@ -5609,6 +5951,157 @@ p { orphans: 3; widows: 3; }
 <h4>Universal Discharge Statement</h4>
 <p>Patient received written and verbal instructions to do the following at home: ***</p>
 </div>
+<h3 class="subsubhead">ED Quick-Discharge SmartPhrases</h3>
+<div class="card ">
+<span class="tag">.dc_back_pain_short</span>
+<h4>Back Pain (Short)</h4>
+<p>You were evaluated in the Emergency Department today for your back pain. Your evaluation did not show signs of medical conditions requiring emergent intervention at this time.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p>Follow up with your family doctor if not improving; ask about a physical therapy referral.</p>
+<p>Return for: worsening pain, new pain radiating down the legs, weakness/numbness/tingling in the legs, difficulty urinating, loss of bowel control, fever, or any other new symptom.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Shorter alternative to the Back Pain handout in MSK, Trauma &amp; Wound Care.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_alcohol</span>
+<h4>Alcohol Intoxication</h4>
+<p>You have been evaluated in the Emergency Department today for alcohol intoxication. You have been observed in the Emergency Department and are now able to walk on your own and are tolerating fluids/food.</p>
+<p>Please follow up with your primary care physician.</p>
+<p>Return to the Emergency Department if you experience shaking, seizures, palpitations, inability to keep down fluids, worsening or uncontrolled pain, confusion, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_allergy</span>
+<h4>Allergic Reaction</h4>
+<p>You have been evaluated in the Emergency Department today for an allergic reaction. You have been given medications to control your symptoms. You have been observed for several hours in the Emergency Department and you are stable for discharge at this time. You can take Benadryl and Pepcid, which are available over the counter, to help control your symptoms at home.</p>
+<p>[You have also been given a prescription for steroids; please take them as directed.]</p>
+<p>Please schedule an appointment with your primary care physician for follow up.</p>
+<p>Return to the Emergency Department if you experience rashes, difficulty breathing or swallowing, lip/mouth/tongue swelling, vomiting, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Delete the bracketed steroid line if none prescribed. For anaphylaxis with an epinephrine prescription, add Anaphylaxis Precautions.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_cellulitis</span>
+<h4>Cellulitis</h4>
+<p>You have been evaluated in the Emergency Department today for a skin infection. If the area of inflammation was outlined today in the ER, please return to the ER immediately if the area of redness increases beyond that border. Please take your prescribed antibiotics as directed for the full course of the medication.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p>Please schedule an appointment for follow up with your primary care physician as soon as possible.</p>
+<p>Return to the Emergency Department if you experience recurrent vomiting, fevers greater than 100.4&deg;F, increase in area of redness, warmth around the area, foul-smelling discharge from the area, increased tenderness around the area, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_ear_infection</span>
+<h4>Ear Infection</h4>
+<p>You were evaluated in the Emergency Department today for ear pain. Your evaluation suggests your pain is due to an ear infection.</p>
+<p>Please take your prescribed antibiotics or use your antibiotic drops as directed for the full course of the medication.</p>
+<p>Please use over-the-counter Debrox drops to help clean wax out of your ears. As discussed, please do not use cotton swabs in your ears.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience hearing loss, discharge from your ear, headaches, fevers, recurrent vomiting, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Covers otitis media or externa (oral antibiotics or drops). Skip the Debrox line if the TM is perforated or not visualized.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_template</span>
+<h4>General Discharge Template</h4>
+<p>You were seen in the emergency department for [ ].</p>
+<p>Even though all of your blood work and imaging today were reassuring that nothing serious or life-threatening was causing your symptoms, and we felt you could safely go home, sometimes things change over time that may suggest a different (even serious) diagnosis. See your doctor, call 911, or return to the emergency department if you are feeling worse, or if:</p>
+<p class="line">- You develop severe vomiting and are unable to keep down your medications or fluids</p>
+<p class="line">- You have fevers of 100.4&deg;F or higher</p>
+<p class="line">- You have ANY severe, sudden-onset, or otherwise concerning symptoms</p>
+<p>Please schedule an appointment with your primary care provider in the next 3-5 days, even if you feel better, to update them on your ER visit and to review your medications.</p>
+<p>Thank you for choosing us for your care, and I hope you feel better.</p>
+<p class="note">Catch-all when no complaint-specific handout fits.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_head_injury_ct</span>
+<h4>Head Injury (CT Negative)</h4>
+<p>You have been evaluated in the Emergency Department today for your head injury. Your CT scan did not show signs of bleeds or fractures in your head.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen.</p>
+<p>Please schedule an appointment for follow up with your primary care physician as soon as possible.</p>
+<p>Return to the Emergency Department if you experience worsening or uncontrolled pain, vision changes, recurrent vomiting, difficulty with normal activities, abnormal behavior, difficulty walking, numbness, weakness, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Pair with the Concussion handout when concussive symptoms are present.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_hemorrhoids</span>
+<h4>Hemorrhoids</h4>
+<p>You have been evaluated in the Emergency Department today for your rectal pain. Your evaluation has revealed that your symptoms are due to hemorrhoids. You can apply hemorrhoid cream, which is available over the counter, and do sitz baths to soothe the area. Stay well hydrated, eat a high-fiber diet, and take stool softeners; you should not strain on the toilet.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience worsening bleeding, feel lightheaded, have shortness of breath, have headache, feel weak, have fever, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Non-thrombosed / no procedure. After excision of a thrombosed hemorrhoid, use Hemorrhoid, Thrombosed (Post-Drainage).</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_laceration</span>
+<h4>Laceration (Sutured)</h4>
+<p>You have been evaluated in the Emergency Department today for a laceration to your [ ]. Your laceration was repaired in the ED with sutures. Please keep the area surrounding the laceration clean and dry. Please keep the area out of the sunlight for the next 6 months to help prevent scarring. You should have the sutures removed in 7-10 days by your primary care physician, or at your local urgent care or ER. If you develop redness or swelling at the site of your laceration, please come back to the ER for a wound check.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p>Please follow up with your primary care physician in 7-10 days for suture removal. You can also return to the ER or another urgent care facility for this service.</p>
+<p>Return to the Emergency Department if you experience discharge from your laceration, redness around your laceration, warmth around your laceration, fever of 100.4&deg;F or higher, vomiting, numbness, tingling, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Adjust the 7-10 day removal window by site (face 3-5 days, scalp 7-10, extremity/joint 10-14).</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_ibu_apap</span>
+<h4>Ibuprofen / Acetaminophen Alternating Instructions</h4>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for pain. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p class="note">Stand-alone block to append to any handout. Check renal function, GI bleed risk, anticoagulation, and pregnancy before recommending ibuprofen.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_rash</span>
+<h4>Rash</h4>
+<p>You were evaluated in the Emergency Department today for a rash. Your evaluation suggests your symptoms are most likely due to [ ].</p>
+<p>Please follow up with your primary care physician within 2-3 days.</p>
+<p>Return to the Emergency Department if you experience worsening or spreading rash, worsening or uncontrolled pain, fevers 100.4&deg;F or greater, recurrent vomiting, shortness of breath, discharge from your rash, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_sob</span>
+<h4>Shortness of Breath (Improved with Albuterol/Steroids)</h4>
+<p>You were evaluated in the Emergency Department today for shortness of breath. Your symptoms improved with albuterol and steroids, and your evaluation did not show evidence of medical conditions requiring emergent intervention at this time. [You have been given a prescription for steroids; please take them as directed.]</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience worsening shortness of breath, chest pain, headache, lightheadedness, a fever of 100.4&deg;F or higher, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Asthma/COPD exacerbation that responded in the ED. Delete the bracketed steroid line if none prescribed.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_sti</span>
+<h4>STI (Presumptive GC/CT Treatment)</h4>
+<p>You have been evaluated in the Emergency Department today for your [ ]. You were tested today for gonorrhea and chlamydia and the results are still pending; you have been given treatment for these infections presumptively anyway. You will receive a phone call in about 3 days if the results are positive. You should follow up with your primary care provider for further STI testing. Please refrain from sexual contact until you are done with the course of antibiotics to prevent spread.</p>
+<p>Please take your prescribed antibiotics for the full course of the medication as directed.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience fevers 100.4&deg;F or greater, worsening or uncontrolled pain, rashes, sores, vomiting, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Add partner-notification and barrier-protection counseling from Sexually Transmitted Infection (General) as needed.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_uri</span>
+<h4>Upper Respiratory Infection (Short)</h4>
+<p>You were evaluated in the Emergency Department today for your congestion and cough. Your evaluation suggests that your symptoms are most likely due to a viral illness, which will improve on its own with rest and fluids.</p>
+<p>We recommend you take 600 mg ibuprofen every 6 hours or Tylenol (acetaminophen) 650 mg every 6 hours as needed for fever. If needed, you can alternate these medications so that you take one medication every 3 hours. For instance, at noon take ibuprofen, then at 3 pm take Tylenol, then at 6 pm take ibuprofen. Please take ibuprofen with food.</p>
+<p>Please schedule an appointment for follow up with your primary care physician this week.</p>
+<p>Return to the Emergency Department if you experience worsening cough, fever 100.4&deg;F or greater not controlled by Tylenol or ibuprofen, recurrent vomiting, chest pain, shortness of breath, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Shorter alternative to Upper Respiratory Infection (Adult) in ENT, Dental &amp; Eye.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_uti</span>
+<h4>Urinary Tract Infection</h4>
+<p>You have been evaluated in the Emergency Department today for your urinary symptoms. Your evaluation, including urinalysis, suggests that your symptoms are due to a urinary tract infection. Please take your prescribed antibiotics for the full course of the medication as directed.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Return to the Emergency Department if you experience fevers 100.4&deg;F or greater, worsening or uncontrolled pain, vomiting, flank pain, or for any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+<p class="note">Cystitis. For upper-tract infection use Pyelonephritis.</p>
+</div>
+<div class="card ">
+<span class="tag">.dc_vomiting</span>
+<h4>Nausea / Vomiting (Viral)</h4>
+<p>You have been evaluated in the Emergency Department today for your nausea and vomiting. Your evaluation suggests that your symptoms are most likely due to a viral infection, which will improve on its own with rest and fluids.</p>
+<p>Please follow up with your primary care physician within two days.</p>
+<p>Remember to drink plenty of fluids at home.</p>
+<p>Return to the Emergency Department if you experience worsening or uncontrolled pain, inability to tolerate fluids by mouth, difficulty breathing, fevers 100.4&deg;F or greater, recurrent vomiting, or any other concerning symptoms.</p>
+<p>Thank you for choosing us for your care.</p>
+</div>
 <h2 class="subhead" id="s06-7">Full Text: Pronouncement of Death (Section 05)</h2>
 <h3 class="subsubhead">Pronouncement of Death</h3>
 <div class="card ">
@@ -5749,5 +6242,33 @@ Nest @SmartLinks@ inside SmartPhrases so demographics, meds, and vitals pull aut
 <tr><td>Wildcard</td><td>***</td><td>Cursor stop, tab/F2/F3 between them</td></tr>
 </table>
 </div>
+<script>
+(function () {
+  var root = document.getElementById('nihss-calc'); if (!root) return;
+  var sels = root.querySelectorAll('select'), out = document.getElementById('nihss-text');
+  var SEV = "Each point increase is associated with increased likelihood of debilitating symptoms such as requiring rehabilitation, long-term nursing care, and decreased functional independence.";
+  function band(t) { return t === 0 ? 'no stroke symptoms' : t <= 4 ? 'minor stroke' : t <= 15 ? 'moderate stroke' : t <= 20 ? 'moderate-to-severe stroke' : 'severe stroke'; }
+  function build() {
+    var t = 0, lines = ['NIH Stroke Scale calculated based upon:'];
+    sels.forEach(function (s) { var v = +s.value; t += v;
+      lines.push(s.dataset.item + '. ' + s.dataset.name + ': ' + v + ' (' + s.options[s.selectedIndex].text.replace(/^\d+ - /, '') + ')'); });
+    var b = band(t);
+    document.getElementById('nihss-total').textContent = t;
+    document.getElementById('nihss-band').textContent = b;
+    lines.push('Total NIHSS: ' + t + ' / 42. This indicates ' + b + '. ' + SEV);
+    var emr = root.querySelector('input[name="nihss-emr"]:checked').value;
+    lines.push(emr === 'epic' ? 'Time last known well: ***. Time of exam: ***.' : 'Time last known well: _. Time of exam: _.');
+    out.value = lines.join('\n');
+  }
+  root.addEventListener('change', build);
+  document.getElementById('nihss-reset').onclick = function () { sels.forEach(function (s) { s.selectedIndex = 0; }); build(); };
+  document.getElementById('nihss-copy').onclick = function () {
+    out.select();
+    try { navigator.clipboard.writeText(out.value); } catch (e) { document.execCommand('copy'); }
+    this.textContent = 'Copied'; var b = this; setTimeout(function () { b.textContent = 'Copy note text'; }, 1200);
+  };
+  build();
+})();
+</script>
 </body>
 </html>
