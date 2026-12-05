@@ -10,3 +10,6 @@ exclude:
   - workshop.json
   - webmaster-src/
   - build-posts.yml
+  - Code_Clock_PWA/README.md
+  - Code_Clock_PWA/package.json
+  - Code_Clock_PWA/tests/

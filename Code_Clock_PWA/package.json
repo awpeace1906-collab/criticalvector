@@ -1,0 +1,9 @@
+{
+  "name": "code-clock",
+  "private": true,
+  "description": "Code Clock: offline cardiac arrest timer and recorder (CRISIS module). Engine and protocol only (CC-01).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

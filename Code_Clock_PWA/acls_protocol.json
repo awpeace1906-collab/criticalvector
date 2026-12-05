@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "protocol_id": "adult-acls-aha-2025",
+  "label": "Adult cardiac arrest (AHA 2025)",
+  "status": "draft",
+  "status_note": "Every default below is taken from the Code Clock spec and checked against the AHA 2025 adult ALS guideline and algorithm. The spec requires a line-by-line verification against the guideline text before v1 ships; flip each item's verified flag only after that review.",
+  "disclaimer": "Code Clock is a documentation and timing aid. It is not a substitute for ACLS training, clinical judgment or institutional protocol.",
+
+  "sources": {
+    "aha2025_als": {
+      "citation": "Wigginton JG, Agarwal S, Bartos JA, et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(16_suppl_2):S538-S577.",
+      "doi": "10.1161/CIR.0000000000001376",
+      "pmid": "41122884"
+    },
+    "aha2025_algorithm": {
+      "citation": "American Heart Association. 2025 Adult Cardiac Arrest Algorithm.",
+      "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf"
+    },
+    "aha2020_bls_als": {
+      "citation": "Panchal AR, Bartos JA, Cabanas JG, et al. Part 3: Adult Basic and Advanced Life Support: 2020 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2020;142(16_suppl_2):S366-S468.",
+      "doi": "10.1161/CIR.0000000000000916",
+      "pmid": "33081529"
+    },
+    "dose_vf_2022": {
+      "citation": "Cheskes S, Verbeek PR, Drennan IR, et al. Defibrillation Strategies for Refractory Ventricular Fibrillation. N Engl J Med. 2022;387(21):1947-1956.",
+      "doi": "10.1056/NEJMoa2207304"
+    },
+    "dose_vf_2024": {
+      "citation": "Cheskes S, et al. DOSE VF secondary analysis: shock-refractory versus recurrent VF. Resuscitation. 2024.",
+      "doi": "10.1016/j.resuscitation.2024.110186"
+    },
+    "dose_vf_protocol": {
+      "citation": "Drennan IR, et al. DOSE VF trial protocol. Trials. 2020.",
+      "doi": "10.1186/s13063-020-04904-z"
+    },
+    "code_clock_spec": {
+      "citation": "Code Clock: CRISIS Module Spec (design decision, not a guideline value).",
+      "url": "https://claude.ai/artifact/GAcuRMFARBaRiFFtXdnQFY"
+    }
+  },
+
+  "rhythms": {
+    "shockable": ["VF", "pVT"],
+    "nonshockable": ["PEA", "asystole"]
+  },
+
+  "timers": {
+    "cpr_cycle": {
+      "duration_s": 120,
+      "warn_before_s": 30,
+      "restarts_on": ["code_start", "re_arrest", "shock", "no_shock"],
+      "configurable": true,
+      "source": ["aha2025_algorithm", "code_clock_spec"],
+      "note": "CPR 2 minutes between rhythm checks. The next cycle starts on Shock or No shock, per the spec's cycle loop. Amber at 30 s left and red when due are the spec's display rule.",
+      "verified": false
+    },
+    "rhythm_check_pause": {
+      "duration_s": 10,
+      "opens_on": "pulse_check",
+      "closes_on": ["rhythm", "shock", "no_shock", "rosc"],
+      "configurable": true,
+      "source": ["aha2020_bls_als", "code_clock_spec"],
+      "note": "Pulse and rhythm checks take no more than 10 seconds.",
+      "verified": false
+    },
+    "epinephrine": {
+      "window_opens_s": 180,
+      "overdue_s": 300,
+      "configurable": true,
+      "source": ["aha2025_als", "aha2025_algorithm"],
+      "note": "Epinephrine 1 mg every 3 to 5 min (COR 2a). Amber when the 3-minute window opens, red at 5 minutes, per the spec's epinephrine row.",
+      "verified": false
+    }
+  },
+
+  "drugs": {
+    "epinephrine": {
+      "label": "Epinephrine",
+      "dose": "1 mg",
+      "routes": ["IV", "IO"],
+      "source": ["aha2025_als", "aha2025_algorithm"],
+      "verified": false
+    },
+    "amiodarone": {
+      "label": "Amiodarone",
+      "doses": ["300 mg", "150 mg"],
+      "routes": ["IV", "IO"],
+      "source": ["aha2025_als", "aha2025_algorithm"],
+      "note": "Amiodarone or lidocaine may be considered for shock-refractory VF/pVT (COR 2b). Doses from the 2025 algorithm.",
+      "verified": false
+    },
+    "lidocaine": {
+      "label": "Lidocaine",
+      "doses": ["1-1.5 mg/kg", "0.5-0.75 mg/kg"],
+      "routes": ["IV", "IO"],
+      "source": ["aha2025_als", "aha2025_algorithm"],
+      "note": "Shown as text only. No weight-based dose math in v1 (spec safety rule).",
+      "verified": false
+    }
+  },
+
+  "antiarrhythmic": {
+    "default_drug": "amiodarone",
+    "alternatives": ["amiodarone", "lidocaine"],
+    "max_doses": 2,
+    "first_dose_after_shock_count": 3,
+    "next_dose_after_shocks_since_previous_dose": 2,
+    "source": ["aha2025_algorithm", "code_clock_spec"],
+    "note": "First dose after the 3rd shock. The spec says the second dose comes 'on next prompt'; this follows the algorithm's loop, where the antiarrhythmic step comes back after the next epinephrine cycle, i.e. 2 shocks after the first dose. Open question for Andrew.",
+    "verified": false
+  },
+
+  "prompts": {
+    "rhythm_check": {
+      "text": "Rhythm check due. Pause compressions, check rhythm (10 s max).",
+      "level": "alert",
+      "source": ["aha2025_algorithm"],
+      "verified": false
+    },
+    "first_epi_nonshockable": {
+      "text": "Non-shockable rhythm: epinephrine 1 mg as soon as feasible.",
+      "level": "alert",
+      "trigger": { "rhythm_class": "nonshockable", "epi_given": false },
+      "source": ["aha2025_als"],
+      "note": "COR 2a, B-NR: epinephrine as soon as feasible for nonshockable rhythm.",
+      "verified": false
+    },
+    "first_epi_shockable": {
+      "text": "2 shocks given: consider epinephrine 1 mg.",
+      "level": "alert",
+      "trigger": { "shock_count_at_least": 2, "epi_given": false },
+      "source": ["aha2025_als", "aha2025_algorithm"],
+      "note": "COR 2a, B-NR: epinephrine after initial defibrillation attempts have failed; the algorithm places it after the 2nd shock.",
+      "verified": false
+    },
+    "epi_due": {
+      "text": "Epinephrine due (every 3-5 min).",
+      "level": "warn",
+      "trigger": { "since_last_epi_s": 180 },
+      "source": ["aha2025_als"],
+      "verified": false
+    },
+    "antiarrhythmic_first": {
+      "text": "3 shocks given: consider {drug} {dose}.",
+      "level": "alert",
+      "source": ["aha2025_als", "aha2025_algorithm"],
+      "verified": false
+    },
+    "antiarrhythmic_second": {
+      "text": "Persistent VF/pVT: consider second {drug} dose, {dose}.",
+      "level": "alert",
+      "source": ["aha2025_algorithm"],
+      "verified": false
+    },
+    "compressor_swap": {
+      "text": "Swap compressors.",
+      "level": "info",
+      "toggle": true,
+      "default_on": true,
+      "interval_s": 120,
+      "source": ["aha2025_algorithm"],
+      "note": "Switch compressors every 2 minutes or sooner if fatigued. Shown at each rhythm check.",
+      "verified": false
+    },
+    "reversible_causes": {
+      "text": "Review H's and T's.",
+      "level": "info",
+      "toggle": true,
+      "default_on": true,
+      "after_s": 600,
+      "source": ["code_clock_spec"],
+      "note": "10-minute nudge is a spec design choice, not a guideline interval.",
+      "verified": false
+    },
+    "etco2_check": {
+      "text": "Advanced airway placed: confirm with waveform capnography.",
+      "level": "info",
+      "toggle": true,
+      "default_on": true,
+      "source": ["aha2025_als", "aha2025_algorithm"],
+      "note": "COR 1, C-LD: continuous waveform capnography in addition to clinical assessment.",
+      "verified": false
+    },
+    "refractory_vf": {
+      "text": "Refractory VF: consider VC or DSED per local protocol.",
+      "level": "warn",
+      "trigger": { "consecutive_shocks": 3 },
+      "source": ["dose_vf_2022", "dose_vf_protocol", "aha2025_als", "code_clock_spec"],
+      "note": "DOSE VF definition: VF/pVT on 3 consecutive analyses 2 min apart, each followed by a shock, with no ROSC or non-shockable rhythm between. AHA 2025 rates VC and DSED COR 2b. The app never picks a strategy.",
+      "verified": false
+    }
+  },
+
+  "shock_types": {
+    "standard": { "label": "Shock", "energy_fields": ["joules"] },
+    "vc": { "label": "Shock: VC", "energy_fields": ["joules"], "note": "Vector change: anterior-posterior pads." },
+    "dsed": { "label": "Shock: DSED", "energy_fields": ["joules_device_1", "joules_device_2"], "note": "One event recording both device energies." },
+    "source": ["code_clock_spec", "dose_vf_protocol"]
+  },
+
+  "advanced_airways": {
+    "types": ["ETT", "SGA"],
+    "source": ["aha2025_algorithm"]
+  },
+
+  "reversible_causes": {
+    "items": [
+      "Hypovolemia",
+      "Hypoxia",
+      "Hydrogen ion (acidosis)",
+      "Hypo-/hyperkalemia",
+      "Hypothermia",
+      "Tension pneumothorax",
+      "Tamponade, cardiac",
+      "Toxins",
+      "Thrombosis, pulmonary",
+      "Thrombosis, coronary"
+    ],
+    "statuses": ["considered", "treated", "ruled_out"],
+    "source": ["aha2025_algorithm"],
+    "verified": false
+  },
+
+  "metronome": {
+    "rate_per_min": 110,
+    "guideline_range_per_min": [100, 120],
+    "source": ["aha2025_algorithm", "code_clock_spec"],
+    "note": "110/min is the spec's v1 choice inside the guideline's 100-120/min range.",
+    "verified": false
+  },
+
+  "storage": {
+    "purge_after_days": 7,
+    "source": ["code_clock_spec"]
+  }
+}
