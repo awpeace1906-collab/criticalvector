@@ -1,47 +1,182 @@
 [
   {
-    "file": "library/advanced-vent-terms-audit.html",
+    "file": "library/sore-throat-scores-centor-feverpain.html",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Centor, McIsaac and FeverPAIN: What a Sore-Throat Score Can Tell You",
+    "meta": "Discussion · Dec 2026",
+    "date": "2026-12-04"
+  },
+  {
+    "file": "library/acid-base-buffering.html",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Acid–Base Buffering: Buffers, Lungs and Kidneys",
+    "meta": "Discussion · Nov 2026",
+    "date": "2026-11-29"
+  },
+  {
+    "file": "library/high-flow-oxygen-fio2.html",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "High Flow Means Outrunning the Patient’s Inspiratory Flow",
+    "meta": "Discussion · Nov 2026",
+    "date": "2026-11-29"
+  },
+  {
+    "file": "library/spontaneous-intracranial-hypotension-dx.html",
+    "section": "workshop",
+    "type": "Clinical Reference",
+    "typeClass": "workshop-type",
+    "title": "Spontaneous Intracranial Hypotension: How the Diagnosis Is Made",
+    "meta": "Clinical Reference · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/whole-blood-vs-components-review.html",
     "section": "locker",
-    "type": "Content Audit",
+    "type": "Evidence Review",
     "typeClass": "locker-type",
-    "title": "Advanced Ventilator Terms",
-    "meta": "Content Audit · Oct 2026",
+    "title": "Whole Blood vs Components: The Meta-Analysis Says Yes, the Trials Say Not Yet",
+    "meta": "Evidence Review · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/tame-hypercapnia-right-ventricle.html",
+    "section": "locker",
+    "type": "Study Breakdown",
+    "typeClass": "locker-type",
+    "title": "Mild Hypercapnia After Cardiac Arrest and the Right Ventricle",
+    "meta": "Study Breakdown · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/pitting-edema-grading.html",
+    "section": "workshop",
+    "type": "Discussion",
+    "typeClass": "workshop-type",
+    "title": "Pitting Edema Grades: Four Scales Wearing One Name",
+    "meta": "Discussion · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/avrt-orthodromic-antidromic.html",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Orthodromic vs Antidromic AVRT: Same Circuit, Opposite Direction",
+    "meta": "Discussion · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/nurse-perioperative-empathy.html",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "NURSE in the Preop Bay: Answering Emotion Before Information",
+    "meta": "Discussion · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/heart-rate-variability-critical-illness.html",
+    "section": "locker",
+    "type": "Discussion",
+    "typeClass": "locker-type",
+    "title": "Heart Rate Variability in the ICU: Real Signal, Thin Outcome Data",
+    "meta": "Discussion · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/withholding-withdrawing-life-support-sfar.html",
+    "section": "locker",
+    "type": "Guideline Breakdown",
+    "typeClass": "locker-type",
+    "title": "Withholding and Withdrawing Life Support: The 2026 French ICU Guidelines",
+    "meta": "Guideline Breakdown · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/antiseizure-dosing-icu.html",
+    "section": "locker",
+    "type": "Review Breakdown",
+    "typeClass": "locker-type",
+    "title": "Antiseizure Drugs in the ICU: Organs, Circuits and Free Levels",
+    "meta": "Review Breakdown · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/postcardiotomy-shock-principles.html",
+    "section": "locker",
+    "type": "Review Breakdown",
+    "typeClass": "locker-type",
+    "title": "Postcardiotomy Shock: Ten Principles and a Closing Window",
+    "meta": "Review Breakdown · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/scai-shock-2026.html",
+    "section": "locker",
+    "type": "Guideline Breakdown",
+    "typeClass": "locker-type",
+    "title": "SCAI SHOCK 2026: Perfusion Over Pressure",
+    "meta": "Guideline Breakdown · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/neutropenic-fever-intensivist.html",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Neutropenic Fever for the Intensivist",
+    "meta": "Discussion · Nov 2026",
+    "date": "2026-11-19"
+  },
+  {
+    "file": "library/advanced-vent-terms-audit.html",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Pendelluft, P-SILI, Viscoelasticity: An Advanced Vent Glossary",
+    "meta": "Discussion · Oct 2026",
     "date": "2026-10-28"
   },
   {
     "file": "library/ai-at-the-bedside-audit.html",
     "section": "locker",
-    "type": "Content Audit",
+    "type": "Discussion",
     "typeClass": "locker-type",
-    "title": "AI at the Bedside",
-    "meta": "Content Audit · Oct 2026",
+    "title": "AI at the Bedside: Three Jobs, Three Evidence Bars",
+    "meta": "Discussion · Oct 2026",
     "date": "2026-10-28"
   },
   {
     "file": "library/cric-sitting-up-audit.html",
-    "section": "locker",
-    "type": "Content Audit",
-    "typeClass": "locker-type",
-    "title": "Cric Sitting Up",
-    "meta": "Content Audit · Oct 2026",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Can We Cric a Patient Sitting Up? The Numbers Behind “Train What You’ll Do”",
+    "meta": "Discussion · Oct 2026",
     "date": "2026-10-28"
   },
   {
     "file": "library/necrotizing-pancreatitis-continuum.html",
     "section": "continuum",
-    "type": "Content Audit",
+    "type": "Discussion",
     "typeClass": "continuum-type",
-    "title": "Necrotizing Pancreatitis Across the Continuum",
-    "meta": "Content Audit · Oct 2026",
+    "title": "One Pancreas, Three Units: Necrotizing Pancreatitis from the Ambulance to the Vent",
+    "meta": "Discussion · Oct 2026",
     "date": "2026-10-28"
   },
   {
     "file": "library/txa-poise3-audit.html",
     "section": "locker",
-    "type": "Content Audit",
+    "type": "Study Breakdown",
     "typeClass": "locker-type",
-    "title": "TXA and POISE-3",
-    "meta": "Content Audit · Oct 2026",
+    "title": "TXA: Where It Works, Where It Doesn’t, and What POISE-3 Showed",
+    "meta": "Study Breakdown · Oct 2026",
     "date": "2026-10-28"
   },
   {
@@ -153,33 +288,6 @@
     "date": "2026-10-13"
   },
   {
-    "file": "library/blood-products-guide.html",
-    "section": "workshop",
-    "type": "Blood Products",
-    "typeClass": "workshop-type",
-    "title": "Blood Products",
-    "meta": "Blood Products · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/code-blue-guide.html",
-    "section": "continuum",
-    "type": "Resuscitation Leadership",
-    "typeClass": "continuum-type",
-    "title": "Code Blue",
-    "meta": "Resuscitation Leadership · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/hypertonic-saline-vs-mannitol.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Hypertonic Saline vs. Mannitol",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
     "file": "library/intoxicating-substances-reference.html",
     "section": "workshop",
     "type": "Clinical Reference",
@@ -187,51 +295,6 @@
     "title": "Intoxicating Substances Reference: Stimulants",
     "meta": "Clinical Reference · Oct 2026",
     "date": "2026-10-07"
-  },
-  {
-    "file": "library/refractory-vf-dsed.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Refractory VF: Vector Change &amp; DSED",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/remimazolam-guide.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Remimazolam",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/rocuronium-dosing.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "High-Dose Rocuronium &amp; First-Pass Success",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/board-tested-infections.html",
-    "section": "workshop",
-    "type": "Empiric Therapy Guide, Part I",
-    "typeClass": "workshop-type",
-    "title": "Board-Tested Infections",
-    "meta": "Empiric Therapy Guide, Part I · Aug 2026",
-    "date": "2026-08-31"
-  },
-  {
-    "file": "library/capnography.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Capnography",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
   },
   {
     "file": "library/difficult-airway.html",
@@ -243,33 +306,6 @@
     "date": "2026-10-07"
   },
   {
-    "file": "library/extreme-axis-deviation.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Extreme Axis Deviation (Northwest Axis)",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/iv-fluids-guide.html",
-    "section": "continuum",
-    "type": "Right Fluid, Wrong Patient?",
-    "typeClass": "continuum-type",
-    "title": "IV Fluids &amp; Volume Resuscitation",
-    "meta": "Right Fluid, Wrong Patient? · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/mechanical-ventilation-full.html",
-    "section": "workshop",
-    "type": "Comprehensive Reference",
-    "typeClass": "workshop-type",
-    "title": "Mechanical Ventilation",
-    "meta": "Comprehensive Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
     "file": "library/peds-drug-database-us-complete.html",
     "section": "workshop",
     "type": "Pediatric Reference",
@@ -277,15 +313,6 @@
     "title": "Pediatric Drug Database v4 — US Edition, Fully Reviewed",
     "meta": "Pediatric Reference · Oct 2026",
     "date": "2026-10-07"
-  },
-  {
-    "file": "library/volemic-status-resuscitation.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Maintaining Volemic Status in Hemorrhagic Shock",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
   },
   {
     "file": "posts/flight-paramedicine-anesthesia.html",
@@ -324,69 +351,6 @@
     "date": "2026-10-06"
   },
   {
-    "file": "library/antidotes-reversal-agents.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Antidotes &amp; Reversal Agents",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/awake-intubation-guide.html",
-    "section": "workshop",
-    "type": "Intubation Series",
-    "typeClass": "workshop-type",
-    "title": "Awake Intubation in the ICU",
-    "meta": "Intubation Series · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/bis-monitoring.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "BIS Monitoring",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/ci-aki-prevention-guide.html",
-    "section": "continuum",
-    "type": "Clinical Reasoning",
-    "typeClass": "continuum-type",
-    "title": "CI-AKI Prevention",
-    "meta": "Clinical Reasoning · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/colcot-guide.html",
-    "section": "locker",
-    "type": "Landmark Trial",
-    "typeClass": "locker-type",
-    "title": "COLCOT",
-    "meta": "Landmark Trial · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/cspine-rules-guide.html",
-    "section": "workshop",
-    "type": "Clinical Decision Rules",
-    "typeClass": "workshop-type",
-    "title": "NEXUS, Canadian C-Spine &amp; CT Head Rules",
-    "meta": "Clinical Decision Rules · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/ed-icu-and-critical-infections.html",
-    "section": "workshop",
-    "type": "Empiric Therapy Guide, Part II",
-    "typeClass": "workshop-type",
-    "title": "ED/ICU &amp; Critical Infections",
-    "meta": "Empiric Therapy Guide, Part II · Aug 2026",
-    "date": "2026-08-31"
-  },
-  {
     "file": "library/hypoxemia-vs-hypoxia.html",
     "section": "continuum",
     "type": "Physiology",
@@ -394,15 +358,6 @@
     "title": "Hypoxemia vs Hypoxia",
     "meta": "Physiology · Oct 2026",
     "date": "2026-10-06"
-  },
-  {
-    "file": "library/jw-blood-policy.html",
-    "section": "continuum",
-    "type": "Transfusion & Bioethics",
-    "typeClass": "continuum-type",
-    "title": "Jehovah's Witnesses &amp; Blood Products",
-    "meta": "Transfusion & Bioethics · Sep 2026",
-    "date": "2026-09-30"
   },
   {
     "file": "library/pocus-guided-shock-resuscitation.html",
@@ -414,51 +369,6 @@
     "date": "2026-10-06"
   },
   {
-    "file": "library/ecg-changes.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "ECG Changes: Electrolytes &amp; Drug Effects",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/kalme-ketamine-trial.html",
-    "section": "locker",
-    "type": "Trial Breakdown",
-    "typeClass": "locker-type",
-    "title": "KALME: Ketamine in Mechanically Ventilated Adults",
-    "meta": "Trial Breakdown · Sep 2026",
-    "date": "2026-09-30"
-  },
-  {
-    "file": "library/magnesium-lactate-summary.html",
-    "section": "locker",
-    "type": "Trial Snapshot",
-    "typeClass": "locker-type",
-    "title": "Magnesium &amp; Lactate Clearance",
-    "meta": "Trial Snapshot · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/mnemonics-guide.html",
-    "section": "workshop",
-    "type": "Quick Reference",
-    "typeClass": "workshop-type",
-    "title": "Clinical Mnemonics",
-    "meta": "Quick Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/pe-guideline-cheatsheet.html",
-    "section": "flightdeck",
-    "type": "Journal Club",
-    "typeClass": "flightdeck-type",
-    "title": "2026 Acute PE Guideline — Journal Club Cheat Sheet",
-    "meta": "Journal Club · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
     "file": "library/snapp-trial-summary.html",
     "section": "locker",
     "type": "Trial Snapshot",
@@ -466,42 +376,6 @@
     "title": "SNaPP Trial",
     "meta": "Trial Snapshot · Oct 2026",
     "date": "2026-10-06"
-  },
-  {
-    "file": "library/troponin-myocardial-injury.html",
-    "section": "continuum",
-    "type": "Clinical Reasoning",
-    "typeClass": "continuum-type",
-    "title": "Troponin &amp; Myocardial Injury",
-    "meta": "Clinical Reasoning · Sep 2026",
-    "date": "2026-09-30"
-  },
-  {
-    "file": "library/uw-em-drug-guide.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Emergency Medicine Drug Guide: Peds &amp; Adult",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/ventilator-loops.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Ventilator Loops",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
-    "file": "library/vhd-bedside-signs.html",
-    "section": "continuum",
-    "type": "Bedside Signs",
-    "typeClass": "continuum-type",
-    "title": "Valvular Heart Disease: Bedside Signs",
-    "meta": "Bedside Signs · Sep 2026",
-    "date": "2026-09-30"
   },
   {
     "file": "library/arrest-after-cardiac-surgery.html",
@@ -531,15 +405,6 @@
     "date": "2026-10-06"
   },
   {
-    "file": "library/dex-polyuria-guide.html",
-    "section": "workshop",
-    "type": "Spot It, Explain It, Fix It",
-    "typeClass": "workshop-type",
-    "title": "Dexmedetomidine &amp; Polyuria",
-    "meta": "Spot It, Explain It, Fix It · Jul 2026",
-    "date": "2026-07-31"
-  },
-  {
     "file": "library/emergency-drugs-pregnancy.html",
     "section": "workshop",
     "type": "Clinical Reference",
@@ -547,15 +412,6 @@
     "title": "Emergency Drugs in Pregnancy",
     "meta": "Clinical Reference · Oct 2026",
     "date": "2026-10-06"
-  },
-  {
-    "file": "library/invasive-waveform-diagnostics.html",
-    "section": "workshop",
-    "type": "Hemodynamic Monitoring",
-    "typeClass": "workshop-type",
-    "title": "Invasive Waveform Diagnostics — Arterial &amp; Right Heart",
-    "meta": "Hemodynamic Monitoring · Jun 2026",
-    "date": "2026-06-30"
   },
   {
     "file": "library/macrolides-compared.html",
@@ -585,39 +441,48 @@
     "date": "2026-10-06"
   },
   {
-    "file": "library/asra-neuraxial-guide.html",
-    "section": "workshop",
-    "type": "Anesthesia Reference",
-    "typeClass": "workshop-type",
-    "title": "Neuraxial Blocks &amp; Blood Thinners",
-    "meta": "Anesthesia Reference · Jul 2026",
-    "date": "2026-07-31"
+    "file": "library/jw-blood-policy.html",
+    "section": "continuum",
+    "type": "Transfusion & Bioethics",
+    "typeClass": "continuum-type",
+    "title": "Jehovah's Witnesses &amp; Blood Products",
+    "meta": "Transfusion & Bioethics · Sep 2026",
+    "date": "2026-09-30"
   },
   {
-    "file": "library/bleeding-reversal-guide.html",
-    "section": "workshop",
-    "type": "Pocket Reference",
-    "typeClass": "workshop-type",
-    "title": "Bleeding, Reversal &amp; Antiplatelet Decisions",
-    "meta": "Pocket Reference · Jul 2026",
-    "date": "2026-07-31"
+    "file": "library/kalme-ketamine-trial.html",
+    "section": "locker",
+    "type": "Trial Breakdown",
+    "typeClass": "locker-type",
+    "title": "KALME: Ketamine in Mechanically Ventilated Adults",
+    "meta": "Trial Breakdown · Sep 2026",
+    "date": "2026-09-30"
   },
   {
-    "file": "library/pediatric-code-blue-guide.html",
-    "section": "workshop",
-    "type": "Numbers Worth Knowing",
-    "typeClass": "workshop-type",
-    "title": "Pediatric Code Blue",
-    "meta": "Numbers Worth Knowing · Jul 2026",
-    "date": "2026-07-31"
+    "file": "library/troponin-myocardial-injury.html",
+    "section": "continuum",
+    "type": "Clinical Reasoning",
+    "typeClass": "continuum-type",
+    "title": "Troponin &amp; Myocardial Injury",
+    "meta": "Clinical Reasoning · Sep 2026",
+    "date": "2026-09-30"
+  },
+  {
+    "file": "library/vhd-bedside-signs.html",
+    "section": "continuum",
+    "type": "Bedside Signs",
+    "typeClass": "continuum-type",
+    "title": "Valvular Heart Disease: Bedside Signs",
+    "meta": "Bedside Signs · Sep 2026",
+    "date": "2026-09-30"
   },
   {
     "file": "library/brain-death-bd-dnc-framework.html",
     "section": "locker",
-    "type": "Guideline Verification",
+    "type": "Guideline Breakdown",
     "typeClass": "locker-type",
-    "title": "Brain Death / Death by Neurologic Criteria, Verified",
-    "meta": "Guideline Verification · Sep 2026",
+    "title": "Brain Death / Death by Neurologic Criteria: The 2023 Guideline",
+    "meta": "Guideline Breakdown · Sep 2026",
     "date": "2026-09-12"
   },
   {
@@ -721,47 +586,47 @@
   },
   {
     "file": "library/alcoholic-ketoacidosis-mechanism.html",
-    "section": "locker",
-    "type": "Content Audit",
-    "typeClass": "locker-type",
-    "title": "Alcoholic Ketoacidosis: It's Not Just Low Glucose",
-    "meta": "Content Audit · Sep 2026",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Alcoholic Ketoacidosis: The Metabolic Shift",
+    "meta": "Discussion · Sep 2026",
     "date": "2026-09-08"
   },
   {
     "file": "library/alkalinized-lidocaine-ett-cuff.html",
-    "section": "locker",
-    "type": "Content Audit",
-    "typeClass": "locker-type",
-    "title": "Alkalinized Lidocaine in the ETT Cuff",
-    "meta": "Content Audit · Sep 2026",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Alkalinized Lidocaine in the ETT Cuff: Why the Wait, and Does It Work?",
+    "meta": "Discussion · Sep 2026",
     "date": "2026-09-08"
   },
   {
     "file": "library/antidromic-mahaim-tachycardia.html",
-    "section": "locker",
-    "type": "Content Audit",
-    "typeClass": "locker-type",
-    "title": "Antidromic Mahaim Tachycardia: Confirmed, With the Named Criteria",
-    "meta": "Content Audit · Sep 2026",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Antidromic Mahaim Tachycardia and the Bardy Criteria",
+    "meta": "Discussion · Sep 2026",
     "date": "2026-09-08"
   },
   {
     "file": "library/etco2-vs-paco2-gradient.html",
-    "section": "locker",
-    "type": "Content Audit",
-    "typeClass": "locker-type",
-    "title": "EtCO2 vs. PaCO2: The Gradient That Matters",
-    "meta": "Content Audit · Sep 2026",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "EtCO2 vs PaCO2: The Gradient That Tells You Something Is Wrong",
+    "meta": "Discussion · Sep 2026",
     "date": "2026-09-08"
   },
   {
     "file": "library/bone-cement-implantation-syndrome.html",
-    "section": "locker",
-    "type": "Content Audit",
-    "typeClass": "locker-type",
-    "title": "Bone Cement Implantation Syndrome, Audited",
-    "meta": "Content Audit · Sep 2026",
+    "section": "continuum",
+    "type": "Discussion",
+    "typeClass": "continuum-type",
+    "title": "Bone Cement Implantation Syndrome: Grading, Risk and Prevention",
+    "meta": "Discussion · Sep 2026",
     "date": "2026-09-08"
   },
   {
@@ -785,10 +650,10 @@
   {
     "file": "library/pocus-antibiotic-decision-framework.html",
     "section": "locker",
-    "type": "Framework Evaluation",
+    "type": "Discussion",
     "typeClass": "locker-type",
     "title": "Can POCUS Change the Antibiotic Decision?",
-    "meta": "Framework Evaluation · Sep 2026",
+    "meta": "Discussion · Sep 2026",
     "date": "2026-09-08"
   },
   {
@@ -803,10 +668,10 @@
   {
     "file": "library/txa-angioedema-audit.html",
     "section": "locker",
-    "type": "Content Audit",
+    "type": "Discussion",
     "typeClass": "locker-type",
-    "title": "TXA in Angioedema: The Mechanism Holds, the Outcomes Data Doesn't",
-    "meta": "Content Audit · Sep 2026",
+    "title": "TXA in Angioedema: The Mechanism Holds, the Outcome Data Don’t (Yet)",
+    "meta": "Discussion · Sep 2026",
     "date": "2026-09-07"
   },
   {
@@ -856,11 +721,11 @@
   },
   {
     "file": "library/blood-gas-analysis-chart-audit.html",
-    "section": "locker",
-    "type": "Content Audit",
-    "typeClass": "locker-type",
-    "title": "Blood Gas Analysis Chart, Audited",
-    "meta": "Content Audit · Sep 2026",
+    "section": "workshop",
+    "type": "Discussion",
+    "typeClass": "workshop-type",
+    "title": "Reading a Blood Gas: Quadrants, Gaps, Gradients and P50",
+    "meta": "Discussion · Sep 2026",
     "date": "2026-09-02"
   },
   {
@@ -886,7 +751,7 @@
     "section": "locker",
     "type": "Guideline Breakdown",
     "typeClass": "locker-type",
-    "title": "Fifth Universal Definition of MI, Audited",
+    "title": "The Fifth Universal Definition of MI (2026): What Changed",
     "meta": "Guideline Breakdown · Sep 2026",
     "date": "2026-09-01"
   },
@@ -901,11 +766,11 @@
   },
   {
     "file": "library/beta-blocker-cheat-sheet-audit.html",
-    "section": "locker",
-    "type": "Content Audit",
-    "typeClass": "locker-type",
-    "title": "Beta Blocker Cheat Sheet, Audited",
-    "meta": "Content Audit · Sep 2026",
+    "section": "workshop",
+    "type": "Discussion",
+    "typeClass": "workshop-type",
+    "title": "Beta Blockers by Receptor: Selectivity, Extra Channels and Why They Matter",
+    "meta": "Discussion · Sep 2026",
     "date": "2026-09-01"
   },
   {
@@ -940,7 +805,7 @@
     "section": "locker",
     "type": "Study Breakdown",
     "typeClass": "locker-type",
-    "title": "Methylene Blue in Adult Shock, Audited",
+    "title": "Methylene Blue in Adult Shock: Underpowered, or Buried by an Optimistic TSA Assumption?",
     "meta": "Study Breakdown · Sep 2026",
     "date": "2026-09-01"
   },
@@ -952,6 +817,24 @@
     "title": "Does SEP-1 Compliance Improve Mortality?",
     "meta": "Study Breakdown · Sep 2026",
     "date": "2026-09-01"
+  },
+  {
+    "file": "library/board-tested-infections.html",
+    "section": "workshop",
+    "type": "Empiric Therapy Guide, Part I",
+    "typeClass": "workshop-type",
+    "title": "Board-Tested Infections",
+    "meta": "Empiric Therapy Guide, Part I · Aug 2026",
+    "date": "2026-08-31"
+  },
+  {
+    "file": "library/ed-icu-and-critical-infections.html",
+    "section": "workshop",
+    "type": "Empiric Therapy Guide, Part II",
+    "typeClass": "workshop-type",
+    "title": "ED/ICU &amp; Critical Infections",
+    "meta": "Empiric Therapy Guide, Part II · Aug 2026",
+    "date": "2026-08-31"
   },
   {
     "file": "library/biostatistics-for-clinicians.html",
@@ -1028,11 +911,263 @@
   {
     "file": "library/strongyloides-hyperinfection-guide.html",
     "section": "locker",
-    "type": "Fact Check",
+    "type": "Clinical Reference",
     "typeClass": "locker-type",
     "title": "The Sleeper Agent: Strongyloides Hyperinfection Syndrome",
-    "meta": "Fact Check · Aug 2026",
+    "meta": "Clinical Reference · Aug 2026",
     "date": "2026-08-01"
+  },
+  {
+    "file": "library/blood-products-guide.html",
+    "section": "workshop",
+    "type": "Blood Products",
+    "typeClass": "workshop-type",
+    "title": "Blood Products",
+    "meta": "Blood Products · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/code-blue-guide.html",
+    "section": "continuum",
+    "type": "Resuscitation Leadership",
+    "typeClass": "continuum-type",
+    "title": "Code Blue",
+    "meta": "Resuscitation Leadership · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/hypertonic-saline-vs-mannitol.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Hypertonic Saline vs. Mannitol",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/refractory-vf-dsed.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Refractory VF: Vector Change &amp; DSED",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/remimazolam-guide.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Remimazolam",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/rocuronium-dosing.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "High-Dose Rocuronium &amp; First-Pass Success",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/capnography.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Capnography",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/extreme-axis-deviation.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Extreme Axis Deviation (Northwest Axis)",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/iv-fluids-guide.html",
+    "section": "continuum",
+    "type": "Right Fluid, Wrong Patient?",
+    "typeClass": "continuum-type",
+    "title": "IV Fluids &amp; Volume Resuscitation",
+    "meta": "Right Fluid, Wrong Patient? · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/mechanical-ventilation-full.html",
+    "section": "workshop",
+    "type": "Comprehensive Reference",
+    "typeClass": "workshop-type",
+    "title": "Mechanical Ventilation",
+    "meta": "Comprehensive Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/volemic-status-resuscitation.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Maintaining Volemic Status in Hemorrhagic Shock",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/antidotes-reversal-agents.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Antidotes &amp; Reversal Agents",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/awake-intubation-guide.html",
+    "section": "workshop",
+    "type": "Intubation Series",
+    "typeClass": "workshop-type",
+    "title": "Awake Intubation in the ICU",
+    "meta": "Intubation Series · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/bis-monitoring.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "BIS Monitoring",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/ci-aki-prevention-guide.html",
+    "section": "continuum",
+    "type": "Clinical Reasoning",
+    "typeClass": "continuum-type",
+    "title": "CI-AKI Prevention",
+    "meta": "Clinical Reasoning · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/colcot-guide.html",
+    "section": "locker",
+    "type": "Landmark Trial",
+    "typeClass": "locker-type",
+    "title": "COLCOT",
+    "meta": "Landmark Trial · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/cspine-rules-guide.html",
+    "section": "workshop",
+    "type": "Clinical Decision Rules",
+    "typeClass": "workshop-type",
+    "title": "NEXUS, Canadian C-Spine &amp; CT Head Rules",
+    "meta": "Clinical Decision Rules · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/ecg-changes.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "ECG Changes: Electrolytes &amp; Drug Effects",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/magnesium-lactate-summary.html",
+    "section": "locker",
+    "type": "Trial Snapshot",
+    "typeClass": "locker-type",
+    "title": "Magnesium &amp; Lactate Clearance",
+    "meta": "Trial Snapshot · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/mnemonics-guide.html",
+    "section": "workshop",
+    "type": "Quick Reference",
+    "typeClass": "workshop-type",
+    "title": "Clinical Mnemonics",
+    "meta": "Quick Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/pe-guideline-cheatsheet.html",
+    "section": "flightdeck",
+    "type": "Journal Club",
+    "typeClass": "flightdeck-type",
+    "title": "2026 Acute PE Guideline — Journal Club Cheat Sheet",
+    "meta": "Journal Club · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/uw-em-drug-guide.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Emergency Medicine Drug Guide: Peds &amp; Adult",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/ventilator-loops.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Ventilator Loops",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/dex-polyuria-guide.html",
+    "section": "workshop",
+    "type": "Spot It, Explain It, Fix It",
+    "typeClass": "workshop-type",
+    "title": "Dexmedetomidine &amp; Polyuria",
+    "meta": "Spot It, Explain It, Fix It · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/asra-neuraxial-guide.html",
+    "section": "workshop",
+    "type": "Anesthesia Reference",
+    "typeClass": "workshop-type",
+    "title": "Neuraxial Blocks &amp; Blood Thinners",
+    "meta": "Anesthesia Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/bleeding-reversal-guide.html",
+    "section": "workshop",
+    "type": "Pocket Reference",
+    "typeClass": "workshop-type",
+    "title": "Bleeding, Reversal &amp; Antiplatelet Decisions",
+    "meta": "Pocket Reference · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/pediatric-code-blue-guide.html",
+    "section": "workshop",
+    "type": "Numbers Worth Knowing",
+    "typeClass": "workshop-type",
+    "title": "Pediatric Code Blue",
+    "meta": "Numbers Worth Knowing · Jul 2026",
+    "date": "2026-07-31"
+  },
+  {
+    "file": "library/invasive-waveform-diagnostics.html",
+    "section": "workshop",
+    "type": "Hemodynamic Monitoring",
+    "typeClass": "workshop-type",
+    "title": "Invasive Waveform Diagnostics — Arterial &amp; Right Heart",
+    "meta": "Hemodynamic Monitoring · Jun 2026",
+    "date": "2026-06-30"
   },
   {
     "file": "posts/who-makes-it-in-medicine.html",

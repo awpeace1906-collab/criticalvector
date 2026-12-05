@@ -197,17 +197,6 @@ footer{padding:26px 0 0; margin-top:6px; font-size:12.5px; color:var(--text3); f
 <p>Interventional cardiology and nephrology. Verified against the primary trials
   (PRESERVE, AMACING, POSEIDON) and the Mehran risk score. July 2026.</p>
 </header>
-<div class="alert">
-  VERIFIED: the Mehran risk score point values and risk-category percentages (7.5% /
-  14.0% / 26.1% / 57.3%), the PRESERVE result (4.4% vs 4.7%), the AMACING result (2.7% vs
-  2.6%), and the POSEIDON LVEDP-guided thresholds and NNT all matched the primary trial
-  reports exactly.
-</div>
-<div class="alert c-red">
-  ONE REAL ERROR: the MACD formula as stated ("5 × weight × eGFR ÷ creatinine") is not the
-  actual published formula, and the post's own worked example doesn't match its own
-  formula. See the correction in Section 6.
-</div>
 <nav>
 <a href="#s1">1 · Definition &amp; mechanism</a>
 <a href="#s2">2 · Mehran risk score</a>
@@ -318,23 +307,16 @@ footer{padding:26px 0 0; margin-top:6px; font-size:12.5px; color:var(--text3); f
 </table>
 </section>
 <section id="s6">
-<div class="sec-head c-red"><span class="sec-num">06</span><h2>Contrast Volume, Corrected</h2></div>
-<p class="body">The concept behind this slide is sound and well sourced: a contrast
-  volume-to-safe-limit ratio under 1.0 is genuinely the target that tracks with risk
-  (Brown et al, Circ Cardiovasc Interv, 2010). The formula itself, as stated in the original
-  post, has an error.</p>
-<div class="box t-red">
-<p><b>As stated in the post:</b> MACD = 5 × weight (kg) × eGFR ÷ serum creatinine
-    (mg/dL). Worked example given: 80 kg patient, eGFR 35, creatinine 1.7 → MACD = 824 mL.</p>
-<p><b>The actual published formula (Cigarroa et al):</b> MACD = 5 × body weight (kg)
-    ÷ serum creatinine (mg/dL). No eGFR term. Applying it to the same patient: 5 × 80 ÷ 1.7
+<div class="sec-head c-red"><span class="sec-num">06</span><h2>Contrast Volume</h2></div>
+<p class="body">A contrast volume-to-safe-limit ratio under 1.0 is the target that tracks with risk (Brown et al, Circ Cardiovasc Interv, 2010). The safe limit comes from the maximum acceptable contrast dose (MACD) formula.</p>
+<div class="box t-blue">
+<p><b>The published formula (Cigarroa et al):</b> MACD = 5 × body weight (kg)
+    ÷ serum creatinine (mg/dL). No eGFR term. For an 80 kg patient with creatinine 1.7: 5 × 80 ÷ 1.7
     = 235 mL, traditionally capped at 300 mL regardless of the calculated value.</p>
-<p>The post's own worked example doesn't reconcile with its own stated formula either;
-    5 × 80 × 35 ÷ 1.7 works out to roughly 8,235 mL, not 824 mL. The eGFR term shouldn't be
-    in the formula at all.</p>
+<p>Versions with an added eGFR term circulate; eGFR is not part of the formula.</p>
 </div>
-<p class="note">The underlying clinical point, minimize contrast in patients with
-  reduced eGFR and keep the volume-to-limit ratio under 1.0, is correct and well supported.
+<p class="note">The clinical point: minimize contrast in patients with
+  reduced eGFR and keep the volume-to-limit ratio under 1.0.
   Use the classic MACD formula (weight over creatinine, no eGFR) to actually calculate it.</p>
 </section>
 <section id="s7">
@@ -377,11 +359,7 @@ footer{padding:26px 0 0; margin-top:6px; font-size:12.5px; color:var(--text3); f
 </section>
 </main>
 <footer>
-  This guide checks and corrects a 9-slide CI-AKI prevention post. The Mehran score,
-  PRESERVE, AMACING, and POSEIDON figures all matched their primary sources exactly. The
-  MACD formula as presented does not match the actual published formula, and the post's
-  own worked example is internally inconsistent with its own stated formula; the correct
-  formula and a working example are provided in Section 6. Verified as of July 2026.
+  Prompted by a 9-slide CI-AKI prevention post. The Mehran score, PRESERVE, AMACING and POSEIDON figures are from their primary sources; the published MACD formula and a worked example are in Section 6. Verified as of July 2026.
 <div class="cv-tagline" style="margin-top:8px">The Critical Vector · Direction and magnitude.</div></footer>
 </div><script src="../js/stats.js?v=2"></script>
 </body>

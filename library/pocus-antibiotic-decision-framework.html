@@ -3,55 +3,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Can POCUS Change the Antibiotic Decision? | The Critical Vector</title>
+<title>Can POCUS Change the Antibiotic Decision? — The Critical Vector</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0a0e14; --surface:#111720; --surface2:#182030; --border:rgba(255,255,255,.08); --teal:#00d4aa; --blue:#60a5fa; --red:#e84c4c; --amber:#f59e0b; --purple:#a78bfa; --text:#e8edf5; --text2:#8a9ab5; --text3:#4a5670;}
-  *{box-sizing:border-box;}
-  body{background:var(--bg); color:var(--text); margin:0; padding:2.5rem 1rem 5rem; font-family:'Source Serif 4', Georgia, serif; line-height:1.65;}
-  .page{max-width:920px; margin:0 auto;}
-  h1,h2,h3,.sec-num,.kicker,th,.label,.step-num{font-family:'Syne', sans-serif;}
-  code, .mono{font-family:'IBM Plex Mono', monospace;}
-  .kicker{color:var(--teal); font-family:'IBM Plex Mono',monospace; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600;}
-  h1{font-weight:800; font-size:1.7rem; margin:.4rem 0 .5rem; color:var(--text); line-height:1.3;}
-  header p{font-style:italic; color:var(--text2); font-size:1rem; margin:0 0 .4rem;}
-  .byline{color:var(--text3); font-size:.85rem; margin:0 0 1.5rem;}
-  .alert{background:rgba(0,212,170,.10); border:1px solid rgba(0,212,170,.28); color:#bdf5e8; border-radius:10px; padding:1rem 1.2rem; margin:1.2rem 0 2rem; font-size:.98rem;}
-  .alert strong{color:var(--teal);}
-  .sec-head{display:flex; align-items:baseline; gap:.7rem; padding:.6rem .9rem; border-left:4px solid var(--teal); background:linear-gradient(90deg, rgba(0,212,170,.10), transparent); border-radius:6px; margin-top:2.6rem;}
-  .sec-head.c-blue{border-left-color:var(--blue); background:linear-gradient(90deg, rgba(96,165,250,.12), transparent);}
-  .sec-head.c-red{border-left-color:var(--red); background:linear-gradient(90deg, rgba(232,76,76,.12), transparent);}
-  .sec-head.c-amber{border-left-color:var(--amber); background:linear-gradient(90deg, rgba(245,158,11,.12), transparent);}
-  .sec-head.c-purple{border-left-color:var(--purple); background:linear-gradient(90deg, rgba(167,139,250,.12), transparent);}
-  .sec-num{color:var(--text3); font-size:.85rem; font-weight:600;}
-  .sec-head h2{margin:0; font-size:1.15rem; font-weight:700; color:var(--text);}
-  .tagline{font-style:italic; color:var(--text2); font-size:.92rem; margin:.4rem 0 1rem; padding-left:.9rem;}
-  p{margin:.8rem 0;}
-  .box{background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:1rem 1.2rem; margin:1.1rem 0;}
-  .box.t-teal{border-left:3px solid var(--teal);} .box.t-blue{border-left:3px solid var(--blue);}
-  .box.t-amber{border-left:3px solid var(--amber);} .box.t-purple{border-left:3px solid var(--purple);}
-  .box.t-red{border-left:3px solid var(--red); background:rgba(232,76,76,.06);}
-  .box .label{display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700; margin-bottom:.4rem;}
-  .box.t-teal .label{color:var(--teal);} .box.t-blue .label{color:var(--blue);}
-  .box.t-amber .label{color:var(--amber);} .box.t-purple .label{color:var(--purple);} .box.t-red .label{color:var(--red);}
-  table{width:100%; border-collapse:collapse; margin:1.1rem 0; font-size:.83rem;}
-  th{background:var(--surface2); color:var(--text); text-align:left; padding:.5rem .55rem; font-size:.7rem; text-transform:uppercase; letter-spacing:.04em; font-weight:700; border-bottom:1px solid var(--border);}
-  td{padding:.5rem .55rem; border-bottom:1px solid var(--border); vertical-align:top; color:var(--text);}
-  tr:nth-child(even) td{background:rgba(255,255,255,.02);}
-  td.num{font-family:'IBM Plex Mono',monospace; font-size:.8rem;}
-  tr.sig td{background:rgba(232,76,76,.07);} tr.notsig td{color:var(--text2);}
-  ul.plain{margin:.6rem 0; padding-left:1.3rem;} ul.plain li{margin-bottom:.4rem;}
-  .sources{list-style:none; padding:0; margin:1rem 0; font-size:.85rem; color:var(--text2);}
-  .sources li{padding:.55rem 0; border-bottom:1px solid var(--border);} .sources a{color:var(--teal);}
-  footer{font-style:italic; color:var(--text3); font-size:.85rem; text-align:center; margin-top:3rem; padding-top:1.2rem; border-top:1px solid var(--border);}
-  @media print{
-    :root{--bg:#f4f5f7; --surface:#fff; --surface2:#eef1f4; --border:#d7dde3; --teal:#00a688; --blue:#1d4ed8; --red:#c53030; --amber:#b45309; --purple:#7c3aed; --text:#0f1923; --text2:#4a5670; --text3:#6b7688;}
-    body{background:var(--bg) !important; color:var(--text) !important;}
-    .alert{background:rgba(0,166,136,.08) !important; color:#0f1923 !important;}
-    td{color:var(--text) !important;}
+:root{
+  --bg:#0a0e14; --surface:#111720; --surface2:#182030;
+  --border:rgba(255,255,255,0.08);
+  --teal:#00d4aa; --teal-deep:#00d4aa; --blue:#60a5fa; --red:#e84c4c; --red-soft:#f87171; --amber:#f59e0b; --purple:#a78bfa;
+  --text:#e8edf5; --text2:#8a9ab5; --text3:#4a5670;
+  --hl:var(--amber);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--bg); color:var(--text); font-family:'Source Serif 4', Georgia, serif; font-size:16px; line-height:1.62; -webkit-font-smoothing:antialiased;}
+h1,h2,h3,.label,nav a,th,.tag,.stat .k,.step .n{font-family:'Syne', sans-serif;}
+.mono,.num{font-family:'IBM Plex Mono', monospace;}
+.page{max-width:900px; margin:0 auto; padding:0 24px 60px;}
+header{padding:34px 0 20px; border-bottom:1px solid var(--border);}
+.kicker{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--hl); margin-bottom:10px;}
+h1{font-weight:800; font-size:30px; line-height:1.15; margin:0 0 10px;}
+header p.sub{font-style:italic; color:var(--text2); font-size:15.5px; margin:0 0 12px;}
+.byline{font-size:13px; color:var(--text3); margin:0;}
+.byline a, .sources a, footer a, p a, td a, li a{color:var(--teal-deep);}
+.alert{margin:20px 0; padding:14px 18px; border-radius:10px; font-size:14.5px; color:var(--text);}
+.alert.ok{background:color-mix(in srgb, var(--teal) 10%, transparent); border:1px solid color-mix(in srgb, var(--teal) 28%, transparent);}
+.alert.warn{background:color-mix(in srgb, var(--amber) 10%, transparent); border:1px solid color-mix(in srgb, var(--amber) 28%, transparent);}
+.alert.err{background:color-mix(in srgb, var(--red) 10%, transparent); border:1px solid color-mix(in srgb, var(--red) 28%, transparent);}
+nav.toc{display:flex; flex-wrap:wrap; gap:7px; padding:16px 0; border-bottom:1px solid var(--border);}
+nav.toc a{font-size:12.5px; font-weight:600; color:var(--text2); background:var(--surface); border:1px solid var(--border); padding:7px 12px; border-radius:20px; text-decoration:none; white-space:nowrap;}
+nav.toc a:hover, nav.toc a:focus-visible{color:var(--text); border-color:var(--hl); outline:none;}
+section{padding:28px 0; border-bottom:1px solid var(--border);}
+.sec-head{--hue:var(--teal); display:flex; align-items:baseline; gap:10px; padding:11px 18px; border-left:4px solid var(--hue); background:linear-gradient(90deg, color-mix(in srgb, var(--hue) 10%, transparent), transparent); border-radius:0 8px 8px 0; margin-bottom:14px;}
+.c-blue{--hue:var(--blue);} .c-red{--hue:var(--red);} .c-amber{--hue:var(--amber);} .c-purple{--hue:var(--purple);} .c-teal{--hue:var(--teal);}
+.sec-head.c-grey{border-left-color:var(--text3); background:none;}
+.sec-num{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--text3);}
+h2{font-weight:700; font-size:20px; margin:0;}
+h3{font-size:15px; font-weight:700; margin:18px 0 6px;}
+.tagline{font-style:italic; font-size:14px; color:var(--text2); margin:0 0 12px;}
+p{margin:.75rem 0;}
+.box{--hue:var(--teal); background:var(--surface2); border:1px solid var(--border); border-left:3px solid var(--hue); border-radius:10px; padding:14px 18px; margin:14px 0;}
+.box .label{display:block; font-size:12.5px; font-weight:700; margin-bottom:4px; color:var(--hue);}
+.box p{margin:.4rem 0;}
+.tbl{overflow-x:auto; margin:14px 0;}
+table{width:100%; border-collapse:collapse; font-size:13.6px;}
+th{background:var(--surface2); color:var(--text); text-align:left; padding:9px 11px; font-weight:600; font-size:12px; border-bottom:2px solid var(--border);}
+td{padding:9px 11px; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.45;}
+tr:nth-child(even) td{background:color-mix(in srgb, var(--text) 2%, transparent);}
+td.k{font-family:'Syne',sans-serif; font-weight:700; color:var(--text);}
+td.num, .num{font-family:'IBM Plex Mono', monospace; font-size:13px;}
+.tag{--hue:var(--teal); display:inline-block; font-size:10.5px; font-weight:700; padding:2px 9px; border-radius:20px; white-space:nowrap; margin-bottom:3px; background:color-mix(in srgb, var(--hue) 12%, transparent); color:var(--hue); border:1px solid color-mix(in srgb, var(--hue) 30%, transparent);}
+.tag.v{--hue:var(--teal);} .tag.c{--hue:var(--amber);} .tag.x{--hue:var(--red-soft);} .tag.u{--hue:var(--purple);} .tag.l{--hue:var(--blue);}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:16px 0;}
+.stat{--hue:var(--teal); background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--hue); border-radius:10px; padding:16px 18px;}
+.stat .v{font-family:'IBM Plex Mono', monospace; font-size:24px; font-weight:600; color:var(--hue); line-height:1.1;}
+.stat .k{font-size:12px; font-weight:700; color:var(--text); margin:6px 0 2px;}
+.stat .d{font-size:13px; color:var(--text2); line-height:1.4;}
+.steps{display:grid; gap:10px; margin:14px 0; counter-reset:s;}
+.step{--hue:var(--blue); display:grid; grid-template-columns:42px 1fr; gap:12px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px;}
+.step .n{width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:var(--hue); background:color-mix(in srgb, var(--hue) 12%, transparent); border:1px solid color-mix(in srgb, var(--hue) 30%, transparent);}
+.step h3{margin:2px 0 4px;}
+.step p{margin:.3rem 0; font-size:14.5px;}
+ul.plain, ol.plain{padding-left:1.3rem; margin:.6rem 0;} ul.plain li, ol.plain li{margin-bottom:.45rem;}
+.figure{margin:18px 0; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px;}
+.figure svg{width:100%; height:auto; display:block;}
+.figcap{font-size:12.5px; color:var(--text2); font-style:italic; margin-top:8px;}
+.sources{list-style:none; padding:0; margin:0; font-size:13px; color:var(--text2);}
+.sources li{padding:8px 0; border-bottom:1px solid var(--border);}
+.sources li:last-child{border-bottom:none;}
+.xref{font-size:14px;}
+footer{padding:26px 0 0; font-size:12.5px; color:var(--text3); font-style:italic;}
+.c-blue{--hue:var(--blue)!important;} .c-red{--hue:var(--red)!important;} .c-amber{--hue:var(--amber)!important;} .c-purple{--hue:var(--purple)!important;} .c-teal{--hue:var(--teal)!important;}
+@media (max-width:600px){ h1{font-size:24px;} .page{padding:0 16px 48px;} table{font-size:12.8px;} .step{grid-template-columns:34px 1fr;} }
+@media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
+<style id="cv-print">
+/* ===== CV PRINT v1.0 (per _cv-schema.html) ===== */
+@media print{
+  :root{
+    --bg:#f4f5f7; --surface:#ffffff; --surface2:#f0f2f5; --border:#d7dde3;
+    --teal:#00a688; --teal-deep:#007a63; --blue:#1d4ed8; --red:#c53030; --red-soft:#dc2626;
+    --amber:#b45309; --purple:#7c3aed;
+    --text:#0f1923; --text2:#4a5670; --text3:#6b7688;
   }
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  html, body{background:#f4f5f7 !important; color:#0f1923 !important;}
+  nav.toc{display:none !important;}
+  section, .box, table, .stat, .step, .figure{break-inside:avoid;}
+  h2, .sec-head{break-after:avoid;}
+  a{color:inherit; text-decoration:none;}
+}
 </style>
 <style id="cv-sitebar-css">
 .cv-sitebar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 20px;border-bottom:1px solid rgba(127,127,127,.28);
@@ -67,87 +109,62 @@
 <body>
 <nav class="cv-sitebar" aria-label="The Critical Vector"><a class="cv-sb-home" href="../index.html">The Critical Vector</a><span class="cv-sb-sep">/</span><a href="../locker.html">The Evidence Locker</a><span class="cv-sb-meta">Published 8 Sep 2026 · R. E. Suscitate &amp; A. Systole</span></nav>
 <div class="page">
+<header><div class="kicker" style="color:var(--amber)">The Critical Vector &middot; Discussion &middot; Emergency Medicine &middot; Ultrasound</div>
+<h1>Can POCUS Change the Antibiotic Decision?</h1>
+<p class="sub">Ultrasound can find a source, rule out a mimic and spot pathology that needs drainage. How strong the evidence is for each, how much depends on the operator, and what it would take to show it changes antibiotic decisions.</p>
+<p class="byline">R. E. Suscitate &amp; A. Systole &middot; September 2026.</p>
+<p class="byline">Prompted by Dr. Arihant Jain (<a href="https://www.instagram.com/humans.of.em">@humans.of.em</a>), &ldquo;What if your POCUS probe could change the antibiotic decision?&rdquo; Life on the Frontline (lifeonthefrontline.com).</p></header>
+<nav class="toc"><a href="#framework">The framework</a><a href="#findings">Findings</a><a href="#operator">Operators</a><a href="#validation">Validation</a><a href="#sources">Sources</a></nav>
+<section id="framework">
+<div class="sec-head c-teal"><span class="sec-num">01</span><h2>Find, de-select, control</h2></div>
 
-<header>
-  <div class="kicker">The Critical Vector &middot; Framework Evaluation &mdash; Verified</div>
-  <h1>Can POCUS Change the Antibiotic Decision? Grading a Conceptual Framework</h1>
-  <p>FIND &middot; DE-SELECT &middot; CONTROL &mdash; a proposed three-step POCUS framework for antibiotic decision-making, checked against the actual literature behind each piece.</p>
-  <p class="byline">Original framework, concept, and graphics &copy; Dr. Arihant Jain (<a href="https://www.instagram.com/humans.of.em" style="color:var(--teal);">@humans.of.em</a>), <em>Life on the Frontline</em> &mdash; read the full original article at <a href="https://www.lifeonthefrontline.com" style="color:var(--teal);">lifeonthefrontline.com</a>. This page is an independent third-party evaluation of that framework and is not affiliated with or endorsed by the original author.</p>
-</header>
-
-<div class="alert">
-<strong>Verdict on the source post:</strong> this is unusual for an audit &mdash; there's no trial to check the claims against, because the author explicitly and correctly labels the whole thing "a conceptual framework based on currently available evidence... not yet validated in clinical trials." That disclaimer is accurate, and it's worth crediting: a search for existing POCUS-specific antibiotic-stewardship trials turns up nothing testing this integrated approach. What this audit can do instead is check whether the individual clinical claims inside the framework are themselves literature-supported, piece by piece.
+<p>Undifferentiated sepsis (hypotension, tachypnea, fever, a raised lactate) gives a recognizable phenotype without saying where the problem is, which is the situation that drives broad empiric antibiotics by default. Dr. Arihant Jain&rsquo;s proposed three-step bedside sequence uses point-of-care ultrasound to narrow it:</p>
+<div class="steps">
+<div class="step c-teal"><div class="n">1</div><div><h3>Find</h3><p>A probable anatomic source: lung consolidation with air bronchograms or effusion; gallbladder wall thickening with pericholecystic fluid; a soft-tissue collection, cobblestoning or foreign body.</p></div></div>
+<div class="step c-amber"><div class="n">2</div><div><h3>De-select</h3><p>Non-infectious mimics: dyspnea and hypoxia with diffuse bilateral B-lines, reduced LV function and no focal consolidation point to cardiogenic edema rather than pneumonia.</p></div></div>
+<div class="step c-red"><div class="n">3</div><div><h3>Control</h3><p>Pathology that needs drainage, decompression or surgery rather than antibiotics alone.</p></div></div>
 </div>
+<p>The author presents it as a conceptual framework, not yet validated in trials.</p>
+</section>
+<section id="findings">
+<div class="sec-head c-blue"><span class="sec-num">02</span><h2>The findings behind each step</h2></div>
 
-<div class="sec-head"><span class="sec-num">01</span><h2>The Setup</h2></div>
-<p class="tagline">The framework's actual insight: POCUS is proposed here not as a diagnostic test with a yes/no answer, but as a tool for narrowing where the infection (or non-infection) actually is.</p>
-<p>The pitch is that undifferentiated sepsis presentations &mdash; hypotension, tachypnea, fever, elevated lactate &mdash; give you a recognizable phenotype without telling you where the problem is, which is exactly the situation that drives broad empiric antibiotics by default. The proposed fix is a three-step bedside sequence: <b>FIND</b> a probable anatomic source, <b>DE-SELECT</b> non-infectious mimics that produce a similar clinical picture, and <b>CONTROL</b> &mdash; identify pathology that needs source control (drainage, decompression, surgery) rather than antibiotics alone.</p>
+<div class="box c-blue"><span class="label">Lung</span><p>Meta-analyses put lung ultrasound&rsquo;s pooled sensitivity for pneumonia at 92&ndash;96% and specificity at 90&ndash;96% against chest X-ray or CT, consistently ahead of chest X-ray, especially in the ICU (sensitivity 93% vs 65% in one 2025 Bayesian meta-analysis).</p></div>
+<div class="box c-amber"><span class="label">B-lines are not pneumonia</span><p>Diffuse bilateral B-lines without focal consolidation are the classic interstitial pattern of cardiogenic pulmonary edema (the BLUE protocol). Pneumonia is typically focal and asymmetric: consolidation, air bronchograms, often an effusion. In older multimorbid patients the two often coexist or precipitate each other, and a scan can show both.</p></div>
+<div class="box c-purple"><span class="label">Gallbladder and soft tissue</span><p>Gallstones alone are common and often silent; wall thickening, pericholecystic fluid or a sonographic Murphy sign are what support an active biliary source. Fluid collections, cobblestoning and foreign bodies are standard soft-tissue findings.</p></div>
+</section>
+<section id="operator">
+<div class="sec-head c-red"><span class="sec-num">03</span><h2>Who holds the probe</h2></div>
 
-<div class="sec-head c-blue"><span class="sec-num">02</span><h2>FIND: Checking the Lung Example Against Real Diagnostic Accuracy Data</h2></div>
-<p class="tagline">This pillar has the strongest existing evidence base of the three, even though it's cited generically in the post.</p>
-<p>The framework lists consolidation, air bronchograms, and pleural effusion as findings pointing toward a pulmonary source. This matches real, well-established diagnostic accuracy data: multiple meta-analyses put lung ultrasound's pooled sensitivity for pneumonia at 92&ndash;96% and specificity at 90&ndash;96% against chest X-ray/CT reference standards &mdash; consistently outperforming chest X-ray alone, particularly in ICU populations (LUS sensitivity 93% vs. CXR 65% in one 2025 Bayesian meta-analysis). The gallbladder criteria (gallstones, wall thickening, pericholecystic fluid) and soft-tissue criteria (fluid collection, cobblestoning, foreign body) are standard, accurate sonographic findings for cholecystitis and skin/soft-tissue infection respectively, though worth noting: gallstones alone are common and often asymptomatic &mdash; it's the combination with wall thickening and pericholecystic fluid (or a sonographic Murphy's sign) that actually supports an active biliary source, not stones in isolation.</p>
+<p>The accuracy figures above come largely from experienced sonographers. In a 2024 multicenter study of newly certified operators using handheld devices for pneumonia in the ED (324 patients, four EDs), sensitivity was 31% (26&ndash;36) against expert and CT diagnosis, below chest X-ray&rsquo;s 66&ndash;69% in the same cohort. Among POCUS-credentialed emergency physicians, inter-rater agreement for lung ultrasound was only moderate (&kappa; = 0.56).</p>
+<div class="box c-red"><span class="label">What a negative scan means</span><p>A negative lung scan from a newer operator is much less reassuring than expert-study numbers suggest. Early pneumonia or a deep abscess may also not yet be visible. In undifferentiated sepsis, delayed antibiotics carry a well-established mortality cost, so the false-negative side matters at least as much as the stewardship gains.</p></div>
+</section>
+<section id="validation">
+<div class="sec-head c-amber"><span class="sec-num">04</span><h2>What would settle it</h2></div>
 
-<div class="sec-head c-red"><span class="sec-num">03</span><h2>DE-SELECT: The Cardiogenic Edema Example Is Textbook-Accurate</h2></div>
-<p class="tagline">"B-lines do not equal pneumonia" is correct, well-established teaching, not a novel claim.</p>
-<div class="box t-red">
-<span class="label">Why the distinction holds up</span>
-<p>Diffuse, bilateral B-lines with no focal consolidation are the classic sonographic pattern of cardiogenic pulmonary edema/interstitial syndrome, not pneumonia &mdash; this is core Lichtenstein BLUE-protocol teaching, not a new claim. Pneumonia on lung ultrasound classically shows focal, asymmetric findings: consolidation, air bronchograms, and often a associated effusion. The framework's example (dyspnea + hypoxia + bilateral B-lines + elevated BNP, reduced LV function on cardiac views, no focal consolidation &rarr; more consistent with cardiogenic edema than pneumonia) is a textbook-accurate application of that distinction, not a stretch.</p>
+<p>The individual findings are well evidenced; using them as a structured sequence to change antibiotic decisions has not been tested. Current ED stewardship programs are built around rapid pathogen panels, not ultrasound source-finding. Diagnostic accuracy also isn&rsquo;t the same as changed prescribing: a clinician may see a reassuring scan and still treat empirically.</p>
+<div class="steps">
+<div class="step c-blue"><div class="n">1</div><div><h3>A defined protocol</h3><p>Which views and which findings count, with inter-rater reliability.</p></div></div>
+<div class="step c-blue"><div class="n">2</div><div><h3>A usual-care comparison</h3><p>Clinical judgment alone.</p></div></div>
+<div class="step c-blue"><div class="n">3</div><div><h3>Outcomes beyond prescribing</h3><p>Time to source control, inappropriate antibiotic days, misdiagnosis, downstream harm.</p></div></div>
+<div class="step c-blue"><div class="n">4</div><div><h3>Real operators</h3><p>The clinicians who would use it on shift, not only experts.</p></div></div>
 </div>
-
-<div class="sec-head c-amber"><span class="sec-num">04</span><h2>What "Not Yet Validated" Actually Means Here</h2></div>
-<p class="tagline">The individual pieces are evidence-based. The proposed integration of them into a sequential antibiotic-decision protocol is not.</p>
-<p>A search of the antimicrobial-stewardship literature for ED-based interventions turns up active, real programs &mdash; but they're built around rapid pathogen panels (multiplex viral PCR, point-of-care urine bacterial load testing), not POCUS-guided anatomic source-finding. Nothing in the current literature tests whether applying FIND/DE-SELECT/CONTROL as a structured sequence measurably changes antibiotic initiation, de-escalation, or patient outcomes. That's a genuine, correctly-labeled gap, not an overstated one.</p>
-<div class="box t-amber">
-<span class="label">What a real validation study would need</span>
-<ul class="plain" style="margin:.4rem 0 0;">
-<li>A prospectively defined, reproducible sonographic protocol for each of the three steps (which views, which findings count, inter-rater reliability)</li>
-<li>A comparison arm of usual clinical-judgment-only antibiotic decision-making</li>
-<li>An outcome that matters beyond "antibiotics prescribed or not" &mdash; time to appropriate source control, inappropriate antibiotic days, misdiagnosis rate, or downstream harm avoided</li>
-<li>Operator-dependence accounted for, since POCUS accuracy for each of these applications varies meaningfully with training level in the underlying literature</li>
-</ul>
-</div>
-
-<div class="sec-head c-purple"><span class="sec-num">05</span><h2>The Real Hole: Operator-Dependence Undercuts the Flagship Example</h2></div>
-<p class="tagline">This is the gap that actually matters. The framework's own best-evidenced pillar (lung/pneumonia) has a documented, large accuracy drop the moment you move from expert operators to the clinicians who'd actually be using this framework at 3am.</p>
-<div class="box t-red">
-<span class="label">The number that should be in the original post</span>
-<p>A 2024 multicenter diagnostic accuracy study specifically testing <b>newly certified operators</b> using handheld ultrasound for pneumonia found a sensitivity of just <b>31%</b> (95% CI 26&ndash;36) against expert/CT diagnosis &mdash; significantly <i>worse</i> than chest X-ray's 66&ndash;69% in the same cohort (P&lt;.001). That's a massive gap from the 92&ndash;96% sensitivity figures generally cited for lung ultrasound and pneumonia (this audit included), because those pooled meta-analysis numbers are dominated by studies using experienced sonographers or POCUS-fellowship-trained physicians. A separate North American inter-rater reliability study among POCUS-credentialed <i>emergency physicians</i> (not novices) still found only moderate agreement (&kappa;=0.56) for lung POCUS interpretation.</p>
-</div>
-<p>This matters specifically for this framework because the entire pitch is about influencing real-time antibiotic decisions at the point of care &mdash; which means the relevant accuracy figure isn't "what an expert sonographer can achieve in a validation study," it's "what the on-shift clinician holding the probe can actually see." The framework's carousel doesn't distinguish these, and the gap between them (31% vs. 92&ndash;96% sensitivity for the exact same diagnostic question) is large enough to flip the clinical conclusion: a newly-certified operator's negative lung scan is far less reassuring than the framework implicitly suggests, and treating it as ruling out a pulmonary source could mean withholding antibiotics from someone who actually has pneumonia.</p>
-
-<div class="sec-head c-amber"><span class="sec-num">06</span><h2>Three Smaller Gaps in the Reasoning</h2></div>
-<ul class="plain">
-<li><b>Diagnostic accuracy isn't the same claim as "changes prescribing behavior."</b> Every citation available (this audit's included) measures whether POCUS findings correlate with the correct diagnosis on imaging/CT reference standards. None of it measures whether clinicians who see those findings actually prescribe fewer or more targeted antibiotics as a result &mdash; a clinician might see a reassuring scan and still treat empirically out of risk aversion, especially in a genuinely undifferentiated sepsis presentation. The framework's title claim ("could change the antibiotic decision") is a behavioral claim resting entirely on diagnostic-accuracy evidence, which is a real inferential gap, not just an unvalidated one.</li>
-<li><b>The asymmetry of miss-risk isn't addressed.</b> The framework's examples all illustrate the stewardship side (avoiding unnecessary antibiotics via DE-SELECT). It doesn't address the mirror-image failure mode: early pneumonia or a deep abscess that hasn't yet developed a sonographically visible consolidation or fluid collection. In undifferentiated sepsis, delayed antibiotics carries a well-established mortality cost that generally outweighs the harm of one unnecessary antibiotic course &mdash; a framework built to reduce overuse needs to grapple explicitly with its false-negative risk in the same breath, not just its true-negative wins.</li>
-<li><b>The DE-SELECT examples are cleaner than real patients usually are.</b> Cardiogenic pulmonary edema and pneumonia aren't mutually exclusive in the population this framework targets &mdash; decompensated heart failure and pneumonia frequently coexist or precipitate one another, especially in older, multimorbid ED patients. Presenting "diffuse B-lines + reduced EF = edema, not pneumonia" as a clean either/or is accurate for the textbook case but risks under-representing how often real scans show both patterns simultaneously, where the DE-SELECT step doesn't cleanly resolve the antibiotic question either way.</li>
-</ul>
-
-<div class="sec-head c-blue"><span class="sec-num">07</span><h2>So Is It Promising?</h2></div>
-<p class="tagline">Yes, as a hypothesis for identifying an infection source. Not yet, as a tool you can trust to have actually identified one.</p>
-<p>Split the question in two, because the honest answer is different for each half. <b>Is the underlying idea promising?</b> Yes &mdash; genuinely. The individual sonographic findings behind FIND, DE-SELECT, and CONTROL are legitimately well-evidenced (92&ndash;96% sensitivity/specificity for pneumonia in expert hands, textbook-accurate B-lines-vs-consolidation physiology), the exam is fast, radiation-free, and repeatable, and it's already sitting in most EDs at effectively zero marginal cost to try. That's enough to justify the prospective trial the framework is asking for.</p>
-<p><b>Is it promising as an actual source-identification tool, today, in the hands of the clinician who'd be using it?</b> That's where the promise thins out. The accuracy numbers this framework leans on come from expert operators. The moment you test newly certified operators &mdash; the people who'd actually be running FIND at the bedside &mdash; pneumonia sensitivity drops to 31%, worse than plain chest X-ray. And identification isn't static: early pneumonia or a deep abscess may not yet be sonographically visible, so a negative FIND doesn't mean "no source," it can just mean "not yet visible." Neither of those caveats is in the original post.</p>
-<div class="box t-blue">
-<span class="label">The verdict in one line</span>
-<p>Promising enough to earn the study. Not yet promising enough to trust as an identification tool in a typical operator's hands &mdash; the gap between "can identify" in validation studies and "did identify" at 3am with a newly-credentialed operator is exactly what a real trial needs to close before this becomes practice.</p>
-</div>
-
-<div class="sec-head" style="border-left-color:var(--text3); background:none;"><span class="sec-num">08</span><h2>Bottom Line</h2></div>
-<p>This holds up well for what it actually is: a reasonable synthesis of individually well-evidenced POCUS findings (lung consolidation for pneumonia, diffuse B-lines for cardiogenic edema, gallbladder wall thickening for cholecystitis, soft-tissue collections for abscess) into a not-yet-tested three-step decision sequence. Every specific sonographic claim checks out against the literature, and the honest "conceptual, not clinically validated" framing is accurate. The real hole isn't in what's stated &mdash; it's in what's assumed: that the accuracy demonstrated by expert-operator studies transfers to the clinicians who'd actually be running this framework, when the newly-certified-operator data shows the opposite (31% sensitivity, worse than plain chest X-ray), and that better source-finding automatically translates into changed prescribing, which no cited or available evidence actually measures. Any future validation study needs to test this with the operators who'd really use it, not the experts who built it, and needs an outcome measure that's actually about antibiotic decisions, not just diagnostic concordance.</p>
-
-<div class="sec-head" style="border-left-color:var(--text3); background:none;"><span class="sec-num">09</span><h2>Sources</h2></div>
+<p class="xref">Related on CV: <a href="pocus-guided-shock-resuscitation.html">POCUS-guided shock resuscitation</a></p>
+</section>
+<section id="sources">
+<div class="sec-head c-grey"><span class="sec-num">05</span><h2>Sources</h2></div>
 <ul class="sources">
-<li><b>Jain A.</b> What if your POCUS probe could change the antibiotic decision? <em>Life on the Frontline.</em> <a href="https://www.lifeonthefrontline.com" style="color:var(--teal);">lifeonthefrontline.com</a> &middot; Instagram: <a href="https://www.instagram.com/humans.of.em" style="color:var(--teal);">@humans.of.em</a>. &mdash; the original framework being evaluated here; read it in full before relying on this summary.</li>
-<li>Ohana O, et al. Handheld Ultrasound Devices Used by Newly Certified Operators for Pneumonia in the Emergency Department&mdash;A Diagnostic Accuracy Study. Multicenter study, 324 patients, 4 EDs, 2021&ndash;2022.</li>
-<li>Inter-rater reliability of lung POCUS interpretation among POCUS-credentialed emergency physicians in a North American tertiary care setting (&kappa;=0.56, moderate agreement).</li>
-<li>Lichtenstein DA, Mezière GA. Relevance of lung ultrasound in the diagnosis of acute respiratory failure: the BLUE protocol. <em>Chest.</em> 2008;134(1):117&ndash;125.</li>
+<li>Jain A. What if your POCUS probe could change the antibiotic decision? <em>Life on the Frontline</em>, lifeonthefrontline.com; Instagram @humans.of.em. Framework, concept and graphics &copy; Dr. Arihant Jain.</li>
+<li>Ohana O, et al. Handheld ultrasound devices used by newly certified operators for pneumonia in the emergency department: a diagnostic accuracy study. Multicenter, 324 patients, 4 EDs, 2021&ndash;2022.</li>
+<li>Inter-rater reliability of lung POCUS interpretation among POCUS-credentialed emergency physicians in a North American tertiary care setting (&kappa; = 0.56).</li>
+<li>Lichtenstein DA, M&eacute;zi&egrave;re GA. Relevance of lung ultrasound in the diagnosis of acute respiratory failure: the BLUE protocol. <em>Chest.</em> 2008;134(1):117&ndash;125.</li>
 <li>Alzahrani SA, et al. Systematic review and meta-analysis for the use of ultrasound versus radiology in diagnosing of pneumonia. <em>Crit Ultrasound J.</em> 2017;9:6.</li>
 <li>Lung ultrasound for pneumonia diagnosis: a systematic review and meta-analysis of diagnostic performance. 53 studies, 13,847 patients. 2026.</li>
 <li>Lung ultrasound vs chest radiography for pneumonia diagnosis in critically ill patients in the ICU: a Bayesian network diagnostic meta-analysis. 2025.</li>
 <li>Shi et al. Systematic review and meta-analysis of the accuracy of lung ultrasound and chest radiography in diagnosing community acquired pneumonia in children. <em>Pediatr Pulmonol.</em> 2024.</li>
 </ul>
-
-<footer>The Critical Vector &middot; Direction and magnitude.</footer>
-
+</section>
+<footer>The Critical Vector &middot; Direction and magnitude. Educational reference; verify against current guidelines and local protocol before applying to a patient.</footer>
 </div>
 <script src="../js/stats.js?v=2"></script>
 </body>
