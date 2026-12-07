@@ -8,6 +8,11 @@ final class DataStore: ObservableObject {
     @Published var sectionOrder: [String] = []
 
     private var metaByID: [String: SectionMeta] = [:]
+    private var nativeCache: [String: NativeSection] = [:]
+    private var referenceIndex: [Int: Inlines]?
+
+    /// Settings switch: render sections natively (default) or in the legacy web view.
+    static let nativeRendererKey = "nativeRenderer"
 
     init() {
         load()
@@ -34,6 +39,46 @@ final class DataStore: ObservableObject {
         let nextIdx = (idx + 1) % sectionOrder.count
         guard let prev = metaByID[sectionOrder[prevIdx]], let next = metaByID[sectionOrder[nextIdx]] else { return nil }
         return (prev, next)
+    }
+
+    /// Typed blocks for a section, from Resources/native/<id>.json. Nil when the
+    /// file is missing or doesn't decode; the caller falls back to the web view.
+    func nativeSection(_ id: String) -> NativeSection? {
+        if let cached = nativeCache[id] { return cached }
+        guard let url = Self.nativeFileURL(id), let data = try? Data(contentsOf: url) else { return nil }
+        do {
+            let section = try JSONDecoder().decode(NativeSection.self, from: data)
+            nativeCache[id] = section
+            return section
+        } catch {
+            #if DEBUG
+            print("Native content for \(id) failed to decode: \(error)")
+            #endif
+            return nil
+        }
+    }
+
+    /// A numbered reference (Section 18) for citation taps.
+    func reference(_ n: Int) -> Inlines? {
+        if referenceIndex == nil {
+            var index: [Int: Inlines] = [:]
+            for id in sectionOrder {
+                for block in nativeSection(id)?.blocks ?? [] {
+                    if case let .reference(number, inlines) = block { index[number] = inlines }
+                }
+            }
+            referenceIndex = index
+        }
+        return referenceIndex?[n]
+    }
+
+    /// The native JSON sits in a folder reference (native/), so it keeps its
+    /// subdirectory in the bundle; fall back to the root in case a project
+    /// regeneration flattens it like content/.
+    static func nativeFileURL(_ id: String) -> URL? {
+        Bundle.main.url(forResource: id, withExtension: "json", subdirectory: "native")
+            ?? Bundle.main.url(forResource: id, withExtension: "json", subdirectory: "Resources/native")
+            ?? Bundle.main.url(forResource: id, withExtension: "json")
     }
 
     /// Xcode's Copy Bundle Resources phase flattens the content/ tree, so every

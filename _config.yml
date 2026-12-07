@@ -13,3 +13,5 @@ exclude:
   - Code_Clock_PWA/README.md
   - Code_Clock_PWA/package.json
   - Code_Clock_PWA/tests/
+  - POCUS_Compass_PWA/ios/
+  - POCUS_Compass_PWA/tools/
