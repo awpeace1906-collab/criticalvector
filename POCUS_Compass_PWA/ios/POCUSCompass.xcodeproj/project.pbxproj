@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		76259D90898B8E55D9FF268A /* NativeContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5D6686E4C52172409002F8E /* NativeContent.swift */; };
+		8A01DFC2A94A7AB151F0691F /* BlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D4253C4A82750388687A3EF /* BlockView.swift */; };
+		867131F76B3B39EB1B11F333 /* native in Resources */ = {isa = PBXBuildFile; fileRef = 838544A801C43BC36D86BAA0 /* native */; };
 		00EDBBCDD90C0D426D4AF5E7 /* s06-25.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 7908CD81A4F5BD6403643543 /* s06-25.jpg */; };
 		032ADFA36B252CF572F5222D /* s06-24.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F2F3F399FD913FE1F2D98601 /* s06-24.jpg */; };
 		0E858F4215BB57F6DE7EC31C /* s05-23.png in Resources */ = {isa = PBXBuildFile; fileRef = 05693BFF925AF04036209767 /* s05-23.png */; };
@@ -78,6 +81,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		B5D6686E4C52172409002F8E /* NativeContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeContent.swift; sourceTree = "<group>"; };
+		5D4253C4A82750388687A3EF /* BlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockView.swift; sourceTree = "<group>"; };
+		838544A801C43BC36D86BAA0 /* native */ = {isa = PBXFileReference; lastKnownFileType = folder; path = native; sourceTree = "<group>"; };
 		02CD67CDD0181458A16A54AC /* s05-22.webp */ = {isa = PBXFileReference; path = "s05-22.webp"; sourceTree = "<group>"; };
 		05693BFF925AF04036209767 /* s05-23.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "s05-23.png"; sourceTree = "<group>"; };
 		057A1BC38FAB821680E119F9 /* s01-2.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "s01-2.jpg"; sourceTree = "<group>"; };
@@ -239,6 +245,7 @@
 		95FE38861E5A5A235E9128D9 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				5D4253C4A82750388687A3EF /* BlockView.swift */,
 				C08276DBD852E174033B883A /* HomeView.swift */,
 				D0481C16070B02A5885B38AD /* SectionDetailView.swift */,
 				9F67F61B2FD473A533D114AD /* SettingsView.swift */,
@@ -271,6 +278,7 @@
 		CDB5A67A5E4BBC6AAE7E2E81 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				B5D6686E4C52172409002F8E /* NativeContent.swift */,
 				A4948F4AFFCE77FE472F5DA5 /* Manifest.swift */,
 			);
 			path = Models;
@@ -295,6 +303,7 @@
 			isa = PBXGroup;
 			children = (
 				C324F7E8AEB34E663BA50A63 /* content */,
+				838544A801C43BC36D86BAA0 /* native */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -360,6 +369,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FBF0304BF584E69B4FA12305 /* Assets.xcassets in Resources */,
+				867131F76B3B39EB1B11F333 /* native in Resources */,
 				212CD86ABC5E13813B50F394 /* guide.css in Resources */,
 				D02E1C1FF3031429C5E01627 /* manifest.json in Resources */,
 				3643A532B834F33B88DA3B30 /* mobile.css in Resources */,
@@ -436,6 +446,8 @@
 				6C8A7CBE64151BEF2E5BF1D6 /* SectionDetailView.swift in Sources */,
 				85093C59B49E88EBF9EC7126 /* SettingsView.swift in Sources */,
 				58AF126094FA343F8BB56B03 /* Theme.swift in Sources */,
+				8A01DFC2A94A7AB151F0691F /* BlockView.swift in Sources */,
+				76259D90898B8E55D9FF268A /* NativeContent.swift in Sources */,
 				A081A60F0A076917A59CB8FC /* WebContentView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @AppStorage(DataStore.nativeRendererKey) private var nativeRenderer = true
+
     private var versionString: String {
         let shortVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
@@ -21,6 +23,21 @@ struct SettingsView: View {
                     title: "DISCLAIMER",
                     text: "This app is an educational quick-reference tool, not a substitute for clinical training, judgment, or institutional protocol. Always verify values and techniques independently before applying them to patient care."
                 )
+
+                Toggle(isOn: $nativeRenderer) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Native section view")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundColor(Theme.text)
+                        Text("Turn off to show sections in the original web view.")
+                            .font(.system(size: 12))
+                            .foregroundColor(Theme.textMuted)
+                    }
+                }
+                .tint(Theme.gold)
+                .padding(14)
+                .background(RoundedRectangle(cornerRadius: 8).fill(Theme.navyPanel))
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.border, lineWidth: 1))
 
                 Text(versionString)
                     .font(.system(size: 11.5))
