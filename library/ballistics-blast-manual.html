@@ -121,6 +121,11 @@ hr.rule{border:none; border-top:1px solid var(--border); margin:0 0 20px;}
 a.toc-item{display:block; color:inherit; text-decoration:none; border-radius:4px;}
 a.toc-item:hover, a.toc-item:focus-visible{background:color-mix(in srgb, var(--teal) 8%, transparent);}
 h2.sechead{scroll-margin-top:16px;}
+#contents{scroll-margin-top:16px;}
+.toc-item{padding-left:40px; text-indent:-30px;}
+.toc-num{text-indent:0;}
+.toc-back{display:block; width:max-content; margin:-8px 0 12px auto; font:500 12px/1.4 'IBM Plex Mono',monospace; color:var(--text2); text-decoration:none; padding:2px 6px; border-radius:4px;}
+.toc-back:hover, .toc-back:focus-visible{color:var(--text); background:color-mix(in srgb, var(--teal) 8%, transparent);}
 html{scroll-behavior:smooth;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 .toc-num{display:inline-block; width:30px; font-family:'IBM Plex Mono',monospace; color:var(--teal); font-weight:600;}
@@ -141,6 +146,18 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 .qcard h4{font-family:'Syne',sans-serif; margin:0 0 6px; font-size:14px; color:var(--text);}
 .scrollwrap{overflow-x:auto;}
 @media (max-width:700px){ table{display:block; overflow-x:auto;} .cardgrid{grid-template-columns:1fr;} .titlepage div[style*="display:table"]{display:block !important;} .titlepage div[style*="display:table-cell"]{display:block !important; width:100% !important; padding:0 !important;} .maintitle{font-size:27px;} }
+
+/* wrapping: one measure for prose and tables, no orphaned words */
+.page{max-width:780px;}
+p, li{max-width:none; text-wrap:pretty;}
+td, .callout, .qcard{text-wrap:pretty;}
+.maintitle, .subtitle, h2.sechead, h3.subhead{text-wrap:balance;}
+@media (max-width:700px){
+  th, td{min-width:7em;}
+  th:first-child, td:first-child{min-width:7em;}
+  th:last-child, td:last-child{min-width:20em;}
+}
+@media print{.toc-back{display:none;} .page{max-width:none;}}
 
 /* print: letter pages, light tokens come from the base block */
 @media print{
@@ -190,9 +207,9 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 <!-- ============ TITLE PAGE ============ -->
 <div class="titlepage" style="padding-top:50px;">
   <div class="kicker brand">The Critical Vector · Flight Deck</div>
-  <h1 class="maintitle">Wound Ballistics &amp;<br>Blast Injury Manual</h1>
-  <p class="subtitle">Cavitation mechanics, caliber and range dependent wounding, forensic characterization,<br>
-  body armor interaction, regional trauma, blast physics and TBI, prehospital care, damage control resuscitation,<br>
+  <h1 class="maintitle">Wound Ballistics&nbsp;&amp; Blast Injury Manual</h1>
+  <p class="subtitle">Cavitation mechanics, caliber and range dependent wounding, forensic characterization,
+  body armor interaction, regional trauma, blast physics and TBI, prehospital care, damage control resuscitation,
   underwater blast, CBRN mass casualty framework, and pediatric considerations</p>
   <hr class="rule">
   <h3 class="subhead" style="font-size:13pt;">Scope</h3>
@@ -209,7 +226,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
   mechanics are drawn from open clinical, forensic, and military medical literature and are intended to inform
   diagnosis, triage, and surgical planning.</p>
 
-  <h3 class="subhead" style="font-size:13pt; margin-top:18px;">Contents</h3>
+  <h3 class="subhead" id="contents" style="font-size:13pt; margin-top:18px;">Contents</h3>
   <div style="display:table; width:100%; margin-top:6px;">
     <div style="display:table-cell; width:50%; vertical-align:top; padding-right:14px;">
       <a class="toc-item" href="#sec-1"><span class="toc-num">1</span>Fundamentals of wound ballistics</a>
@@ -243,7 +260,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 1 ============ -->
 <div class="chapter c-steel">
-  <div class="headblock"><h2 class="sechead" id="sec-1">1&nbsp;&nbsp;FUNDAMENTALS OF WOUND BALLISTICS</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-1">1&nbsp;&nbsp;FUNDAMENTALS OF WOUND BALLISTICS</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <h3 class="subhead">Energy, momentum, and what actually wounds tissue</h3>
   <p>A projectile's wounding capacity begins with kinetic energy, KE = &#189;mv&sup2;. Velocity dominates this
   equation. Doubling mass doubles energy, but doubling velocity quadruples it, which is why rifle rounds at
@@ -326,12 +343,12 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 2 ============ -->
 <div class="chapter c-rust">
-  <div class="headblock"><h2 class="sechead" id="sec-2">2&nbsp;&nbsp;CALIBER PROFILES: VELOCITY, TRAJECTORY, CAVITATION, AND RANGE DECAY</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-2">2&nbsp;&nbsp;CALIBER PROFILES: VELOCITY, TRAJECTORY, CAVITATION, AND RANGE DECAY</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>Caliber alone predicts little. Velocity, bullet construction, and barrel length matter more than bore
   diameter. Figures below are representative of common factory loadings; treat them as an order of magnitude
   reference.</p>
   <table class="keeptogether">
-    <tr><th style="width:14%;">Cartridge</th><th style="width:10%;">Class</th><th style="width:11%;">Typical MV (fps)</th><th style="width:11%;">Typical ME (ft-lb)</th><th style="width:54%;">Cavitation pattern</th></tr>
+    <tr><th style="width:14%;">Cartridge</th><th style="width:10%;">Class</th><th style="width:11%;">Typical MV (fps)</th><th style="width:11%;">Typical ME (ft‑lb)</th><th style="width:54%;">Cavitation pattern</th></tr>
     <tr><td>.22 LR</td><td>Handgun/rifle, rimfire</td><td>1,070&ndash;1,640</td><td>95&ndash;140</td><td>Too little energy for meaningful cavitation of either kind. Low mass and blunt profile make it prone to deflection off bone into a nonlinear track rather than exiting; frequently retained.</td></tr>
     <tr><td>.38 Special</td><td>Handgun</td><td>755&ndash;950</td><td>200&ndash;280</td><td>Among the lowest energy common defensive handgun rounds. Wounding relies almost entirely on the permanent crush track; essentially no temporary cavitation.</td></tr>
     <tr><td>9mm Luger</td><td>Handgun</td><td>1,050&ndash;1,200</td><td>350&ndash;400</td><td>Minimal reliable temporary cavitation. Wounding driven almost entirely by permanent crush track and bullet expansion.</td></tr>
@@ -351,8 +368,8 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
   <p>The velocity and energy figures above assume a specific test barrel length, and the same load can wound
   quite differently depending on what actually fired it. A 9mm load loses roughly 70&ndash;100 fps moving from a
   full-size duty pistol down to a 3-inch micro-compact, and gains 200 fps or more moving up to a 16-inch pistol
-  caliber carbine; that carbine swing alone is enough to take a 124-grain load from roughly 360 ft-lb to over 500
-  ft-lb of muzzle energy, a difference that changes whether a hollow point expands reliably. Rifle cartridges are
+  caliber carbine; that carbine swing alone is enough to take a 124-grain load from roughly 360 ft‑lb to over 500
+  ft‑lb of muzzle energy, a difference that changes whether a hollow point expands reliably. Rifle cartridges are
   even more barrel-length sensitive: 5.56x45 loses velocity rapidly out of a short-barreled rifle in the
   10&ndash;11 inch class, and a round that would fragment reliably out of a 14.5- or 20-inch barrel can leave the
   muzzle already below the fragmentation threshold discussed above. The practical point is that a wound's severity
@@ -394,7 +411,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 3 + 4 ============ -->
 <div class="chapter c-teal">
-  <div class="headblock"><h2 class="sechead" id="sec-3">3&nbsp;&nbsp;BULLET CONSTRUCTION AND TISSUE EFFECT</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-3">3&nbsp;&nbsp;BULLET CONSTRUCTION AND TISSUE EFFECT</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>Construction determines how a bullet behaves after the physics of velocity and yaw have set the stage.</p>
   <table class="keeptogether">
     <tr><th style="width:22%;">Design</th><th style="width:39%;">Behavior in tissue</th><th style="width:39%;">Typical wound signature</th></tr>
@@ -410,7 +427,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
   construction, independent of caliber.</p>
 
   <div class="headblock" style="margin-top:14px;">
-  <h2 class="sechead" id="sec-4">4&nbsp;&nbsp;TISSUE SPECIFIC WOUNDING PATTERNS</h2>
+  <h2 class="sechead" id="sec-4">4&nbsp;&nbsp;TISSUE SPECIFIC WOUNDING PATTERNS</h2><a class="toc-back" href="#contents">↑ Contents</a>
   <table class="keeptogether">
     <tr><th style="width:17%;">Tissue / organ</th><th style="width:41%;">Response to cavitation</th><th style="width:42%;">Clinical note</th></tr>
     <tr><td>Skeletal muscle</td><td>High elasticity, tolerates large temporary cavities with modest lasting injury.</td><td>Debride only clearly nonviable tissue; visible damage often overstates true injury.</td></tr>
@@ -428,7 +445,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 <!-- ============ 5 + 6 ============ -->
 <div class="chapter c-slate">
   <div class="headblock">
-  <h2 class="sechead" id="sec-5">5&nbsp;&nbsp;FORENSIC WOUND CHARACTERIZATION: RANGE OF FIRE</h2>
+  <h2 class="sechead" id="sec-5">5&nbsp;&nbsp;FORENSIC WOUND CHARACTERIZATION: RANGE OF FIRE</h2><a class="toc-back" href="#contents">↑ Contents</a>
   <p>Range of fire is read from secondary discharge effects deposited around the entrance wound. This carries
   direct clinical value beyond the medico-legal record: contact and near-contact wounds carry distinct injury
   patterns from gas injection and thermal effect that distant wounds do not.</p>
@@ -447,7 +464,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
     <li>Photograph and diagram discharge findings before cleaning; soot is removable, stippling is not.</li>
   </ul>
 
-  <h2 class="sechead" id="sec-6" style="margin-top:12px;">6&nbsp;&nbsp;BODY ARMOR AND BEHIND ARMOR BLUNT TRAUMA</h2>
+  <h2 class="sechead" id="sec-6" style="margin-top:12px;">6&nbsp;&nbsp;BODY ARMOR AND BEHIND ARMOR BLUNT TRAUMA</h2><a class="toc-back" href="#contents">↑ Contents</a>
   <p>Body armor that stops penetration does not stop all kinetic energy. Behind armor blunt trauma (BABT) results
   when the armor's rear face deforms rapidly and transmits a stress wave, plus shear deformation of the body wall,
   into the chest or abdomen beneath an intact vest.</p>
@@ -462,7 +479,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 7 ============ -->
 <div class="chapter c-crimson">
-  <div class="headblock"><h2 class="sechead" id="sec-7">7&nbsp;&nbsp;PENETRATING NECK TRAUMA</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-7">7&nbsp;&nbsp;PENETRATING NECK TRAUMA</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>The neck concentrates airway, vascular, and aerodigestive structures in a small space with minimal
   protection, so a small entry wound can carry a large differential. Historically the neck was divided into three
   zones to guide surgical versus selective management, though a penetrating track can cross zones and the "no
@@ -490,7 +507,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 <!-- ============ 8 ============ -->
 <div class="chapter c-brick">
   <div class="headblock">
-  <h2 class="sechead" id="sec-8">8&nbsp;&nbsp;THORACIC TRAUMA AND REBOA ZONES</h2>
+  <h2 class="sechead" id="sec-8">8&nbsp;&nbsp;THORACIC TRAUMA AND REBOA ZONES</h2><a class="toc-back" href="#contents">↑ Contents</a>
   <h3 class="subhead">Tension pneumothorax and cardiac tamponade</h3>
   <p>Both are immediately treatable causes of obstructive shock from penetrating (and sometimes blunt) chest
   trauma, and both are clinical diagnoses that should not wait for imaging in an unstable patient. Tension
@@ -516,7 +533,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 9 ============ -->
 <div class="chapter c-gold">
-  <div class="headblock"><h2 class="sechead" id="sec-9">9&nbsp;&nbsp;MANGLED EXTREMITY AND VASCULAR INJURY</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-9">9&nbsp;&nbsp;MANGLED EXTREMITY AND VASCULAR INJURY</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>Ballistic and blast trauma to an extremity raises the salvage-versus-amputation question early, often before
   full imaging is available. The Mangled Extremity Severity Score (MESS) remains the most widely applied bedside
   tool, though its predictive value is better established for identifying limbs that can be salvaged (low score)
@@ -539,7 +556,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 10 + 11 ============ -->
 <div class="chapter c-plum">
-  <div class="headblock"><h2 class="sechead" id="sec-10">10&nbsp;&nbsp;BLAST INJURY: MECHANISM TAXONOMY</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-10">10&nbsp;&nbsp;BLAST INJURY: MECHANISM TAXONOMY</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>Explosive injury is classified by the Department of Defense taxonomy into five mechanisms, primary through
   quinary. A single casualty commonly sustains more than one mechanism simultaneously, and the blast environment
   shifts which mechanism dominates.</p>
@@ -557,7 +574,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
   proportion of primary blast lung and bowel injury. Structural collapse adds heavy quaternary crush injury and
   delayed extraction.</p>
 
-  <h2 class="sechead" id="sec-11" style="margin-top:14px;">11&nbsp;&nbsp;BLAST WAVE PHYSICS: OVERPRESSURE AND SCALED DISTANCE</h2>
+  <h2 class="sechead" id="sec-11" style="margin-top:14px;">11&nbsp;&nbsp;BLAST WAVE PHYSICS: OVERPRESSURE AND SCALED DISTANCE</h2><a class="toc-back" href="#contents">↑ Contents</a>
   <p>A high explosive detonation produces a shock front that outruns the local speed of sound, a brief negative
   pressure phase, and a return to ambient. Peak overpressure at any point falls off steeply, not linearly, with
   distance. Blast engineering describes this with the Hopkinson-Cranz, or cube root, scaling law: scaled distance
@@ -572,7 +589,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 12 ============ -->
 <div class="chapter c-forest">
-  <div class="headblock"><h2 class="sechead" id="sec-12">12&nbsp;&nbsp;PRIMARY BLAST PATHOPHYSIOLOGY</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-12">12&nbsp;&nbsp;PRIMARY BLAST PATHOPHYSIOLOGY</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <h3 class="subhead">Barotrauma at density interfaces</h3>
   <p>The overpressure wave interacts most violently at interfaces between tissues of very different density,
   which is why air filled or air adjacent organs bear the brunt of primary injury. Three named mechanisms describe
@@ -600,7 +617,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 13 + 14 ============ -->
 <div class="chapter c-forest">
-  <div class="headblock"><h2 class="sechead" id="sec-13">13&nbsp;&nbsp;BLAST TRAUMATIC BRAIN INJURY</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-13">13&nbsp;&nbsp;BLAST TRAUMATIC BRAIN INJURY</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>Blast induced traumatic brain injury (bTBI) has been the most common brain injury among survivors of recent
   military conflicts, yet the physical mechanism connecting an overpressure wave to neuronal injury is still
   contested. Three candidate mechanisms dominate the literature and are not mutually exclusive.</p>
@@ -618,7 +635,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
   injury pattern; the diagnosis remains clinical, based on mechanism and symptom trajectory.</p>
 
   <div class="headblock" style="margin-top:14px;">
-  <h2 class="sechead" id="sec-14">14&nbsp;&nbsp;COMBINED INJURY PATTERNS</h2>
+  <h2 class="sechead" id="sec-14">14&nbsp;&nbsp;COMBINED INJURY PATTERNS</h2><a class="toc-back" href="#contents">↑ Contents</a>
   <p>Real world explosive events rarely produce a single blast mechanism in isolation. An IED casualty commonly
   presents with an overlapping combination of primary blast lung or TM rupture, secondary fragment wounds with
   their own cavitation physics, tertiary blunt trauma from being thrown, and quaternary burns or crush injury, all
@@ -638,7 +655,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 15 + 16 ============ -->
 <div class="chapter c-navy">
-  <div class="headblock"><h2 class="sechead" id="sec-15" style="border-color:#1d4ed8;">15&nbsp;&nbsp;IMAGING AND RETAINED FRAGMENT WORKUP</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-15" style="border-color:#1d4ed8;">15&nbsp;&nbsp;IMAGING AND RETAINED FRAGMENT WORKUP</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <ul>
     <li><strong>CT trajectory reconstruction:</strong> plot entry, retained fragments, and exit (if present) on axial and reformatted imaging; a nonlinear or discontinuous track signals yaw, ricochet off bone, or fragmentation, and should prompt a specific search for secondary bone or bullet fragments along a plausible deflected path.</li>
     <li><strong>e-FAST:</strong> extended FAST remains the fastest bedside screen for hemoperitoneum, hemothorax, and pneumothorax in both GSW and blast patients; a negative e-FAST does not exclude retroperitoneal, bowel, or delayed primary blast injury and should not by itself end the workup in a concerning mechanism.</li>
@@ -647,7 +664,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
   </ul>
   <p class="src">CT trajectory and e-FAST practice reflect standard trauma imaging teaching. Retained fragment removal indications drawn from SciELO, Civilian gunshot wounds of the spine: a literature review, and Wheeless' Textbook of Orthopaedics, Gunshot Injuries to the Lumbar Spine. MRI safety synthesized from mriquestions.com, MR Safety Bullets, and Marino et al., Magnetic Resonance Imaging of Patients With Retained Ballistic Projectiles, J Magn Reson Imaging 2026.</p>
 
-  <h2 class="sechead" id="sec-16" style="margin-top:14px; border-color:#1d4ed8;">16&nbsp;&nbsp;ANTIBIOTIC PROPHYLAXIS AND DAMAGE CONTROL SURGERY</h2>
+  <h2 class="sechead" id="sec-16" style="margin-top:14px; border-color:#1d4ed8;">16&nbsp;&nbsp;ANTIBIOTIC PROPHYLAXIS AND DAMAGE CONTROL SURGERY</h2><a class="toc-back" href="#contents">↑ Contents</a>
   <ul>
     <li><strong>Tetanus:</strong> address tetanus immunization status in all penetrating ballistic and blast wounds; give prophylaxis when status is unknown or incomplete, regardless of wound appearance.</li>
     <li><strong>Antibiotics for isolated soft tissue GSW:</strong> evidence for low velocity, soft tissue only gunshot wounds is inconclusive; base the decision on tissue destruction, contamination, time since injury, anatomic location, and velocity rather than reflexive prophylaxis for every wound. A bullet is not sterilized by firing; contamination from clothing and skin flora is well documented.</li>
@@ -660,7 +677,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 <!-- ============ 17 ============ -->
 <div class="chapter c-teal">
   <div class="headblock">
-  <h2 class="sechead" id="sec-17">17&nbsp;&nbsp;PREHOSPITAL CARE: THE MARCH ALGORITHM</h2>
+  <h2 class="sechead" id="sec-17">17&nbsp;&nbsp;PREHOSPITAL CARE: THE MARCH ALGORITHM</h2><a class="toc-back" href="#contents">↑ Contents</a>
   <p>Tactical Combat Casualty Care reordered the trauma primary survey from ABC to MARCH after battlefield data
   showed hemorrhage, not airway compromise, was the dominant preventable cause of death: roughly 91 percent of
   preventable combat deaths were due to hemorrhage versus about 8 percent from airway obstruction and about 1
@@ -684,7 +701,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 18 ============ -->
 <div class="chapter c-gold">
-  <div class="headblock"><h2 class="sechead" id="sec-18">18&nbsp;&nbsp;CLINICAL MANAGEMENT: DAMAGE CONTROL RESUSCITATION</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-18">18&nbsp;&nbsp;CLINICAL MANAGEMENT: DAMAGE CONTROL RESUSCITATION</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>Damage control resuscitation (DCR) is the resuscitation framework built for exactly the injury pattern this
   manual describes: hemorrhagic shock with a high likelihood of trauma induced coagulopathy. Its aim is to break
   the lethal triad of coagulopathy, acidosis, and hypothermia before it becomes self-sustaining.</p>
@@ -703,7 +720,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 19: UNDERWATER BLAST ============ -->
 <div class="chapter c-forest">
-  <div class="headblock"><h2 class="sechead" id="sec-19">19&nbsp;&nbsp;UNDERWATER BLAST INJURY</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-19">19&nbsp;&nbsp;UNDERWATER BLAST INJURY</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>Water is roughly 800 times denser and far less compressible than air, and this single fact reshapes blast
   injury physics. An underwater shock wave travels faster, propagates further with less attenuation, and couples
   into the body far more efficiently than the same charge detonated in air. The practical result: underwater
@@ -730,7 +747,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 20: CBRN FRAMEWORK ============ -->
 <div class="chapter c-crimson">
-  <div class="headblock"><h2 class="sechead" id="sec-20">20&nbsp;&nbsp;CBRN MASS CASUALTY FRAMEWORK</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-20">20&nbsp;&nbsp;CBRN MASS CASUALTY FRAMEWORK</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>Quinary blast injury (Section 10) refers to clinical consequences of contaminants added to or released by a
   device: chemical, biological, radiological, or nuclear (CBRN) material superimposed on a blast or ballistic
   wound. This section covers triage and management framework only; it intentionally omits agent identification,
@@ -757,7 +774,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 21: PEDIATRIC CONSIDERATIONS ============ -->
 <div class="chapter c-gold">
-  <div class="headblock"><h2 class="sechead" id="sec-21" style="color:#7c3aed; border-color:#7c3aed;">21&nbsp;&nbsp;PEDIATRIC BLAST AND BALLISTIC CONSIDERATIONS</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-21" style="color:#7c3aed; border-color:#7c3aed;">21&nbsp;&nbsp;PEDIATRIC BLAST AND BALLISTIC CONSIDERATIONS</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <p>Children are not small adults, and the same explosive device or projectile that wounds an adult can kill a
   child through anatomic and physiologic differences alone. This section covers those differences; it does not
   cover weight-based dosing, which should be drawn from a current pediatric reference or protocol at the point of
@@ -784,7 +801,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 <!-- ============ 22: QUICK REFERENCE CARD ============ -->
 <div class="chapter c-navy">
   <div class="headblock">
-  <h2 class="sechead" id="sec-22" style="border-color:#1d4ed8;">22&nbsp;&nbsp;QUICK REFERENCE SUMMARY CARD</h2>
+  <h2 class="sechead" id="sec-22" style="border-color:#1d4ed8;">22&nbsp;&nbsp;QUICK REFERENCE SUMMARY CARD</h2><a class="toc-back" href="#contents">↑ Contents</a>
   <div class="cardgrid">
     <div class="cardcol">
       <div class="qcard"><h4>Two wounding mechanisms</h4>Crush = permanent cavity (what you must excise). Stretch = temporary cavity (hurts dense/inelastic organs, spares elastic ones).</div>
@@ -809,7 +826,7 @@ tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
 
 <!-- ============ 23: SOURCES ============ -->
 <div class="chapter c-slate">
-  <div class="headblock"><h2 class="sechead" id="sec-23">23&nbsp;&nbsp;PRIMARY SOURCES</h2></div>
+  <div class="headblock"><h2 class="sechead" id="sec-23">23&nbsp;&nbsp;PRIMARY SOURCES</h2><a class="toc-back" href="#contents">↑ Contents</a></div>
   <ul style="font-size:8.1pt; line-height:1.45;">
     <li>Axelsson H, et al. Underwater Blast Injury: A Review of Standards.</li>
     <li>Annals of Biomedical Engineering. An Experimental Model for the Study of Underwater Pressure Waves on the CNS in Rodents (2021).</li>
