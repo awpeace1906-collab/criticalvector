@@ -37,7 +37,6 @@
 		3643A532B834F33B88DA3B30 /* mobile.css in Resources */ = {isa = PBXBuildFile; fileRef = 4B116A7FF8D151A139A98982 /* mobile.css */; };
 		3C661EE62510180EC7B9DDFC /* s06.html in Resources */ = {isa = PBXBuildFile; fileRef = 3CFEC9B5BFDB593BA2E1B61F /* s06.html */; };
 		3D0A5E212600969C7A7F5E33 /* s01-1.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C96255F9486534EAD89A3A44 /* s01-1.jpg */; };
-		45EC9F5F19FB21A27FE2F3B5 /* s01-1-labels.png in Resources */ = {isa = PBXBuildFile; fileRef = FDF02CDD926D736F6EBFB293 /* s01-1-labels.png */; };
 		3D8EFF897E0A2A848139BEEC /* s11.html in Resources */ = {isa = PBXBuildFile; fileRef = F8E2513414F8740C809EBDFD /* s11.html */; };
 		3F06DE2B6752CA7404B82CC3 /* s13.html in Resources */ = {isa = PBXBuildFile; fileRef = C0C3C16B179BAA96BFBA147F /* s13.html */; };
 		3F6F8C5FF4D49A439E7E6753 /* s04-17.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F5EA5232379E41B61397B5E1 /* s04-17.jpg */; };
@@ -205,7 +204,6 @@
 		EBCA2BF1759F645C89EE7FF6 /* s02-6-labels.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "s02-6-labels.png"; sourceTree = "<group>"; };
 		C473F10195DC24AC7AFD7900 /* POCUSCompassApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = POCUSCompassApp.swift; sourceTree = "<group>"; };
 		C96255F9486534EAD89A3A44 /* s01-1.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "s01-1.jpg"; sourceTree = "<group>"; };
-		FDF02CDD926D736F6EBFB293 /* s01-1-labels.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "s01-1-labels.png"; sourceTree = "<group>"; };
 		CB277FF326F186C04AA379C0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		CB5AB4A84DD8564ED02D49CE /* s14.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = s14.html; sourceTree = "<group>"; };
 		CFDEBE7BAE8DB9EC619254B5 /* POCUSCompass.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = POCUSCompass.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -263,7 +261,6 @@
 			isa = PBXGroup;
 			children = (
 				C96255F9486534EAD89A3A44 /* s01-1.jpg */,
-				FDF02CDD926D736F6EBFB293 /* s01-1-labels.png */,
 				057A1BC38FAB821680E119F9 /* s01-2.jpg */,
 				6730C876E73240353B3A5685 /* s01-2-labels.png */,
 				4496B48FFE0852EB6265D691 /* s01-3.jpg */,
@@ -476,7 +473,6 @@
 				D02E1C1FF3031429C5E01627 /* manifest.json in Resources */,
 				3643A532B834F33B88DA3B30 /* mobile.css in Resources */,
 				3D0A5E212600969C7A7F5E33 /* s01-1.jpg in Resources */,
-				45EC9F5F19FB21A27FE2F3B5 /* s01-1-labels.png in Resources */,
 				CDE7A720E8A42D804BC977C5 /* s01-2.jpg in Resources */,
 				C412F34CC93AFD6566489CC7 /* s01-2-labels.png in Resources */,
 				A64E44375D2FF5DE6272B147 /* s01-3.jpg in Resources */,

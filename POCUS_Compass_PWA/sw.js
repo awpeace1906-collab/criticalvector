@@ -33,7 +33,6 @@ const ASSETS = [
   "content/sections/s18.html",
   "content/sections/s19.html",
   "content/images/s01-1.jpg",
-  "content/images/s01-1-labels.png",
   "content/images/s01-2.jpg",
   "content/images/s01-2-labels.png",
   "content/images/s01-3.jpg",
