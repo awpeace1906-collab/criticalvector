@@ -23,7 +23,7 @@ def ruq(X,Y,Z,Rr,T,c):
     g=ell(X,Y,Z,(12.6,2.,5.4),(2.6,3.4,2.),'y',(-20,))+.35*w2; a=a+.5*rim(g,Rr,.12,.4)
     L={'Liver':st(liv)*(1-out)*(Rr>2.2),'Right kidney':st(kid),'Diaphragm':np.exp(-(dia/.12)**2)*(Rr>2.5)*(X<2),'Spine':np.exp(-((Z-13.6)/.3)**2)*vis*(X>-1),'Bowel gas':st(g)}
     L.update({'Fluid under the diaphragm':sub,"Fluid in Morison's pouch":mor*(X<6.5),'Fluid at the liver tip':tip*(X>7.4),'Blood above the diaphragm':fl*out,'Spine seen above the diaphragm':np.exp(-((Z-13.6)/.3)**2)*out} if pos else {'Lung (mirror image of liver)':out*(Rr>3),'Liver tip, no fluid':np.exp(-(liv/.15)**2)*(X>9.3)*(Z<7.5)*(Z>2.6)})
-    return dict(a=np.clip(a,0,1.2),fl=fl*.9,sh=[(rib,.10,3.),(st(g,.1),.20,6.)],lab=L)
+    return dict(a=np.clip(a,0,1.2),fl=fl*.9,sh=[(rib,.001,2.),(st(g,.1),.20,6.)],lab=L)
 def luq(X,Y,Z,Rr,T,c):
     X=X-c.get('br',0.); w=low(X,Y+5,Z); w2=low(X,Y+5,Z,.45); pos=c['pos']; fl=np.zeros_like(X); KC=(6.6,-1.6,9.2)
     dia=ell(np.minimum(X,4.),Y,Z,(4.,0.,7.5),(9.4,12.,14.))+.05*w; push=.95 if pos else 0
@@ -38,7 +38,7 @@ def luq(X,Y,Z,Rr,T,c):
     g=ell(X,Y,Z,(12.4,1.5,6.),(2.6,3.4,2.),'y',(-20,))+.35*w2; a=a+.5*rim(g,Rr,.12,.4)+.6*rim(st_,Rr,.12,.4)*(1-out)
     L={'Spleen':st(spl)*(1-out)*(Rr>2),'Left kidney':st(kid),'Diaphragm':np.exp(-(dia/.12)**2)*(Rr>2.5)*(X<2),'Spine':np.exp(-((Z-13.2)/.3)**2)*vis*(X>-1),'Stomach gas':st(st_)*(1-out),'Bowel gas':st(g)}
     L.update({'Fluid under the diaphragm':sub*(X<3),'Fluid between spleen and kidney':ren,'Fluid at the spleen tip':tip*(X>4.5),'Blood above the diaphragm':fl*out,'Spine seen above the diaphragm':np.exp(-((Z-13.2)/.3)**2)*out} if pos else {'Lung (mirror image of spleen)':out*(Rr>3)})
-    return dict(a=np.clip(a,0,1.2),fl=fl*.9,sh=[(rib,.10,3.),(np.maximum(st(g,.1),st(st_,.1)*(1-out)),.18,6.)],lab=L)
+    return dict(a=np.clip(a,0,1.2),fl=fl*.9,sh=[(rib,.001,2.),(np.maximum(st(g,.1),st(st_,.1)*(1-out)),.18,6.)],lab=L)
 def pelvis(H,R,Z,Rr,T,c):      # H toward the feet, R toward the patient's left
     w=low(H,R+9,Z); w2=low(H,R+9,Z,.45); pos,fem=c['pos'],c['fem']; fl=np.zeros_like(H)
     a=(.145+.035*w+.03*w2).clip(min=.095); bl=ell(H,R,Z,(2.4,0,5.0),(3.5,3.9,2.25),'y',(-12,))+.05*w; L={}
@@ -58,7 +58,7 @@ def pelvis(H,R,Z,Rr,T,c):      # H toward the feet, R toward the patient's left
     a=wall(a,H,R,Z,Rr,1.9); pub=ell(H,R,Z,(6.1,0,3.3),(1.3,3.0,.75),'y',(-25,)); a=a+.8*rim(pub,Rr,.07,.4)
     L['Bladder']=st(bl); L['Pubic bone shadow']=st(pub-.2); L['Bowel']=st(gut)*(Z<9)
     if pos: near=np.abs(R)<3.2 if not c.get('sag') else np.full_like(R,float((np.abs(R)*f).sum()/max(f.sum(),1e-3)<2.9)); beh=f*near; L['Fluid behind the uterus' if fem else 'Fluid behind the bladder']=beh; L['Fluid beside the bladder']=f*(1-near)
-    gas=np.maximum(st(rec,.1),0); return dict(a=np.clip(a,0,1.2),fl=fl,sh=[(st(pub,.04),.06,3.),(gas,.25,6.)],lab=L)
+    gas=np.maximum(st(rec,.1),0); return dict(a=np.clip(a,0,1.2),fl=fl,sh=[(st(pub,.04),.001,2.),(gas,.25,6.)],lab=L)
 psag=lambda X,Y,Z,Rr,T,c:pelvis(X,Y,Z,Rr,T,{**c,'sag':1})
 ptra=lambda X,Y,Z,Rr,T,c:pelvis(Y,X,Z,Rr,T,c)
 def heart(X,Y,Z,Rr,T,c):       # image left = patient's right; Y toward the front of the chest
@@ -80,7 +80,7 @@ def heart(X,Y,Z,Rr,T,c):       # image left = patient's right; Y toward the fron
     if pos: L['Pericardial effusion']=st(pc)*(1-st(ep))
     return dict(a=np.clip(a,0,1.2),fl=fl*.6,sh=[(lung,.25,6.)],lab=L)
 ANTS=(lambda r:[(-3.4+.135*i+r.uniform(-.045,.045),r.uniform(.25,1.),r.uniform(.028,.055),r.uniform(-.015,.03),int(r.integers(1,4)),r.uniform()) for i in range(51)])(np.random.default_rng(5))
-def lung(X,Y,Z,Rr,T,c):        # one rib space held still while the patient breathes
+def lung(X,Y,Z,Rr,T,c):        # one rib space held still while the patient breathes; bone is opaque, so nothing shows under a rib
     # Sliding lives in the pleural line: bright grains march along it and shimmer. The haze below is reverberation, so it barely moves.
     q=c['ph']; mode=c['pos']; pz=2.15+.03*low(X,Y,Z); dx=.42*math.sin(2*math.pi*q); edge=.15+.85*math.sin(2*math.pi*q); w=low(X,Y,Z)
     on=1. if mode==0 else (0. if mode==1 else st(X-edge,.04)); deep=Z>pz; dep=np.clip(Z-pz,0,9)
@@ -95,10 +95,10 @@ def lung(X,Y,Z,Rr,T,c):        # one rib space held still while the patient brea
         return o
     a=a+ants(dx,1.)*on+ants(0.,0.)*(1-on)*.45
     tis=.055+.018*w+.07*np.clip(np.sin(Rr*17+w*2),0,1)*np.clip(.6+.4*low(X,Y,Z,.4),0,1)+.4*np.exp(-((Rr-.18)/.05)**2)+.35*np.exp(-((Rr-.95-.04*w)/.03)**2); a=np.where(deep,a,a+tis)
-    r,rib=bones(np.zeros_like(a),X,Y,Z,Rr,(-2.05,2.05),z=1.62,w=.62,h=.36); m=st(ell(X,Y*.12,Z,(-2.05,0,1.62),(.62,1,.36)),.03)+st(ell(X,Y*.12,Z,(2.05,0,1.62),(.62,1,.36)),.03); a=a*(1-.6*m)+r
+    r,rib=bones(np.zeros_like(a),X,Y,Z,Rr,(-2.2,2.2),z=1.62,w=.62,h=.36); m=st(ell(X,Y*.12,Z,(-2.2,0,1.62),(.62,1,.36)),.03)+st(ell(X,Y*.12,Z,(2.2,0,1.62),(.62,1,.36)),.03); a=a*(1-.6*m)+r
     L={'Rib':m,'Pleural line':np.exp(-((Z-pz)/.08)**2)*(np.abs(X)<1.2),'A-line':np.exp(-((Z-pz*2)/.08)**2)*(np.abs(X)<1.2)}
     if mode==0: L['Shimmer: "ants on a log"']=(np.abs(Z-pz)<.16)*(np.abs(X+.75)<.45)*1.; L['Lung haze stays still']=deep*(np.abs(X+.2)<.8)*(Z<3.7)*(Z>2.8)*1.
     if mode==1: L['No shimmer in the line']=(np.abs(Z-pz)<.16)*(np.abs(X+.75)<.45)*1.
     if mode==2: L['Lung point']=np.exp(-((X-edge)/.08)**2-((Z-pz)/.1)**2); L['Shimmer']=(np.abs(Z-pz)<.16)*(X<edge-.1)*(X>-1.35)*1.; L['No shimmer']=(np.abs(Z-pz)<.16)*(X>edge+.1)*(X<1.35)*1.
-    return dict(a=np.clip(a,0,1.2),sh=[(rib,.05,2.)],lab=L)
+    return dict(a=np.clip(a,0,1.2),sh=[(rib,.001,1.)],lab=L)
 P2=Probe('curvi',depth=15,half=35,R=4.5); PH=Probe('curvi',depth=15.5,half=38,R=3.2); PL=Probe('linear',depth=4.7,width=5.6)
