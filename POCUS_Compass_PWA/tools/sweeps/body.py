@@ -21,7 +21,7 @@ def ruq(X,Y,Z,Rr,T,c):
         sub=st(np.maximum(np.maximum(-liv+.02,dia+.03),np.maximum(X+3.2,np.abs(Z-6.2)-4.3)),.05); a,fl=fluid(a,fl,np.maximum(np.maximum(mor,tip),sub))
     a,fl,out,vis=chest(a,fl,X,Y,Z,Rr,w,w2,dia,pos,(-9.8,0,5.6)); a=spine(a,X,Y,Z,w,vis); a=wall(a,X,Y,Z,Rr,1.7); a,rib=bones(a,X,Y,Z,Rr,(-1.3,),w=.42,h=.3)
     g=ell(X,Y,Z,(12.6,2.,5.4),(2.6,3.4,2.),'y',(-20,))+.35*w2; a=a+.5*rim(g,Rr,.12,.4)
-    L={'Liver':st(liv)*(1-out)*(Rr>2.2),'Right kidney':st(kid),'Diaphragm':np.exp(-(dia/.12)**2)*(Rr>2.5)*(X<2),'Spine':np.exp(-((Z-13.6)/.3)**2)*vis*(X>-1),'Bowel gas':st(g)}
+    L={'Liver':st(liv)*(1-out)*(Rr>2.2),'Right kidney':st(kid),'Diaphragm':np.exp(-(dia/.12)**2)*(Rr>2.5)*(X<2),'Spine':np.exp(-((Z-13.6)/.3)**2)*vis*(X>-1),'Bowel gas':st(g),'Rib shadow':np.clip(np.cumsum(rib,0),0,1)*(Rr>4)*(Rr<8)}
     L.update({'Fluid under the diaphragm':sub,"Fluid in Morison's pouch":mor*(X<6.5),'Fluid at the liver tip':tip*(X>7.4),'Blood above the diaphragm':fl*out,'Spine seen above the diaphragm':np.exp(-((Z-13.6)/.3)**2)*out} if pos else {'Lung (mirror image of liver)':out*(Rr>3),'Liver tip, no fluid':np.exp(-(liv/.15)**2)*(X>9.3)*(Z<7.5)*(Z>2.6)})
     return dict(a=np.clip(a,0,1.2),fl=fl*.9,sh=[(rib,.001,2.),(st(g,.1),.20,6.)],lab=L)
 def luq(X,Y,Z,Rr,T,c):
@@ -36,7 +36,7 @@ def luq(X,Y,Z,Rr,T,c):
         ren=st(np.maximum(np.maximum(-spl,-kid),np.maximum(spl+kid-1.05,np.maximum(np.abs(X-4.2)-2.6,kz+.2))),.05); tip=st(np.maximum(np.maximum(-spl,spl-(.75+.2*w)),np.maximum(3.6-X,np.maximum(-kid,Z-9.))),.05); a,fl=fluid(a,fl,np.maximum(np.maximum(sub,ren),tip))
     a,fl,out,vis=chest(a,fl,X,Y,Z,Rr,w,w2,dia,pos,(-8.8,0,5.0)); a=spine(a,X,Y,Z,w,vis,13.); a=wall(a,X,Y,Z,Rr,1.5); a,rib=bones(a,X,Y,Z,Rr,(-6.7,),z=1.1,w=.42,h=.3)
     g=ell(X,Y,Z,(12.4,1.5,6.),(2.6,3.4,2.),'y',(-20,))+.35*w2; a=a+.5*rim(g,Rr,.12,.4)+.6*rim(st_,Rr,.12,.4)*(1-out)
-    L={'Spleen':st(spl)*(1-out)*(Rr>2),'Left kidney':st(kid),'Diaphragm':np.exp(-(dia/.12)**2)*(Rr>2.5)*(X<2),'Spine':np.exp(-((Z-13.2)/.3)**2)*vis*(X>-1),'Stomach gas':st(st_)*(1-out),'Bowel gas':st(g)}
+    L={'Spleen':st(spl)*(1-out)*(Rr>2),'Left kidney':st(kid),'Diaphragm':np.exp(-(dia/.12)**2)*(Rr>2.5)*(X<2),'Spine':np.exp(-((Z-13.2)/.3)**2)*vis*(X>-1),'Stomach gas':st(st_)*(1-out),'Bowel gas':st(g),'Rib shadow':np.clip(np.cumsum(rib,0),0,1)*(Rr>4)*(Rr<8)}
     L.update({'Fluid under the diaphragm':sub*(X<3),'Fluid between spleen and kidney':ren,'Fluid at the spleen tip':tip*(X>4.5),'Blood above the diaphragm':fl*out,'Spine seen above the diaphragm':np.exp(-((Z-13.2)/.3)**2)*out} if pos else {'Lung (mirror image of spleen)':out*(Rr>3)})
     return dict(a=np.clip(a,0,1.2),fl=fl*.9,sh=[(rib,.001,2.),(np.maximum(st(g,.1),st(st_,.1)*(1-out)),.18,6.)],lab=L)
 def pelvis(H,R,Z,Rr,T,c):      # H toward the feet, R toward the patient's left
