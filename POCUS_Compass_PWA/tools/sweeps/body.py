@@ -79,19 +79,26 @@ def heart(X,Y,Z,Rr,T,c):       # image left = patient's right; Y toward the fron
     L={'Liver':st(liv)*(Rr>1.8),'Pericardium':np.exp(-(pc/.12)**2)*(Z>11)}; L.update({n:st(d)*(Z>0) for n,d in V.items()}); L['IVC entering RA']=st(ivc)*(Y<-1.4)
     if pos: L['Pericardial effusion']=st(pc)*(1-st(ep))
     return dict(a=np.clip(a,0,1.2),fl=fl*.6,sh=[(lung,.25,6.)],lab=L)
+ANTS=(lambda r:[(-3.4+.135*i+r.uniform(-.045,.045),r.uniform(.25,1.),r.uniform(.028,.055),r.uniform(-.015,.03),int(r.integers(1,4)),r.uniform()) for i in range(51)])(np.random.default_rng(5))
 def lung(X,Y,Z,Rr,T,c):        # one rib space held still while the patient breathes
-    q=c['ph']; mode=c['pos']; pz=2.15+.03*low(X,Y,Z); dx=.75*math.sin(2*math.pi*q); edge=.35+.95*math.sin(2*math.pi*q)
-    on=1. if mode==0 else (0. if mode==1 else st(X-edge,.05)); Xs=X-dx; w=low(X,Y,Z); lw=samp(LOW,Xs+3,Y,Z*0+2,.06); a=np.zeros_like(X)+.0
-    deep=Z>pz; still=samp(LOW,X,Y,Z*.3,.05); dep=np.clip(Z-pz,0,9)
-    sand=(.030+.008*samp(LOW,Xs,Y,Z,.02)).clip(min=.018)*np.exp(-dep*.25); quiet=.014*np.exp(-dep*.2); a=np.where(deep,sand*on+quiet*(1-on),a)
-    for k in(2,): a=a+np.exp(-((Z-pz*k)/.05)**2)*.10*(1-.45*on)
-    for bx,g in((-.75,.16),(.55,.11)): a=a+deep*on*g*np.exp(-((Xs-bx)/(.045+.02*dep))**2)*(1 if g>.12 else np.exp(-dep*1.4))
-    a=a+np.exp(-((Z-pz)/.045)**2)*(.75+.34*lw*on+.10*still*(1-on))
-    tis=.10+.03*w+.10*np.clip(np.sin(Rr*17+w*2),0,1)*np.clip(.6+.4*low(X,Y,Z,.4),0,1)+.4*np.exp(-((Rr-.18)/.05)**2)+.35*np.exp(-((Rr-.95-.04*w)/.03)**2); a=np.where(deep,a,a+tis)
+    # Sliding lives in the pleural line: bright grains march along it and shimmer. The haze below is reverberation, so it barely moves.
+    q=c['ph']; mode=c['pos']; pz=2.15+.03*low(X,Y,Z); dx=.42*math.sin(2*math.pi*q); edge=.15+.85*math.sin(2*math.pi*q); w=low(X,Y,Z)
+    on=1. if mode==0 else (0. if mode==1 else st(X-edge,.04)); deep=Z>pz; dep=np.clip(Z-pz,0,9)
+    a=np.where(deep,(.024+.006*samp(LOW,X,Y,Z,.02)).clip(min=.014)*np.exp(-dep*.28)*(1+.10*on*np.sin(2*math.pi*q+9*samp(LOW,X,Y,Z,.015))),0.)
+    a=a+np.exp(-((Z-pz*2)/.05)**2)*.09
+    a=a+np.exp(-((Z-pz)/.045)**2)*(.30+.06*samp(LOW,X,Y,Z*0+1,.02))              # wall side of the pleura: never moves
+    def ants(shift,tw):
+        o=np.zeros_like(a)
+        for bx,g,wd,oz,k,f in ANTS:
+            v=g*((1-tw)+tw*(.55+.45*math.sin(2*math.pi*(k*q+f)))); h=np.exp(-((X-shift-bx)/wd)**2); o=o+1.5*h*v*np.exp(-((Z-pz-.03-oz)/.04)**2)
+            if g>.8: o=o+h*deep*.10*v*np.exp(-dep*3.2)                             # short comet tail, gone within half a centimetre
+        return o
+    a=a+ants(dx,1.)*on+ants(0.,0.)*(1-on)*.45
+    tis=.055+.018*w+.07*np.clip(np.sin(Rr*17+w*2),0,1)*np.clip(.6+.4*low(X,Y,Z,.4),0,1)+.4*np.exp(-((Rr-.18)/.05)**2)+.35*np.exp(-((Rr-.95-.04*w)/.03)**2); a=np.where(deep,a,a+tis)
     r,rib=bones(np.zeros_like(a),X,Y,Z,Rr,(-2.05,2.05),z=1.62,w=.62,h=.36); m=st(ell(X,Y*.12,Z,(-2.05,0,1.62),(.62,1,.36)),.03)+st(ell(X,Y*.12,Z,(2.05,0,1.62),(.62,1,.36)),.03); a=a*(1-.6*m)+r
     L={'Rib':m,'Pleural line':np.exp(-((Z-pz)/.08)**2)*(np.abs(X)<1.2),'A-line':np.exp(-((Z-pz*2)/.08)**2)*(np.abs(X)<1.2)}
-    if mode==0: L['Pleura slides with each breath']=deep*(np.abs(X+.2)<.8)*(Z<3.6)*(Z>2.7)*1.
-    if mode==1: L['Nothing moves below the pleura']=deep*(np.abs(X)<.8)*(Z<3.6)*(Z>2.7)*1.
-    if mode==2: L['Lung point']=np.exp(-((X-edge)/.08)**2-((Z-pz)/.1)**2); L['Lung sliding']=deep*on*(Z<3.7)*(Z>2.6)*(np.abs(X)<1.35); L['No sliding']=deep*(1-on)*(Z<3.7)*(Z>2.6)*(np.abs(X)<1.5)
+    if mode==0: L['Shimmer: "ants on a log"']=(np.abs(Z-pz)<.16)*(np.abs(X+.75)<.45)*1.; L['Lung haze stays still']=deep*(np.abs(X+.2)<.8)*(Z<3.7)*(Z>2.8)*1.
+    if mode==1: L['No shimmer in the line']=(np.abs(Z-pz)<.16)*(np.abs(X+.75)<.45)*1.
+    if mode==2: L['Lung point']=np.exp(-((X-edge)/.08)**2-((Z-pz)/.1)**2); L['Shimmer']=(np.abs(Z-pz)<.16)*(X<edge-.1)*(X>-1.35)*1.; L['No shimmer']=(np.abs(Z-pz)<.16)*(X>edge+.1)*(X<1.35)*1.
     return dict(a=np.clip(a,0,1.2),sh=[(rib,.05,2.)],lab=L)
 P2=Probe('curvi',depth=15,half=35,R=4.5); PH=Probe('curvi',depth=15.5,half=38,R=3.2); PL=Probe('linear',depth=4.7,width=5.6)

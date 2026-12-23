@@ -7,7 +7,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter1d
 from body import *
 W,H,COLS=480,360,6; OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','content')
 INLINE={'Liver','Spleen','Right kidney','Left kidney','Bladder','Uterus','Prostate','RV','LV','RA','LA','Rib'}
-HOT=('Fluid','Blood','effusion','Lung point','Nothing moves','No sliding','Spine seen')
+HOT=('Fluid','Blood','effusion','Lung point','No shimmer','Spine seen')
 S=lambda f,name,clear,pos:dict(u=f,name=name,clear=clear,pos=pos)
 def path(K): return lambda u:dict(zip(('x0','tilt'),interp(K,u)))
 CLIPS=[
@@ -41,9 +41,9 @@ for sex,f in(('f',1),('m',0)):
        S(.76,'Beside the bladder','Bowel and fat on both sides, no black shapes.','Black on one or both sides. This was the most common pelvic site in the study.'),
        S(1,'Over the dome','Past the top of the bladder: only bowel.','Black between bowel loops above the bladder.')])]
 br=lambda u:dict(_ph=u)
-CLIPS.append(dict(id='lung',tab='Lung',title='Front of the chest, each side',how='Hold still over one rib space and watch the pleural line through full breaths. Then repeat lower and on the other side.',ends=('Breath in','Breath out'),fn=lung,pr=PL,n=24,path=br,loop=True,
+CLIPS.append(dict(id='lung',tab='Lung',title='Front of the chest, each side',how='Hold still over one rib space and watch the pleural line through full breaths. Then repeat lower and on the other side.',ends=('Breath in','Breath out'),fn=lung,pr=PL,n=30,path=br,loop=True,
   states=(('clear','Sliding',dict(pos=0)),('ptx','No sliding',dict(pos=1)),('point','Lung point',dict(pos=2))),stops=[
-   dict(u=0,name='Watch the pleural line',clear='The line shimmers and the texture and B-line below it move with each breath. No pneumothorax at this spot only.',ptx='The line is there but nothing below it moves, and no B-lines come off it. Suspect pneumothorax. Apnea, a mainstem tube or old scarring can look the same.',point='Sliding comes in and out from one side as lung touches the wall and pulls away. This confirms the edge of a pneumothorax.')]))
+   dict(u=0,name='Watch the pleural line',clear='The bright line shimmers and its grains march back and forth with each breath, like ants on a log. Watch the line itself: the gray haze below hardly moves. This rules out pneumothorax at this spot only.',ptx='The line is bright but frozen: nothing marches along it. Suspect pneumothorax. Apnea, a mainstem tube or old scarring can look the same.',point='The shimmer comes in from one side with each breath and stops partway along the line, where lung pulls away from the wall. This confirms the edge of a pneumothorax.')]))
 def raster(pr,m): return pr.scan(np.clip(m,0,1).astype(np.float32),W,H)
 def job(a):
     ci,si=a; c=CLIPS[ci]; key,_,ctx=c['states'][si]; n=c['n']; fr=[]; raw=[]
@@ -54,6 +54,7 @@ def job(a):
         fr.append(c['pr'].image(c['fn'],k,W=W,H=H,**p)); X,Y,Z,T,Rr=c['pr'].grid(**p); L=c['fn'](X,Y,Z,Rr,T,k)['lab']; row={}
         for nme,m in L.items():
             q=raster(c['pr'],m)>130; area=int(q.sum()); thin=nme in('Diaphragm','Pericardium','Spine','Pleural line','A-line','Liver tip, no fluid','Lung point','Endometrial stripe','Spine seen above the diaphragm')
+            if 'himmer' in nme: thin=True
             if area<(80 if thin else 420) or (nme in ("Blood above the diaphragm","Lung (mirror image of liver)","Lung (mirror image of spleen)") and area<3500): continue
             if thin: yy,xx=np.nonzero(q); j=np.argmin((xx-np.median(xx))**2+(yy-np.median(yy))**2); y,x=yy[j],xx[j]
             else:
