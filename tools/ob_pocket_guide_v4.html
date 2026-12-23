@@ -244,6 +244,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--fn);display:flex;fle
 </div>
 <script>
 const SRC="ACOG 2024 &middot; OBLS 2024 &middot; NICHD 2023 &middot; FIGO 2023 &middot; AAFP 2024 &middot; AHA 2025";
+const NOTICE=`<div class="al i" style="margin:12px 0 4px"><span class="ali">&#8505;</span><div>Educational reference only, not a substitute for clinical judgment. Verify doses against current labeling and local protocol. <a href="mailto:thecriticalvector@gmail.com?subject=OB%20Pocket%20Guide%20error%20report" style="color:inherit;text-decoration:underline">Report an error</a></div></div>`;
 const DRUGS=[
   {cat:"OB EMERGENCIES",items:[
     {n:"Magnesium sulfate",d:"4&ndash;6g IV/20&ndash;30min &rarr; 1&ndash;2g/hr",t:"Eclampsia PPx/Tx; antidote: CaGluconate 1g IV"},
@@ -251,12 +252,12 @@ const DRUGS=[
     {n:"Hydralazine (severe HTN)",d:"5&ndash;10mg IV q20min; max 20mg",t:"Onset 10&ndash;20 min; reflex tachycardia"},
     {n:"Nifedipine (severe HTN)",d:"10&ndash;20mg PO q20min; max 50mg/hr",t:"Compatible with MgSO&#8324;; onset 20 min"},
     {n:"Oxytocin (PPH 1st-line)",d:"20&ndash;40 U/L at 250&ndash;500 mL/hr IV",t:"Never rapid IV bolus; avoid cardiac arrest"},
-    {n:"TXA (PPH)",d:"1g IV over 10 min within 3hr",t:"WOMAN trial: reduces maternal mortality"},
+    {n:"TXA (PPH)",d:"1g IV over 10 min within 3hr",t:"WOMAN trial: fewer deaths from bleeding; give early"},
     {n:"Carboprost (PPH)",d:"0.25mg IM q15min; max 8 doses",t:"Avoid in asthma; bronchoconstrictor"},
     {n:"Methylergonovine (PPH)",d:"0.2mg IM q2&ndash;4h",t:"Avoid in hypertension; not IV"},
   ]},
   {cat:"TOCOLYTICS",items:[
-    {n:"Nifedipine (tocolysis)",d:"10&ndash;20mg PO q4&ndash;6h",t:"1st-line tocolytic; avoid with mag (hypotension)"},
+    {n:"Nifedipine (tocolysis)",d:"10&ndash;20mg PO q4&ndash;6h",t:"1st-line tocolytic; can be given with MgSO&#8324; but watch for hypotension"},
     {n:"Indomethacin",d:"50&ndash;100mg PO/PR load &rarr; 25&ndash;50mg q4&ndash;6h",t:"Best &lt;32 wks; limit 48&ndash;72h (PDA risk)"},
     {n:"Terbutaline",d:"0.25mg SQ q20&ndash;30min (max 3 doses)",t:"Short-term only; not for maintenance (FDA black box)"},
   ]},
@@ -337,7 +338,7 @@ obemerg:{label:"OB Emergencies",icon:"&#x1F6A8;",subs:{
 <li>Occurs at amniotomy, delivery, or immediately postpartum</li>
 <li>Treatment: immediate cardiovascular support &rarr; RCD &rarr; MTP (1:1:1) &rarr; ECPR if refractory arrest</li>
 <li>TXA 1g IV for DIC/hemorrhage component; cryoprecipitate for fibrinogen &lt;200</li>
-<li>ECPR: 87.7% survival to discharge in MCA cases (57 cases, 2020 review)</li></ul></div>
+<li>ECPR: high survival in published case reports (87.7% of 57 cases, 2020 review), but survivors are more likely to be published; expect lower</li></ul></div>
 </div></div>
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Sepsis in Pregnancy &mdash; Antibiotic Selection</span><span class="bd bd3">OBLS Table 4.12</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
@@ -365,7 +366,7 @@ obemerg:{label:"OB Emergencies",icon:"&#x1F6A8;",subs:{
 <div class="dv"></div>
 <div class="thr g3"><div>Uterotonic</div><div>Dose</div><div>Key Notes</div></div>
 <div class="tr g3"><div class="dn">Oxytocin (1st-line)</div><div class="dd">20&ndash;40 U/L at 250&ndash;500 mL/hr</div><div class="d2">Never rapid IV bolus &mdash; cardiac arrest risk; infusion is standard</div></div>
-<div class="tr g3"><div class="dn">TXA</div><div class="dd">1g IV/10 min (within 3hr)</div><div class="d2">WOMAN trial: &darr; maternal mortality; repeat 1g if still bleeding at 30 min</div></div>
+<div class="tr g3"><div class="dn">TXA</div><div class="dd">1g IV/10 min (within 3hr)</div><div class="d2">WOMAN trial: &darr; death from bleeding (1.5 vs 1.9%), not all-cause death or hysterectomy; repeat 1g if still bleeding at 30 min</div></div>
 <div class="tr g3"><div class="dn">Misoprostol (2nd-line)</div><div class="dd">600&ndash;1000 mcg PR/SL/buccal</div><div class="d2">If oxytocin unavailable; shivering and pyrexia common</div></div>
 <div class="tr g3"><div class="dn">Methylergonovine</div><div class="dd">0.2 mg IM q2&ndash;4h</div><div class="d2">Avoid if hypertensive; causes sustained uterine contraction</div></div>
 <div class="tr g3"><div class="dn">Carboprost (Hemabate)</div><div class="dd">0.25 mg IM q15min (max 8)</div><div class="d2">Avoid in asthma (bronchoconstriction); effective in atony</div></div><div class="tr g3"><div class="dn">Uterine balloon tamponade</div><div class="dd">Bakri balloon or Foley catheter</div><div class="d2">FIGO/AAFP: controls &gt;80% of PPH unresponsive to uterotonics; confirms uterus as source; use before surgical intervention</div></div>
@@ -391,8 +392,9 @@ obemerg:{label:"OB Emergencies",icon:"&#x1F6A8;",subs:{
 <div class="ir"><div class="il">Maintenance</div><div class="iv m">1&ndash;2g/hr IV infusion</div></div>
 <div class="ir"><div class="il">Therapeutic level</div><div class="iv m">4&ndash;7 mEq/L</div></div>
 <div class="ir"><div class="il">Monitor q1h</div><div class="iv">DTRs (if absent &rarr; stop); RR (&ge;12/min); UO (&ge;25 mL/hr)</div></div>
-<div class="ir"><div class="il">Loss of DTRs</div><div class="iv m">~7&ndash;10 mEq/L &mdash; stop infusion</div></div>
-<div class="ir"><div class="il">Respiratory arrest</div><div class="iv m">~12&ndash;15 mEq/L</div></div>
+<div class="ir"><div class="il">Loss of DTRs</div><div class="iv m">&gt;7 mEq/L (&gt;8.5 mg/dL) &mdash; stop infusion</div></div>
+<div class="ir"><div class="il">Respiratory depression</div><div class="iv m">&gt;10 mEq/L (&gt;12 mg/dL)</div></div>
+<div class="ir"><div class="il">Cardiac arrest</div><div class="iv m">&gt;25 mEq/L (&gt;30 mg/dL)</div></div>
 <div class="ir"><div class="il">Antidote</div><div class="iv">Calcium gluconate 1g IV over 3 min</div></div>
 <div class="ir"><div class="il">IM route (no IV)</div><div class="iv">10g total &mdash; 5g each gluteal muscle</div></div><div class="ir"><div class="il">IO route</div><div class="iv">Same dosing as IV; preferred site: proximal humerus</div></div><div class="ir"><div class="il">Duration postpartum</div><div class="iv">Continue 24h after delivery or last seizure</div></div>
 </div></div>
@@ -401,7 +403,7 @@ obemerg:{label:"OB Emergencies",icon:"&#x1F6A8;",subs:{
 <div class="crit"><div class="ct">Tennessee Criteria</div><ul><li><strong>H:</strong> Hemolysis &mdash; LDH &gt;600 U/L, schistocytes on smear, total bilirubin &gt;1.2 mg/dL</li><li><strong>EL:</strong> Elevated Liver enzymes &mdash; AST/ALT &gt;2&times; ULN</li><li><strong>LP:</strong> Low Platelets &mdash; &lt;100,000/&mu;L</li></ul></div>
 <div class="ir"><div class="il">Deliver &ge;34 weeks</div><div class="iv">Promptly after stabilization</div></div>
 <div class="ir"><div class="il">Deliver &lt;34 weeks</div><div class="iv">Steroids + stabilize; deliver if deteriorating or &ge;34 wks reached</div></div>
-<div class="ir"><div class="il">Platelet transfusion</div><div class="iv">&lt;50k with bleeding; &lt;20k prophylactic pre-cesarean</div></div>
+<div class="ir"><div class="il">Platelet transfusion</div><div class="iv">Active bleeding with thrombocytopenia, or &lt;50k before cesarean; lower threshold for vaginal delivery per hematology/local protocol</div></div>
 </div></div>
 </div>`},
   shoulder:{label:"Shoulder Dystocia / Cord Prolapse",updated:"ACOG 2023",content:()=>`
@@ -474,7 +476,7 @@ labor:{label:"Labor &amp; Delivery",icon:"&#x1F476;",subs:{
 <div class="cb">
 <ul class="sl">
 <li><span class="sn">1</span><span>Reposition (L/R lateral decubitus; knee-chest for cord prolapse)</span></li>
-<li><span class="sn">2</span><span>O&#8322; 10 L/min via NRB face mask</span></li>
+<li><span class="sn">2</span><span>O&#8322; only if the mother is hypoxemic; not for fetal resuscitation alone</span></li>
 <li><span class="sn">3</span><span>IV fluid bolus 500 mL LR (if hypotension or tachysystole)</span></li>
 <li><span class="sn">4</span><span>Discontinue oxytocin and/or prostaglandins immediately</span></li>
 <li><span class="sn">5</span><span>Treat maternal hypotension: ephedrine 5&ndash;10 mg IV OR phenylephrine 50&ndash;100 mcg IV</span></li>
@@ -511,7 +513,7 @@ labor:{label:"Labor &amp; Delivery",icon:"&#x1F476;",subs:{
   induction:{label:"Induction / Augmentation",updated:"ACOG 2023",content:()=>`
 <div class="cf"><div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Induction of Labor &mdash; Methods &amp; Dosing</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="al g"><span class="ali">&#9733;</span><strong>ARRIVE trial:</strong> Elective induction at 39 weeks in low-risk nulliparas did NOT increase cesarean rate and may reduce perinatal morbidity/mortality. Shifted standard of practice.</div>
+<div class="al g"><span class="ali">&#9733;</span><strong>ARRIVE trial:</strong> Elective induction at 39 weeks in low-risk nulliparas lowered the cesarean rate, with no significant difference in the perinatal composite outcome. Reasonable to offer after shared decision-making.</div>
 <div class="thr g3"><div>Method</div><div>Dosing</div><div>Key Notes</div></div>
 <div class="tr g3"><div class="dn">Misoprostol (PV)</div><div class="dd">25 mcg PV q3&ndash;6h</div><div class="d2">Contraindicated in prior uterine surgery; do NOT use concurrently with oxytocin</div></div>
 <div class="tr g3"><div class="dn">Misoprostol (PO)</div><div class="dd">50 mcg PO q4h</div><div class="d2">Less uterine hyperstimulation than PV route; convenient</div></div>
@@ -530,7 +532,7 @@ antepartum:{label:"Antepartum",icon:"&#x1F930;",subs:{
 <div class="tr g3"><div class="dn">11&ndash;16 wks</div><div class="d2">Preeclampsia screening (MAP + uterine artery Doppler + PAPP-A + PlGF &mdash; FMF algorithm)</div><div class="d2">If high risk: start aspirin 81mg/day before 16 wks</div></div>
 <div class="tr g3"><div class="dn">15&ndash;20 wks</div><div class="d2">Quad screen (AFP, hCG, uE3, inhibin A) if no cfDNA; anatomy ultrasound 18&ndash;22 wks</div><div class="d2">Elevated AFP: NTD, abdominal wall defect, twins, incorrect dates</div></div>
 <div class="tr g3"><div class="dn">24&ndash;28 wks</div><div class="d2">1-hr GCT (50g); if &ge;140 mg/dL &rarr; 3-hr GTT; CBC; Rh-negative: anti-D titer + RhoGAM 300 mcg</div><div class="d2">GDM cutoff: some institutions use 130 mg/dL (higher sensitivity)</div></div>
-<div class="tr g3"><div class="dn">35&ndash;37 wks</div><div class="d2">GBS vaginal-rectal swab; fetal presentation; delivery planning; Group B strep prophylaxis planning</div><div class="d2">GBS+ &rarr; prophylaxis in labor (penicillin G preferred)</div></div>
+<div class="tr g3"><div class="dn">36&ndash;37 wks</div><div class="d2">GBS vaginal-rectal swab at 36&#8304;&ndash;37&#8310; wks; fetal presentation; delivery planning; Group B strep prophylaxis planning</div><div class="d2">GBS+ &rarr; prophylaxis in labor (penicillin G preferred)</div></div>
 </div></div></div>`},
   hypertension:{label:"HTN &amp; GDM in Pregnancy",updated:"CHAP/ACOG 2024",content:()=>`
 <div class="cg">
@@ -561,7 +563,7 @@ antepartum:{label:"Antepartum",icon:"&#x1F930;",subs:{
 <div class="tr g3"><div class="dn">Magnesium (neuroprotection)</div><div class="dd">&lt;32 wks</div><div class="d2">4&ndash;6g load &rarr; 1&ndash;2g/hr; reduces cerebral palsy risk (BEAM trial); give until delivery or &ge;12h</div></div>
 <div class="tr g3"><div class="dn">Tocolysis (48h only)</div><div class="dd">&lt;34 wks</div><div class="d2">Goal: time for steroids; nifedipine preferred; indomethacin &lt;32 wks; no maintenance tocolysis</div></div>
 <div class="tr g3"><div class="dn">GBS prophylaxis</div><div class="dd">Any PTL</div><div class="d2">Unknown GBS status: treat as positive if &lt;37 wks</div></div>
-<div class="tr g3"><div class="dn">Progesterone</div><div class="dd">16&ndash;36 wks (singleton + prior PTB)</div><div class="d2">17&alpha;-hydroxyprogesterone caproate 250mg IM weekly; vaginal progesterone 200mg/night if short cervix</div></div>
+<div class="tr g3"><div class="dn">Progesterone</div><div class="dd">Short cervix (singleton)</div><div class="d2">Vaginal progesterone 200mg nightly. <strong>17-OHPC (Makena) is no longer used:</strong> FDA withdrew approval in April 2023</div></div>
 </div></div></div>`},
 }},
 gynemerg:{label:"GYN Emergencies",icon:"&#x1F6A8;",subs:{
@@ -609,8 +611,8 @@ gynemerg:{label:"GYN Emergencies",icon:"&#x1F6A8;",subs:{
 <div class="cg">
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Discriminatory Zone &amp; &beta;-hCG Interpretation</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="ir"><div class="il">Discriminatory zone</div><div class="iv m">1500&ndash;3000 mIU/mL (TVUS should see IUP)</div></div>
-<div class="ir"><div class="il">Below discriminatory zone</div><div class="iv">Serial &beta;-hCG q48h; IUP: should &uarr; &ge;53&ndash;66% in 48h; ectopic: plateau or &uarr; &lt;53%</div></div>
+<div class="ir"><div class="il">Discriminatory zone</div><div class="iv m">Up to 3500 mIU/mL (use a high cutoff so an early viable IUP is not missed)</div></div>
+<div class="ir"><div class="il">Below discriminatory zone</div><div class="iv">Serial &beta;-hCG q48h; minimum expected 48h rise for a viable IUP depends on the starting level: 49% if &lt;1500, 40% if 1500&ndash;3000, 33% if &gt;3000. A slower rise suggests ectopic or early loss</div></div>
 <div class="ir"><div class="il">Falling &beta;-hCG (&gt;50% in 48h)</div><div class="iv">Likely complete miscarriage; can observe if patient stable</div></div>
 <div class="ir"><div class="il">Rh-negative patients</div><div class="iv">RhoGAM 300 mcg IM regardless of &beta;-hCG level</div></div>
 </div></div>
@@ -901,7 +903,7 @@ gyn:{label:"Gynecology",icon:"&#x1F52C;",subs:{
 <tr><td class="dn">Combined OCP</td><td class="dd">7%</td><td>&lt;1%</td><td>Daily; DVT risk with estrogen; MEC 3&ndash;4 in smokers &ge;35yr; 24/4 or 21/7 formulations</td></tr>
 <tr><td class="dn">Progestin-only pill</td><td class="dd">7%</td><td>&lt;1%</td><td>Safe with breastfeeding, HTN, smoking, migraines with aura; strict timing (norethindrone &plusmn;3h)</td></tr>
 <tr><td class="dn">Male condom</td><td class="dd">13%</td><td>2%</td><td>Only method with STI protection; combine with hormonal for dual efficacy</td></tr>
-<tr><td class="dn">Levonorgestrel EC (Plan B)</td><td class="dd">&mdash;</td><td>&mdash;</td><td>1.5 mg PO ASAP; best if &le;72h; works up to 120h; reduced efficacy if BMI &gt;75 kg</td></tr>
+<tr><td class="dn">Levonorgestrel EC (Plan B)</td><td class="dd">&mdash;</td><td>&mdash;</td><td>1.5 mg PO ASAP; best if &le;72h; works up to 120h; reduced efficacy at higher weight (about &gt;75 kg) or BMI</td></tr>
 <tr><td class="dn">Ulipristal (ella) EC</td><td class="dd">&mdash;</td><td>&mdash;</td><td>30mg PO; effective 72&ndash;120h; better than LNG at 72&ndash;120h window; Rx required</td></tr>
 </table>
 </div></div></div>`},
@@ -927,8 +929,8 @@ mfm:{label:"Fetal Medicine",icon:"&#x1F52C;",subs:{
 <div class="cb">
 <div class="ir"><div class="il">Normal S/D ratio</div><div class="iv m">&lt;3 after 30 wks; decreases as GA increases</div></div>
 <div class="ir"><div class="il">Elevated S/D ratio</div><div class="iv">Increased placental resistance &mdash; monitor closely; weekly Doppler</div></div>
-<div class="ir"><div class="il">Absent end-diastolic flow</div><div class="iv" style="color:var(--a4)">Deliver &ge;34 wks; daily surveillance if &lt;34 wks</div></div>
-<div class="ir"><div class="il">Reversed end-diastolic flow</div><div class="iv" style="color:var(--a2)">Deliver ASAP regardless of GA &mdash; severe fetal compromise</div></div>
+<div class="ir"><div class="il">Absent end-diastolic flow</div><div class="iv" style="color:var(--a4)">Deliver at 33&ndash;34 wks (SMFM); close surveillance until then</div></div>
+<div class="ir"><div class="il">Reversed end-diastolic flow</div><div class="iv" style="color:var(--a2)">Admit, steroids, frequent CTG; deliver at 30&ndash;32 wks (SMFM), sooner for non-reassuring testing</div></div>
 <div class="dv"></div>
 <div class="crit"><div class="ct">FGR Definitions</div><ul><li>Severe FGR: EFW &lt;3rd percentile OR absent/reversed end-diastolic flow</li><li>FGR: EFW &lt;10th percentile with abnormal Doppler or concurrent maternal condition</li><li>SGA: EFW &lt;10th percentile alone &mdash; may be constitutionally small</li></ul></div>
 </div></div>
@@ -958,12 +960,12 @@ scores:{label:"Scores &amp; Tools",icon:"&#x1F4CA;",subs:{
 <div class="ir"><div class="il">4&ndash;6</div><div class="iv" style="color:var(--a4)">Moderate depression &mdash; stimulation, supplemental O&#8322;</div></div>
 <div class="ir"><div class="il">0&ndash;3</div><div class="iv" style="color:var(--a2)">Severe &mdash; initiate NRP immediately</div></div>
 </div></div>
-<div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">NRP &mdash; Neonatal Resuscitation</span><span class="bd bd2">AAP 2021</span></div><span class="ca o">&#9662;</span></div>
+<div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">NRP &mdash; Neonatal Resuscitation</span><span class="bd bd2">AHA/AAP 2025</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <ul class="sl">
 <li><span class="sn">1</span><span>Warm, dry, stimulate; clear secretions if needed; position airway</span></li>
 <li><span class="sn">2</span><span>Assess: tone, breathing, HR within first 60 seconds</span></li>
-<li><span class="sn">3</span><span>HR &lt;100 or absent/gasping breathing &rarr; PPV with 21% O&#8322; (&ge;36 wks); 21&ndash;30% (&lt;35 wks)</span></li>
+<li><span class="sn">3</span><span>HR &lt;100 or absent/gasping breathing &rarr; PPV starting at 21% O&#8322; (&ge;35 wks), 21&ndash;30% (32&ndash;34&#8310; wks), &ge;30% (&lt;32 wks); titrate to SpO&#8322;</span></li>
 <li><span class="sn">4</span><span>SpO&#8322; targets: 1min=60&ndash;65%; 2min=65&ndash;70%; 3min=70&ndash;75%; 5min=80&ndash;85%; 10min=85&ndash;95%</span></li>
 <li><span class="sn">5</span><span>HR &lt;60 after 30 sec PPV &rarr; intubate + chest compressions (3:1 ratio, 90 compressions + 30 breaths/min)</span></li>
 <li><span class="sn">6</span><span>Epinephrine 0.01&ndash;0.03 mg/kg IV (preferred) or 0.05&ndash;0.10 mg/kg ETT q3&ndash;5min if HR &lt;60 despite compressions</span></li>
@@ -975,19 +977,20 @@ refs:{label:"References",updated:"2026",content:()=>`
 <div class="cb">
 <div class="sl">OBSTETRIC EMERGENCIES</div>
 <div class="tr g2"><div class="dn">OBLS 2024</div><div class="dd">Obstetric Life Support Manual 2024. obls.org — maternal cardiac arrest, perimortem C/S, OB emergencies.</div></div>
-<div class="tr g2"><div class="dn">AHA 2025</div><div class="dd">Jeejeebhoy FM, et al. Cardiac Arrest in Pregnancy: AHA Scientific Statement. Circulation 2025. doi:10.1161/CIR.0000000000001300</div></div>
+<div class="tr g2"><div class="dn">AHA 2025</div><div class="dd">Cao D, et al. Part 10: Adult and Pediatric Special Circumstances of Resuscitation. Circulation 2025;152(16_suppl_2):S578-S672. doi:10.1161/CIR.0000000000001380</div></div>
 <div class="tr g2"><div class="dn">ACOG PB 183 2017</div><div class="dd">Postpartum Hemorrhage. ACOG Practice Bulletin 183. Obstet Gynecol 2017;130(4):e168-e186. doi:10.1097/AOG.0000000000002351</div></div>
 <div class="tr g2"><div class="dn">ACOG PB 222 2020</div><div class="dd">Gestational Hypertension and Preeclampsia. Obstet Gynecol 2020;135(6):e237-e260. doi:10.1097/AOG.0000000000003891</div></div>
 <div class="sl" style="margin-top:8px">FETAL MONITORING</div>
 <div class="tr g2"><div class="dn">NICHD 2023</div><div class="dd">NICHD Fetal Monitoring Workshop. EFM Research Guidelines for Interpretation. Updated 2023. Am J Obstet Gynecol.</div></div>
 <div class="tr g2"><div class="dn">ACOG PB 106 2009</div><div class="dd">Intrapartum Fetal Heart Rate Monitoring (reaffirmed 2024). ACOG Practice Bulletin 106. Obstet Gynecol 2009;114(1):192-202.</div></div>
-<div class="tr g2"><div class="dn">FIGO 2023</div><div class="dd">FIGO Consensus Guidelines on Intrapartum Fetal Monitoring 2023. Int J Gynaecol Obstet 2023. doi:10.1002/ijgo.14865</div></div>
+<div class="tr g2"><div class="dn">FIGO 2015</div><div class="dd">Ayres-de-Campos D, et al. FIGO consensus guidelines on intrapartum fetal monitoring: Cardiotocography. Int J Gynaecol Obstet 2015;131(1):13-24. doi:10.1016/j.ijgo.2015.06.020</div></div>
 <div class="sl" style="margin-top:8px">HYPERTENSION &amp; MEDICAL</div>
 <div class="tr g2"><div class="dn">CHAP/ACOG 2024</div><div class="dd">Tita AT, et al. Treatment of Mild Chronic Hypertension during Pregnancy (CHAP Trial). NEJM 2022;386:1781-1792. ACOG updated guidance 2024. doi:10.1056/NEJMoa2201295</div></div>
-<div class="tr g2"><div class="dn">CDC MEC 2024</div><div class="dd">U.S. Medical Eligibility Criteria for Contraceptive Use 2024. MMWR 2024;73(3). doi:10.15585/mmwr.rr7303a1</div></div>
+<div class="tr g2"><div class="dn">CDC MEC 2024</div><div class="dd">U.S. Medical Eligibility Criteria for Contraceptive Use 2024. MMWR Recomm Rep 2024;73(4):1-126. doi:10.15585/mmwr.rr7304a1</div></div>
 <div class="sl" style="margin-top:8px">POCUS IN OB</div>
-<div class="tr g2"><div class="dn">ACOG 2021 POCUS</div><div class="dd">Point-of-Care Ultrasound in Obstetrics and Gynecology. Obstet Gynecol 2021;138(3):e106-e116. doi:10.1097/AOG.0000000000004531</div></div>
-<div class="tr g2"><div class="dn">AIUM 2023</div><div class="dd">AIUM Practice Parameter for Obstetric Ultrasound 2023. J Ultrasound Med 2023. doi:10.1002/jum.16026</div></div>
+<div class="tr g2"><div class="dn">SMFM 2020</div><div class="dd">Consult Series #52: Diagnosis and management of fetal growth restriction. Am J Obstet Gynecol 2020 (reaffirmed 2024). publications.smfm.org</div></div>
+<div class="tr g2"><div class="dn">WOMAN 2017</div><div class="dd">Early tranexamic acid in post-partum haemorrhage. Lancet 2017;389:2105-2116. doi:10.1016/S0140-6736(17)30638-4</div></div>
+<div class="tr g2"><div class="dn">AIUM 2023</div><div class="dd">AIUM Practice Parameter for Obstetric Ultrasound 2023. aium.org</div></div>
 <div class="tr g2"><div class="dn">Disclaimer</div><div class="dd">Educational reference only. Not a substitute for clinical judgment. Verify all protocols against current institutional guidelines and the most recent published evidence.</div></div>
 </div></div></div>`},
 }},
@@ -1026,7 +1029,7 @@ function sub(sk,uk){
   const el=document.getElementById(`si-${sk}-${uk}`);
   if(el)el.classList.add('on');
   const s=D[sk].subs[uk],p=D[sk];
-  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}`;
+  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}${NOTICE}`;
   document.getElementById('co').scrollTop=0;
   if(window.innerWidth<=640)closeSb();
 }

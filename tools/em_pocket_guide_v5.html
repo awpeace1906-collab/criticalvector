@@ -260,14 +260,15 @@ body{background:var(--bg);color:var(--tx);font-family:var(--fn);display:flex;fle
   <div class="qrp" id="qr"></div>
 </div>
 <script>
-const SRC="AHA 2023 &middot; ACEP &middot; ATLS 11th &middot; ACLS 2020 &middot; ESETT";
+const NOTICE=`<div class="al i" style="margin:12px 0 4px"><span class="ali">&#8505;</span><div>Educational reference only, not a substitute for clinical judgment. Verify doses against current labeling and local protocol. <a href="mailto:thecriticalvector@gmail.com?subject=EM%20Pocket%20Guide%20error%20report" style="color:inherit;text-decoration:underline">Report an error</a></div></div>`;
+const SRC="AHA 2025 &middot; SSC 2026 &middot; ACEP &middot; ATLS 11th &middot; ESETT";
 const DRUGS=[
   {cat:"RESUSCITATION",items:[
     {n:"Epinephrine (arrest)",d:"1mg IV/IO q3&ndash;5min",t:"PALS: 0.01mg/kg; no role for high-dose"},
     {n:"Amiodarone (VF/pVT)",d:"300mg IV &rarr; 150mg",t:"1st: 300mg bolus; 2nd: 150mg"},
     {n:"Lidocaine (alt VF/pVT)",d:"1&ndash;1.5 mg/kg IV",t:"Alternative to amiodarone; 0.5&ndash;0.75mg/kg repeat"},
     {n:"Adenosine (SVT)",d:"6mg rapid IV &rarr; 12mg &rarr; 12mg",t:"Rapid push large bore; flush immediately"},
-    {n:"Atropine (bradycardia)",d:"0.5mg IV q3&ndash;5min (max 3mg)",t:"AV block, symptomatic sinus brady"},
+    {n:"Atropine (bradycardia)",d:"1mg IV q3&ndash;5min (max 3mg)",t:"AV block, symptomatic sinus brady"},
     {n:"Calcium chloride",d:"1g IV over 3&ndash;5 min",t:"Hyperkalemia, hypocalcemia, CCB OD"},
   ]},
   {cat:"RSI DRUGS",items:[
@@ -280,19 +281,20 @@ const DRUGS=[
   {cat:"SHOCK / VASOPRESSORS",items:[
     {n:"Epinephrine (anaphylaxis)",d:"0.3&ndash;0.5mg IM (1:1000) lateral thigh",t:"1st-line ALWAYS; no contraindication in anaphylaxis"},
     {n:"Norepinephrine",d:"0.01&ndash;3 mcg/kg/min",t:"1st-line septic/distributive shock"},
-    {n:"Phenylephrine (bolus)",d:"100&ndash;200 mcg IV bolus",t:"Neurogenic shock; pure alpha; avoid low-CO"},
+    {n:"Phenylephrine (bolus)",d:"100&ndash;200 mcg IV bolus",t:"Push-dose bridge; pure alpha; reflex bradycardia; avoid in low CO or neurogenic shock with bradycardia"},
     {n:"Dopamine",d:"5&ndash;20 mcg/kg/min",t:"Cardiogenic + hypotension; arrhythmogenic"},
   ]},
   {cat:"NEUROLOGY",items:[
     {n:"Lorazepam (SE)",d:"0.1mg/kg IV (max 4mg) q5min x2",t:"1st-line benzo for status epilepticus"},
     {n:"Levetiracetam (SE)",d:"60 mg/kg IV (max 4500mg)",t:"2nd-line; equal to fosphenytoin (ESETT trial)"},
-    {n:"Alteplase (stroke)",d:"0.9mg/kg IV (max 90mg); 10% bolus then 60 min",t:"Within 4.5hr; AHA 2023"},
-    {n:"Alteplase (massive PE)",d:"100mg IV over 2hr",t:"Or 0.6mg/kg over 15min if arrest"},
+    {n:"Tenecteplase (stroke)",d:"0.25mg/kg IV single bolus (max 25mg)",t:"Within 4.5hr; alternative to alteplase; AHA/ASA 2026"},
+    {n:"Alteplase (stroke)",d:"0.9mg/kg IV (max 90mg); 10% bolus then 60 min",t:"Within 4.5hr; AHA/ASA 2026"},
+    {n:"Alteplase (massive PE)",d:"100mg IV over 2hr",t:"Cardiac arrest: 50mg IV bolus, may repeat in 15 min"},
   ]},
   {cat:"TOXICOLOGY",items:[
     {n:"N-acetylcysteine (APAP)",d:"150mg/kg/60min &rarr; 50mg/kg/4hr &rarr; 100mg/kg/16hr",t:"Best <8hr; use Rumack nomogram"},
     {n:"Naloxone (opioid OD)",d:"0.4&ndash;2mg IV/IM/IN q2&ndash;3min",t:"Titrate to respirations; infusion at 2/3 effective dose/hr"},
-    {n:"Physostigmine",d:"1&ndash;2mg IV slow (5 min)",t:"Anticholinergic toxidrome; monitor for cholinergic excess"},
+    {n:"Physostigmine",d:"1&ndash;2mg IV slow (5 min)",t:"Pure anticholinergic toxidrome only. AVOID if TCA possible or QRS wide"},
     {n:"NaHCO3 (TCA)",d:"1&ndash;2 mEq/kg IV; target pH 7.50&ndash;7.55",t:"QRS >100ms, hypotension, or arrhythmia from TCA"},
   ]},
   {cat:"ANALGESIA",items:[
@@ -303,7 +305,7 @@ const DRUGS=[
 ];
 const D={
 resus:{label:"Resuscitation",icon:"&#x2764;&#xFE0F;",subs:{
-  acls:{label:"ACLS / Cardiac Arrest",updated:"AHA 2020",content:()=>`
+  acls:{label:"ACLS / Cardiac Arrest",updated:"AHA 2025",content:()=>`
 <div class="cf"><div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Cardiac Arrest &mdash; Shockable vs Non-Shockable</span><span class="bd bd1">AHA 2020</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="al e"><span class="ali">&#9888;</span>CPR quality is the most impactful intervention. Push hard (&ge;2 in / 5 cm), push fast (100&ndash;120/min), full recoil, minimize interruptions (&lt;10 sec). Avoid excessive ventilation.</div>
@@ -333,25 +335,26 @@ resus:{label:"Resuscitation",icon:"&#x2764;&#xFE0F;",subs:{
 <div class="dv"></div>
 <div class="thr g3"><div>Rhythm</div><div>Cardioversion Energy</div><div>Notes</div></div>
 <div class="tr g3"><div class="dn">VF / pVT</div><div class="dd">200J biphasic (max device energy)</div><div class="d2">Escalate with each shock; defibrillate immediately</div></div>
-<div class="tr g3"><div class="dn">Stable SVT (narrow)</div><div class="dd">50&ndash;100J synchronized</div><div class="d2">Adenosine first if narrow; synchronized</div></div>
-<div class="tr g3"><div class="dn">AFib (unstable)</div><div class="dd">120&ndash;200J biphasic synchronized</div><div class="d2">Stable: rate control first</div></div>
-<div class="tr g3"><div class="dn">Atrial flutter</div><div class="dd">50&ndash;100J synchronized</div><div class="d2">Usually 50J effective</div></div>
+<div class="tr g3"><div class="dn">SVT (narrow, regular)</div><div class="dd">100J synchronized</div><div class="d2">Adenosine first if stable; cardiovert if unstable</div></div>
+<div class="tr g3"><div class="dn">Monomorphic VT with pulse</div><div class="dd">100J synchronized</div><div class="d2">Escalate if no response; polymorphic or pulseless = defibrillate</div></div>
+<div class="tr g3"><div class="dn">AFib (unstable)</div><div class="dd">&ge;200J biphasic synchronized</div><div class="d2">Stable: rate control first</div></div>
+<div class="tr g3"><div class="dn">Atrial flutter</div><div class="dd">200J synchronized</div><div class="d2">Higher first energy improves first-shock success</div></div>
 </div></div></div>
 <div class="cg">
-<div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Post-ROSC Care</span><span class="bd bd3">ACLS 2020</span></div><span class="ca o">&#9662;</span></div>
+<div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Post-ROSC Care</span><span class="bd bd3">AHA 2025</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="thr g2"><div>Target</div><div>Goal</div></div>
-<div class="tr g2"><div class="dn">SpO&#8322;</div><div class="dd">94&ndash;99% (avoid hyperoxia)</div></div>
+<div class="tr g2"><div class="dn">SpO&#8322;</div><div class="dd">90&ndash;98% (avoid hypoxia and hyperoxia)</div></div>
 <div class="tr g2"><div class="dn">PaCO&#8322;</div><div class="dd">35&ndash;45 mmHg (normocapnia)</div></div>
 <div class="tr g2"><div class="dn">MAP</div><div class="dd">&ge;65 mmHg</div></div>
-<div class="tr g2"><div class="dn">Temperature</div><div class="dd">TTM 32&ndash;36&deg;C &times;24h if comatose (TTM2: normothermia 37&deg;C also acceptable)</div></div>
+<div class="tr g2"><div class="dn">Temperature</div><div class="dd">If not following commands: hold a constant 32&ndash;37.5&deg;C for &ge;36h; prevent fever</div></div>
 <div class="tr g2"><div class="dn">Glucose</div><div class="dd">140&ndash;180 mg/dL</div></div>
 <div class="tr g2"><div class="dn">12-lead ECG</div><div class="dd">Immediate &mdash; STEMI &rarr; cath lab regardless of coma (AHA 2023)</div></div>
 </div></div>
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Bradycardia &amp; Tachycardia Management</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="thr g3"><div>Condition</div><div>First-line</div><div>Second-line</div></div>
-<div class="tr g3"><div class="dn">Symptomatic Bradycardia</div><div class="dd">Atropine 0.5mg IV q3&ndash;5min (max 3mg)</div><div class="d2">Transcutaneous pacing; dopamine 2&ndash;10 mcg/kg/min; epinephrine 2&ndash;10 mcg/min</div></div>
+<div class="tr g3"><div class="dn">Symptomatic Bradycardia</div><div class="dd">Atropine 1mg IV q3&ndash;5min (max 3mg)</div><div class="d2">Transcutaneous pacing; dopamine 2&ndash;10 mcg/kg/min; epinephrine 2&ndash;10 mcg/min</div></div>
 <div class="tr g3"><div class="dn">Stable Narrow SVT</div><div class="dd">Vagal maneuver &rarr; adenosine 6mg rapid IV</div><div class="d2">Repeat adenosine 12mg; rate-control (diltiazem, metoprolol)</div></div>
 <div class="tr g3"><div class="dn">Stable Wide Complex</div><div class="dd">Amiodarone 150mg IV over 10 min</div><div class="d2">Assume VT; avoid AV nodal agents if suspect VT</div></div>
 <div class="tr g3"><div class="dn">AFib (stable, HR control)</div><div class="dd">Diltiazem 0.25 mg/kg IV over 2 min</div><div class="d2">Metoprolol 5mg IV &times;3; digoxin if HFrEF</div></div>
@@ -442,12 +445,12 @@ shock:{label:"Shock",icon:"&#x26A1;",subs:{
 <tr><td class="dn">Hypovolemic (Hemorrhagic)</td><td>&darr;Preload</td><td class="dd">Cool, mottled</td><td>&uarr;&uarr;HR, &darr;BP</td><td>MTP 1:1:1; TXA; source control</td></tr>
 <tr><td class="dn">Cardiogenic</td><td>&darr;CO, &uarr;SVR</td><td class="dd">Cool, diaphoretic</td><td>&uarr;HR, &darr;BP</td><td>Dobutamine; IABP; avoid excess fluids</td></tr>
 <tr><td class="dn">Obstructive (Tamponade)</td><td>Pericardial compression</td><td class="dd">Cool, pallor</td><td>Beck triad: &darr;BP, &uarr;JVP, muffled</td><td>Pericardiocentesis; fluids temporizing</td></tr>
-<tr><td class="dn">Obstructive (Tension PTX)</td><td>Mediastinal shift</td><td class="dd">Pallor; tracheal deviation</td><td>&uarr;HR, &darr;&darr;BP</td><td>Needle decompression 2nd ICS MCL STAT</td></tr>
-<tr><td class="dn">Neurogenic</td><td>Sympathetic disruption</td><td class="dd">Warm, dry, bradycardia</td><td>&darr;HR, &darr;BP</td><td>Fluids; phenylephrine/NE; MAP &ge;85</td></tr>
+<tr><td class="dn">Obstructive (Tension PTX)</td><td>Mediastinal shift</td><td class="dd">Pallor; tracheal deviation</td><td>&uarr;HR, &darr;&darr;BP</td><td>Needle (4&ndash;5th ICS AAL or 2nd ICS MCL) or finger decompression STAT</td></tr>
+<tr><td class="dn">Neurogenic</td><td>Sympathetic disruption</td><td class="dd">Warm, dry, bradycardia</td><td>&darr;HR, &darr;BP</td><td>Fluids; norepinephrine; MAP &ge;75&ndash;80, not pushed past 90&ndash;95</td></tr>
 </table>
 </div></div>
 <div class="controversy"><strong>NE vs dopamine in cardiogenic shock:</strong> SOAP II (NEJM 2010) showed dopamine had significantly more arrhythmias vs norepinephrine &mdash; most guidelines now prefer NE even in cardiogenic shock. <strong>IABP in cardiogenic shock:</strong> IABP-SHOCK II (NEJM 2012) showed no 30-day mortality benefit; current ESC guidelines downgrade to IIb (no routine use), yet IABP remains widely used as bridge to LVAD or transplant. <strong>Aggressive fluids in obstructive shock:</strong> small IV challenges can temporarily improve preload in tamponade; however aggressive volume in massive PE worsens RV dilation and right heart failure.</div>
-<div class="safety-net"><strong>Cardiogenic:</strong> avoid aggressive fluid resuscitation &mdash; worsens pulmonary edema and RV strain; dobutamine + revascularization rather than boluses. <strong>Tension PTX:</strong> tracheal deviation is a late and unreliable sign &mdash; diagnose clinically: absent breath sounds + hemodynamic collapse; needle decomp before CXR. <strong>Tamponade:</strong> Beck's triad present in fewer than 40% of cases; muffled heart sounds missed in noisy resus bay; POCUS is diagnostic. <strong>Neurogenic shock:</strong> bradycardia + hypotension (vs tachycardia in hypovolemic); MAP target &#8805;85 mmHg to protect spinal cord perfusion; phenylephrine preferred (avoids beta-agonist in complete cord injury).</div>
+<div class="safety-net"><strong>Cardiogenic:</strong> avoid aggressive fluid resuscitation &mdash; worsens pulmonary edema and RV strain; dobutamine + revascularization rather than boluses. <strong>Tension PTX:</strong> tracheal deviation is a late and unreliable sign &mdash; diagnose clinically: absent breath sounds + hemodynamic collapse; needle decomp before CXR. <strong>Tamponade:</strong> Beck's triad present in fewer than 40% of cases; muffled heart sounds missed in noisy resus bay; POCUS is diagnostic. <strong>Neurogenic shock:</strong> bradycardia + hypotension (vs tachycardia in hypovolemic); MAP target &#8805;75&ndash;80 mmHg, not pushed past 90&ndash;95, for spinal cord perfusion; norepinephrine is commonly preferred. Phenylephrine can worsen bradycardia.</div>
 </div>`},
 sepsis:{label:"Sepsis / SSC 2026",updated:"SSC 2026",content:()=>`
 <div class="cf"><div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Sepsis &amp; Septic Shock &mdash; SSC 2026 Core Bundle</span><span class="bd bd1">SSC 2026</span></div><span class="ca o">&#9662;</span></div>
@@ -562,7 +565,7 @@ sepsis:{label:"Sepsis / SSC 2026",updated:"SSC 2026",content:()=>`
 <div class="tr g3"><div class="dn">Bilateral A-lines + lung sliding present</div><div class="dd">COPD exacerbation, asthma, or PE</div><div class="d2">COPD: bronchodilators + BiPAP; PE: Wells/PERC &#8594; CTPA; asthma: SABA nebs + Mg 2g IV</div></div>
 <div class="tr g3"><div class="dn">Absent lung sliding (unilateral anterior)</div><div class="dd">Pneumothorax (ipsilateral)</div><div class="d2">Lung point confirms PTX (100% specific); needle decom if unstable; chest tube</div></div>
 <div class="tr g3"><div class="dn">Unilateral B-lines or consolidation</div><div class="dd">Pneumonia or pulmonary contusion</div><div class="d2">Antibiotics; early intubation threshold low if bilateral; worsening hypoxia on HFNC = prepare for RSI</div></div>
-<div class="tr g3"><div class="dn">A-lines + plethoric IVC + RV &gt;LV (A4C)</div><div class="dd">Massive PE / obstructive shock</div><div class="d2">Anticoagulate; if hemodynamic compromise: systemic lytics alteplase 100mg/2hr or 0.6mg/kg/15min in arrest</div></div>
+<div class="tr g3"><div class="dn">A-lines + plethoric IVC + RV &gt;LV (A4C)</div><div class="dd">Massive PE / obstructive shock</div><div class="d2">Anticoagulate; if hemodynamic compromise: systemic lytics alteplase 100mg/2hr. In cardiac arrest: 50mg IV bolus, may repeat in 15 min</div></div>
 <div class="tr g3"><div class="dn">A-lines + anechoic pleural space</div><div class="dd">Pleural effusion (parapneumonic, malignant, transudative)</div><div class="d2">Diagnostic thoracentesis if &gt;10mm; Light's criteria (protein ratio, LDH ratio, LDH absolute)</div></div>
 </div></div></div>
 <div class="cg">
@@ -571,7 +574,7 @@ sepsis:{label:"Sepsis / SSC 2026",updated:"SSC 2026",content:()=>`
 <div class="thr g3"><div>Parameter</div><div>CPAP</div><div>BiPAP (S/T)</div></div>
 <div class="tr g3"><div class="dn">EPAP / PEEP</div><div class="dd">5&ndash;10 cmH&#8322;O</div><div class="dd">4&ndash;8 cmH&#8322;O</div></div>
 <div class="tr g3"><div class="dn">IPAP</div><div class="dd">N/A (fixed pressure)</div><div class="dd">10&ndash;15 cmH&#8322;O (net PS = IPAP &minus; EPAP, target 8&ndash;12)</div></div>
-<div class="tr g3"><div class="dn">FiO&#8322;</div><div class="dd">Titrate to SpO&#8322; 94&ndash;99%</div><div class="dd">Titrate to SpO&#8322; 94&ndash;99%</div></div>
+<div class="tr g3"><div class="dn">FiO&#8322;</div><div class="dd">Titrate to SpO&#8322; 94&ndash;99% (88&ndash;92% if hypercapnia risk)</div><div class="dd"><strong>88&ndash;92% in COPD or hypercapnia risk</strong>; otherwise 94&ndash;99%</div></div>
 <div class="tr g3"><div class="dn">Best indication</div><div class="dd">Flash pulmonary edema, OSA</div><div class="dd">COPD exacerbation, hypercapnic failure, post-extubation</div></div>
 <div class="tr g3"><div class="dn">Backup rate (S/T)</div><div class="dd">N/A</div><div class="dd">10&ndash;12 bpm</div></div>
 <div class="dv"></div>
@@ -582,6 +585,7 @@ sepsis:{label:"Sepsis / SSC 2026",updated:"SSC 2026",content:()=>`
 <div class="card a5"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">COPD Exacerbation &mdash; EM Bundle</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <ul class="sl">
+<li><span class="sn">0</span><span><strong>Oxygen:</strong> titrate to SpO&#8322; 88&ndash;92%; over-oxygenation worsens hypercapnia</span></li>
 <li><span class="sn">1</span><span><strong>Bronchodilators:</strong> Albuterol 2.5mg + Ipratropium 0.5mg neb q20min x3 (SABA + SAMA)</span></li>
 <li><span class="sn">2</span><span><strong>BiPAP:</strong> IPAP 10&ndash;15 / EPAP 4&ndash;8 cmH&#8322;O; reduces intubation by ~50% and mortality; first-line over intubation if cooperative <span class="cite">NEJM 1995</span></span></li>
 <li><span class="sn">3</span><span><strong>Corticosteroids:</strong> Methylprednisolone 125mg IV once, then prednisone 40mg PO x5 days (REDUCE trial: non-inferior to 14 days)</span></li>
@@ -597,20 +601,20 @@ sepsis:{label:"Sepsis / SSC 2026",updated:"SSC 2026",content:()=>`
 }},
 
 neuro:{label:"Neurology",icon:"&#x1F9E0;",subs:{
-  stroke:{label:"Stroke / TIA",updated:"AHA 2023",content:()=>`
+  stroke:{label:"Stroke / TIA",updated:"AHA/ASA 2026",content:()=>`
 <div class="cf"><div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Acute Ischemic Stroke &mdash; Time-Based Algorithm</span><span class="bd bd2">AHA 2023</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="al e"><span class="ali">&#9200;</span>Time = brain. ~1.9 million neurons die per minute during large vessel occlusion. Activate stroke team immediately on arrival.</div>
 <ul class="sl">
 <li><span class="sn">1</span><span><strong>0&ndash;25 min:</strong> NIHSS exam, BG, INR/anti-Xa, ECG, weight &mdash; STAT non-contrast head CT</span></li>
-<li><span class="sn">2</span><span><strong>25&ndash;45 min (if eligible):</strong> tPA 0.9mg/kg IV (max 90mg); 10% bolus over 1 min, remainder over 60 min &mdash; within 4.5hr onset <span class="cite">AHA 2023</span></span></li>
+<li><span class="sn">2</span><span><strong>25&ndash;45 min (if eligible):</strong> tenecteplase 0.25mg/kg IV bolus (max 25mg) <strong>or</strong> alteplase 0.9mg/kg IV (max 90mg; 10% bolus over 1 min, remainder over 60 min) &mdash; within 4.5hr of onset <span class="cite">AHA/ASA 2026</span></span></li>
 <li><span class="sn">3</span><span><strong>0&ndash;24 hr LVO:</strong> CT-angiography &rarr; mechanical thrombectomy if LVO; up to 24hr with DAWN/DEFUSE-3 criteria</span></li>
 <li><span class="sn">4</span><span><strong>BP before tPA:</strong> Keep &lt;185/110 before dosing; &lt;180/105 &times;24hr after tPA</span></li>
 <li><span class="sn">5</span><span><strong>No tPA (permissive HTN):</strong> Allow up to 220/120 unless other indication to treat</span></li>
 </ul>
 </div></div></div>
 <div class="cg">
-<div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">IV tPA Exclusions</span><span class="bd bd1">AHA 2023</span></div><span class="ca o">&#9662;</span></div>
+<div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">IV Thrombolysis Exclusions</span><span class="bd bd1">AHA/ASA 2019</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="crit"><div class="ct">Absolute Contraindications</div><ul><li>Intracranial hemorrhage on CT</li><li>Prior ICH; serious head trauma or intracranial surgery &lt;3 months</li><li>Ischemic stroke &lt;3 months</li><li>SBP &gt;185 or DBP &gt;110 after treatment attempts</li><li>Active internal bleeding; platelets &lt;100k; INR &gt;1.7</li><li>Dabigatran or factor Xa inhibitor use (unless &gt;48hr ago and tests normal)</li></ul></div>
 <div class="crit"><div class="ct">Extended Window (3&ndash;4.5hr): Additional Relative CI</div><ul><li>Prior stroke + diabetes combination</li><li>NIHSS &gt;25</li><li>Any anticoagulant use (any dose)</li></ul></div>
@@ -618,10 +622,11 @@ neuro:{label:"Neurology",icon:"&#x1F9E0;",subs:{
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">ICH Management</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="thr g2"><div>Parameter</div><div>Target</div></div>
-<div class="tr g2"><div class="dn">BP (first 2hr)</div><div class="dd">SBP &lt;140 mmHg (ATACH-2; safe to 130)</div></div>
+<div class="tr g2"><div class="dn">BP</div><div class="dd">Presenting SBP 140&ndash;220: aim 130&ndash;140 within 30&ndash;60 min, smoothly; avoid &lt;130. SBP &gt;220: lower more gradually (AHA/ASA 2026)</div></div>
 <div class="tr g2"><div class="dn">Glucose</div><div class="dd">140&ndash;180 mg/dL</div></div>
 <div class="tr g2"><div class="dn">Temperature</div><div class="dd">Normothermia 36&ndash;37.5&deg;C</div></div>
 <div class="tr g2"><div class="dn">Warfarin reversal</div><div class="dd">4F-PCC 25&ndash;50u/kg + Vitamin K 10mg IV slow</div></div>
+<div class="tr g2"><div class="dn">Apixaban / rivaroxaban reversal</div><div class="dd">4F-PCC 50u/kg (off-label). Andexanet alfa is no longer sold in the US</div></div>
 <div class="tr g2"><div class="dn">Dabigatran reversal</div><div class="dd">Idarucizumab 5g IV (2&times;2.5g)</div></div>
 <div class="tr g2"><div class="dn">ICP elevation</div><div class="dd">HOB 30&deg;; mannitol 0.5&ndash;1g/kg; brief hyperventilation if herniating</div></div>
 </div></div>
@@ -633,13 +638,13 @@ neuro:{label:"Neurology",icon:"&#x1F9E0;",subs:{
 <div class="thr g4"><div>Phase</div><div>Drug</div><div>Dose</div><div>Alternative</div></div>
 <div class="tr g4"><div class="dn">Phase 1 (0&ndash;5 min)</div><div class="dd">Lorazepam</div><div class="dd">0.1 mg/kg IV (max 4mg) q5min &times;2</div><div class="d2">Midazolam 10mg IM/IN; diazepam 20mg PR (if no IV access)</div></div>
 <div class="tr g4"><div class="dn">Phase 2 (5&ndash;20 min)</div><div class="dd">Levetiracetam</div><div class="dd">60 mg/kg IV (max 4500mg)</div><div class="d2">Fosphenytoin 20 PE/kg IV OR valproate 40mg/kg IV &mdash; all three equivalent (ESETT 2019)</div></div>
-<div class="tr g4"><div class="dn">RSE (&gt;30 min)</div><div class="dd">Propofol</div><div class="dd">Intubate + propofol 1&ndash;2mg/kg &rarr; 1&ndash;15 mg/kg/hr</div><div class="d2">Midazolam 0.2mg/kg &rarr; 0.05&ndash;2mg/kg/hr infusion</div></div>
+<div class="tr g4"><div class="dn">RSE (&gt;30 min)</div><div class="dd">Propofol</div><div class="dd">Intubate + propofol 1&ndash;2mg/kg &rarr; 20&ndash;200 mcg/kg/min (1.2&ndash;12 mg/kg/hr). <strong>PRIS risk rises &gt;4 mg/kg/hr for &gt;48hr</strong></div><div class="d2">Midazolam 0.2mg/kg &rarr; 0.05&ndash;2mg/kg/hr infusion</div></div>
 <div class="tr g4"><div class="dn">SRSE (&gt;24hr)</div><div class="dd">Pentobarbital</div><div class="dd">5mg/kg load &rarr; 1&ndash;5mg/kg/hr (burst suppression on EEG)</div><div class="d2">Ketamine 1&ndash;1.5mg/kg &rarr; 1&ndash;5mg/kg/hr as adjunct/alternative</div></div>
 </div></div></div>`},
   ams:{label:"Altered Mental Status",updated:"2024",content:()=>`
 <div class="cf"><div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Altered Mental Status &mdash; AEIOU-TIPS</span><span class="bd bd1">EMERGENCY</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="al e"><span class="ali">&#9888;</span><strong>First move always: fingerstick glucose.</strong> If malnourished, alcoholic, or any doubt: <strong>Thiamine 100mg IV BEFORE glucose</strong> (Wernicke's prevention). Never give dextrose first in thiamine-depleted patients.</div>
+<div class="al e"><span class="ali">&#9888;</span><strong>First move always: fingerstick glucose.</strong> <strong>Treat hypoglycemia immediately; never delay dextrose for thiamine.</strong> If malnourished, alcohol use disorder, or any doubt: thiamine 100mg IV with or right after dextrose (500mg if Wernicke's is suspected).</div>
 <table class="stbl" style="margin-top:8px">
 <tr><th style="width:22%">AEIOU-TIPS</th><th style="width:40%">Key Causes</th><th>Workup / Pearl</th></tr>
 <tr><td class="dn">A &mdash; Alcohol</td><td>Acute intoxication; Wernicke's encephalopathy; ETOH withdrawal (CIWA)</td><td>ETOH level, thiamine, LFTs; tremor + tachycardia = withdrawal; seizure risk peaks 24&ndash;48hr</td></tr>
@@ -654,7 +659,7 @@ neuro:{label:"Neurology",icon:"&#x1F9E0;",subs:{
 </table>
 <div class="dv"></div>
 <div class="thr g3"><div>Condition</div><div>Distinguishing Feature</div><div>Treatment Pearl</div></div>
-<div class="tr g3"><div class="dn">Wernicke's encephalopathy</div><div class="d2">Classic triad (confusion + ophthalmoplegia + ataxia) present in only 16% &mdash; high clinical suspicion required</div><div class="d2">Thiamine 500mg IV q8h x3 days; give BEFORE glucose; risk: alcohol, malnutrition, hyperemesis, GI surgery, TPN</div></div>
+<div class="tr g3"><div class="dn">Wernicke's encephalopathy</div><div class="d2">Classic triad (confusion + ophthalmoplegia + ataxia) present in only 16% &mdash; high clinical suspicion required</div><div class="d2">Thiamine 500mg IV q8h x3 days, with or right after dextrose; do not delay dextrose in hypoglycemia. Risk: alcohol, malnutrition, hyperemesis, GI surgery, TPN</div></div>
 <div class="tr g3"><div class="dn">Hepatic encephalopathy</div><div class="d2">Asterixis; fetor hepaticus; grade I&ndash;IV; precipitant often identifiable (bleed, infection, constipation, meds)</div><div class="d2">Lactulose 30mL q1&ndash;2h until BM; rifaximin for maintenance; identify and treat precipitant first</div></div>
 <div class="tr g3"><div class="dn">Hypertensive encephalopathy</div><div class="d2">SBP typically &gt;220 mmHg; headache + confusion + visual changes; PRES on MRI</div><div class="d2">Labetalol or nicardipine IV; lower MAP by 20&ndash;25% over first hour; avoid rapid normalization (cerebral ischemia)</div></div>
 <div class="tr g3"><div class="dn">Non-convulsive status epilepticus (NCSE)</div><div class="d2">Persistent AMS after apparent seizure; subtle eye deviation, facial twitching, automatisms</div><div class="d2">EEG is diagnostic; treat per SE ladder; LP for encephalitis if febrile + AMS + NCSE</div></div>
@@ -668,7 +673,7 @@ tox:{label:"Toxicology",icon:"&#x2697;&#xFE0F;",subs:{
 <div class="cb">
 <table class="stbl">
 <tr><th>Toxidrome</th><th>Examples</th><th>Vitals</th><th>Pupils</th><th>Skin</th><th>Antidote / Rx</th></tr>
-<tr><td class="dn">Anticholinergic</td><td>Diphenhydramine, TCAs, atropine, scopolamine, jimsonweed</td><td style="color:var(--a5)">&uarr;HR, &uarr;BP, &uarr;T</td><td class="dd">Mydriasis</td><td style="color:var(--a5)">Hot, dry, flushed</td><td>Physostigmine 1&ndash;2mg IV slow; benzos for agitation</td></tr>
+<tr><td class="dn">Anticholinergic</td><td>Diphenhydramine, atropine, scopolamine, jimsonweed (TCAs look similar: see TCA card)</td><td style="color:var(--a5)">&uarr;HR, &uarr;BP, &uarr;T</td><td class="dd">Mydriasis</td><td style="color:var(--a5)">Hot, dry, flushed</td><td>Benzos for agitation; physostigmine 1&ndash;2mg IV slow with toxicology input. <strong>Avoid physostigmine if TCA possible or QRS wide</strong></td></tr>
 <tr><td class="dn">Cholinergic (muscarinic)</td><td>Organophosphates, nerve agents, pilocarpine, mushrooms</td><td style="color:var(--a3)">&darr;HR, &darr;BP</td><td class="dd">Miosis</td><td style="color:var(--a3)">Wet (SLUDGE/DUMBELS)</td><td>Atropine 2&ndash;4mg IV titrate to dry secretions; pralidoxime 1&ndash;2g IV</td></tr>
 <tr><td class="dn">Opioid</td><td>Heroin, fentanyl, oxycodone, methadone, tramadol</td><td>&darr;&darr;RR, &darr;HR</td><td class="dd">Miosis (pinpoint)</td><td>Cool, pale, clammy</td><td>Naloxone 0.4&ndash;2mg IV/IM/IN; infusion 2/3 effective dose/hr</td></tr>
 <tr><td class="dn">Sympathomimetic</td><td>Cocaine, amphetamines, MDMA, bath salts, pseudoephedrine</td><td style="color:var(--a5)">&uarr;&uarr;HR, &uarr;&uarr;BP, &uarr;T</td><td class="dd">Mydriasis</td><td>Diaphoretic</td><td>Benzos first-line; cooling if hyperthermia; avoid pure &beta;-blockers</td></tr>
@@ -685,7 +690,7 @@ tox:{label:"Toxicology",icon:"&#x2697;&#xFE0F;",subs:{
 <li><span class="sn">1</span><span>Level at 4hr post-ingestion &rarr; plot on Rumack-Matthew nomogram</span></li>
 <li><span class="sn">2</span><span><strong>NAC IV (Acetadote):</strong> 150mg/kg over 60min &rarr; 50mg/kg/4hr &rarr; 100mg/kg/16hr</span></li>
 <li><span class="sn">3</span><span>Unknown time or &gt;8hr: start NAC immediately; adjust after level returns</span></li>
-<li><span class="sn">4</span><span>Massive OD (&gt;150mg/kg): consider double loading dose; early hepatology/toxicology</span></li>
+<li><span class="sn">4</span><span><strong>High-risk ingestion</strong> (reported &ge;30g, or level above the high-risk nomogram line): call poison center/toxicology early about a higher-dose NAC regimen. Do not double the loading dose on your own.</span></li>
 </ul>
 </div></div>
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">TCA Overdose</span><span class="bd bd1">NaHCO&#8323;</span></div><span class="ca o">&#9662;</span></div>
@@ -721,7 +726,7 @@ trauma:{label:"Trauma",icon:"&#x1FA7A;",subs:{
 <div class="cb">
 <ul class="sl">
 <li><span class="sn">A</span><span><strong>Airway &amp; C-Spine:</strong> Jaw-thrust (trauma); suction; intubate if GCS &le;8 or airway at risk; in-line stabilization; LEMON assessment</span></li>
-<li><span class="sn">B</span><span><strong>Breathing:</strong> Rate, SpO&#8322;, bilateral auscultation, tracheal deviation; Tension PTX &rarr; needle decompression 2nd ICS MCL or 4&ndash;5th ICS AAL STAT; open PTX &rarr; 3-sided occlusive seal</span></li>
+<li><span class="sn">B</span><span><strong>Breathing:</strong> Rate, SpO&#8322;, bilateral auscultation, tracheal deviation; Tension PTX &rarr; needle (4&ndash;5th ICS AAL or 2nd ICS MCL) or finger decompression STAT; open PTX &rarr; 3-sided occlusive seal</span></li>
 <li><span class="sn">C</span><span><strong>Circulation:</strong> 2 large-bore IVs; tourniquet + wound packing for extremity/junctional hemorrhage; MTP activation if Class III&ndash;IV; FAST exam; permissive hypotension (SBP 80&ndash;90) until surgical control (except TBI)</span></li>
 <li><span class="sn">D</span><span><strong>Disability:</strong> GCS, pupil exam; blood glucose; C-spine imaging per NEXUS/Canadian criteria</span></li>
 <li><span class="sn">E</span><span><strong>Exposure:</strong> Complete undress + log-roll for full exam; prevent hypothermia (&lt;36&deg;C &rarr; coagulopathy); warm fluids and blankets</span></li>
@@ -826,7 +831,7 @@ trauma_activation:{label:"Trauma Activation",updated:"ACS-COT 2021 · CDC FTG 20
 <div class="tr g3"><div class="dn">Shock Index &gt;1.0</div><div class="dd">High risk for MTP need</div><div class="d2">SI &gt;1.5 = very high risk; initiate early balanced resuscitation</div></div>
 <div class="tr g3"><div class="dn">Uncontrolled hemorrhage</div><div class="dd">Activate regardless of labs</div><div class="d2">Do not wait for CBC/coags; clinical assessment drives activation</div></div>
 <div class="sl" style="margin-top:10px">MTP RATIO TARGET</div>
-<div class="tr g3"><div class="dn">PROPPR Trial</div><div class="dd">1:1:1 (pRBC:FFP:platelets)</div><div class="d2">Survival benefit vs 1:1:2; target ratio from the start; minimize crystalloid</div></div>
+<div class="tr g3"><div class="dn">PROPPR Trial</div><div class="dd">1:1:1 (pRBC:FFP:platelets)</div><div class="d2">No significant mortality difference vs 1:1:2 (24h 12.7 vs 17.0%; 30d 22.4 vs 26.1%); fewer deaths from exsanguination. Start balanced ratio early; minimize crystalloid</div></div>
 <div class="tr g3"><div class="dn">Permissive hypotension</div><div class="dd">SBP 80–90 mmHg until hemorrhage controlled</div><div class="d2">Avoid in TBI (maintain CPP); exceptions: elderly, known cardiac disease</div></div>
 <div class="tr g3"><div class="dn">TXA</div><div class="dd">1g IV over 10 min within 3 hr of injury</div><div class="d2">CRASH-2 / MATTERs; &lt;3 hr mortality benefit; &gt;3 hr possible harm; second 1g over 8 hr if ongoing hemorrhage</div></div>
 <div class="tr g3"><div class="dn">Calcium</div><div class="dd">1g CaCl IV per 4U pRBC</div><div class="d2">Citrate chelates calcium during massive transfusion; ionized Ca &lt;1.1 mmol/L = replace; do not wait</div></div>
@@ -1093,7 +1098,7 @@ electrolytes:{label:"Electrolytes",icon:"&#x26A1;",subs:{
 <ul class="esc-list">
 <li class="esc-emer"><div class="esc-num">1</div><div><strong>Calcium gluconate 1&ndash;3g IV over 5&ndash;10 min</strong> (peripheral OK) or CaCl&#8322; 1g IV central &mdash; membrane stabilization only (does not lower K+). Onset 1&ndash;3 min, duration 30&ndash;60 min. Repeat q30min if ECG not improving. <strong>Give immediately for any ECG changes.</strong></div></li>
 <li class="esc-shift"><div class="esc-num">2</div><div><strong>Regular insulin 10 units IV + D50W 50mL (25g dextrose)</strong> &mdash; shifts K+ intracellularly via Na/K-ATPase. Onset 15&ndash;30 min. Lowers K+ by 0.5&ndash;1.5 mEq/L for 4&ndash;6hr. Monitor BG q1h; omit dextrose if BG &gt;250 mg/dL.</div></li>
-<li class="esc-shift"><div class="esc-num">3</div><div><strong>Albuterol 10&ndash;20mg nebulized</strong> (10mg = 20 standard 2.5mg neb vials stacked) &mdash; beta-2 stimulation shifts K+ intracellularly; additive to insulin. Onset 30 min. Lowers K+ 0.5&ndash;1.5 mEq/L. Use cautiously if arrhythmia-prone (causes tachycardia).</div></li>
+<li class="esc-shift"><div class="esc-num">3</div><div><strong>Albuterol 10&ndash;20mg nebulized</strong> (standard 2.5mg vials: 10mg = 4 vials, 20mg = 8 vials) &mdash; beta-2 stimulation shifts K+ intracellularly; additive to insulin. Onset 30 min. Lowers K+ 0.5&ndash;1.5 mEq/L. Use cautiously if arrhythmia-prone (causes tachycardia).</div></li>
 <li class="esc-shift"><div class="esc-num">4</div><div><strong>Sodium bicarbonate 50&ndash;100 mEq IV</strong> &mdash; only effective in metabolic acidosis (pH &lt;7.20); minimal effect at normal pH. Lowers K+ ~0.5 mEq/L per 0.1 pH unit increase. Caution: volume overload, hypernatremia.</div></li>
 <li class="esc-elim"><div class="esc-num">5</div><div><strong>Patiromer (Veltassa) 8.4g PO</strong> or Sodium zirconium cyclosilicate (Lokelma) 10g TID x2 days &mdash; preferred over Kayexalate; eliminates K+ via GI tract. Onset 2&ndash;7hr. Sustained effect.</div></li>
 <li class="esc-elim"><div class="esc-num">6</div><div><strong>Furosemide 40&ndash;80mg IV</strong> &mdash; promotes renal K+ excretion. Effective only if urine output is present; useless in oliguric/anuric AKI.</div></li>
@@ -1101,7 +1106,7 @@ electrolytes:{label:"Electrolytes",icon:"&#x26A1;",subs:{
 </ul>
 <div class="al g" style="margin-top:10px"><span class="ali">&#9889;</span><strong>BRASH Syndrome:</strong> Bradycardia + Renal failure + AV block + Shock + Hyperkalemia. Bradycardia disproportionate to K+ level and resistant to atropine. Caused by synergy between AV nodal agents (beta-blockers, diltiazem, verapamil) and hyperkalemia. Treat: calcium, insulin, consider dialysis; treat the drug as a cofactor. BRASH is not primary conduction disease.</div>
 </div></div></div>
-<div class="controversy"><strong>Sodium bicarbonate in non-acidotic HyperK:</strong> multiple RCTs and meta-analyses (including NEJM 2018) show minimal efficacy in non-acidotic patients &mdash; reserve for confirmed metabolic acidosis. <strong>Calcium gluconate vs calcium chloride:</strong> CaCl&#8322; delivers 3x elemental calcium per gram but causes severe tissue necrosis with extravasation &mdash; use CaGluconate peripherally, CaCl&#8322; central line only. <strong>Kayexalate (SPS) safety:</strong> case reports and series of intestinal necrosis (rare but serious; higher risk post-op, intestinal ileus) &mdash; Patiromer and Lokelma are preferred safer alternatives with equivalent K-lowering at 24hr.</div>
+<div class="controversy"><strong>Sodium bicarbonate in non-acidotic HyperK:</strong> available studies show minimal effect in non-acidotic patients &mdash; reserve for confirmed metabolic acidosis. <strong>Calcium gluconate vs calcium chloride:</strong> CaCl&#8322; delivers 3x elemental calcium per gram but causes severe tissue necrosis with extravasation &mdash; use CaGluconate peripherally, CaCl&#8322; central line only. <strong>Kayexalate (SPS) safety:</strong> case reports and series of intestinal necrosis (rare but serious; higher risk post-op, intestinal ileus) &mdash; Patiromer and Lokelma are preferred safer alternatives with equivalent K-lowering at 24hr.</div>
 <div class="safety-net"><strong>EKG first, every time:</strong> a K+ of 6.2 with peaked T-waves needs immediate calcium; a K+ of 6.2 with normal EKG has more time. Repeat EKG after calcium to confirm stabilization. <strong>False hyperkalemia:</strong> hemolysis (common in phlebotomy), thrombocytosis (&gt;1,000k/mm&#179;), and leukocytosis (&gt;100k) all elevate reported K+ spuriously &mdash; if patient looks well, repeat via blood gas analyzer (whole blood K+). <strong>Check ionized calcium</strong> in massive transfusion (citrate chelation of free calcium can precipitate cardiac toxicity independent of K+). <strong>After treatment:</strong> K+-shifting agents (insulin, albuterol, bicarb) do not eliminate K+ &mdash; definitive elimination with cation exchangers, diuresis, or dialysis is always required to prevent rebound hyperkalemia.</div>
 `},
   sodium:{label:"Sodium Disorders",updated:"2024",content:()=>`
@@ -1110,11 +1115,11 @@ electrolytes:{label:"Electrolytes",icon:"&#x26A1;",subs:{
 <div class="cb">
 <div class="thr g3"><div>Severity</div><div>Na+ / Symptoms</div><div>Treatment</div></div>
 <div class="tr g3" style="background:rgba(74,222,128,.05)"><div class="dn" style="color:var(--a3)">Mild</div><div class="d2">125&ndash;134 mEq/L; asymptomatic or mild nausea</div><div class="d2">Treat underlying cause; restrict fluids to 500&ndash;1000 mL/day if SIADH</div></div>
-<div class="tr g3" style="background:rgba(251,191,36,.04)"><div class="dn" style="color:var(--a4)">Moderate</div><div class="d2">120&ndash;124 mEq/L; headache, confusion, vomiting</div><div class="d2">3% NaCl 100&ndash;150mL IV over 20 min; may repeat x2; target +5 mEq/L in 1hr <span class="cite-eu">ESC 2023</span></div></div>
-<div class="tr g3" style="background:rgba(232,57,74,.05)"><div class="dn" style="color:var(--ac)">Severe (symptomatic)</div><div class="d2">&lt;120 mEq/L OR seizure/coma/respiratory arrest regardless of level</div><div class="d2"><strong>3% NaCl 150mL IV bolus</strong>; repeat x2 PRN; +5 mEq/L/hr until symptoms resolve; max 10&ndash;12 mEq/L/24hr</div></div>
+<div class="tr g3" style="background:rgba(251,191,36,.04)"><div class="dn" style="color:var(--a4)">Moderate</div><div class="d2">120&ndash;124 mEq/L; headache, confusion, vomiting</div><div class="d2">3% NaCl 100&ndash;150mL IV over 20 min; may repeat x2; target +4&ndash;6 mEq/L total <span class="cite">Verbalis 2013</span></div></div>
+<div class="tr g3" style="background:rgba(232,57,74,.05)"><div class="dn" style="color:var(--ac)">Severe (symptomatic)</div><div class="d2">&lt;120 mEq/L OR seizure/coma/respiratory arrest regardless of level</div><div class="d2"><strong>3% NaCl 150mL IV bolus</strong>; repeat x2 PRN; goal is a <strong>total rise of 4&ndash;6 mEq/L</strong>, which is usually enough to stop symptoms. Then stop and hold to the 24hr limit</div></div>
 <div class="dv"></div>
 <div class="crit"><div class="ct">ODS Prevention &mdash; Maximum Correction Rates</div>
-<ul><li>Max rate: 0.5&ndash;1 mEq/L/hr for most patients</li><li>Max in 24hr: 10&ndash;12 mEq/L (8&ndash;10 if high ODS risk: alcohol, malnutrition, hypokalemia, liver disease)</li><li>Max in 48hr: 18 mEq/L cumulative</li><li><strong>Overcorrected:</strong> DDAVP 1&ndash;2 mcg IV + D5W IV to re-lower Na+ (relowering is safe if done promptly)</li></ul></div>
+<ul><li>Think in daily totals, not hourly rates; an early 4&ndash;6 mEq/L rise counts toward the limit</li><li>Max in 24hr: 10&ndash;12 mEq/L (<strong>8 if high ODS risk</strong>: Na &le;105, alcohol use disorder, malnutrition, hypokalemia, advanced liver disease)</li><li>Max in 48hr: 18 mEq/L cumulative</li><li><strong>Overcorrected:</strong> DDAVP 1&ndash;2 mcg IV + D5W IV to re-lower Na+ (relowering is safe if done promptly)</li></ul></div>
 <div class="crit" style="margin-top:6px"><div class="ct">SIADH Diagnostic Criteria</div>
 <ul><li>Serum Na &lt;135 mEq/L + plasma osmolality &lt;275 mOsm/kg</li><li>Urine osmolality &gt;100 mOsm/kg (inappropriately concentrated)</li><li>Urine Na &gt;40 mEq/L (renal salt wasting)</li><li>Euvolemia clinically (no edema, no orthostasis)</li><li>Normal thyroid, adrenal, and renal function</li></ul></div>
 </div></div>
@@ -1125,11 +1130,11 @@ electrolytes:{label:"Electrolytes",icon:"&#x26A1;",subs:{
 <div class="tr g2"><div class="dn">Euvolemic</div><div class="d2">Central DI (lack of ADH) or nephrogenic DI (ADH resistance) &mdash; D5W or 0.45% NaCl; DDAVP 1&ndash;4 mcg IV/SQ q12&ndash;24hr for central DI</div></div>
 <div class="tr g2"><div class="dn">Hypervolemic</div><div class="d2">Iatrogenic (NaHCO&#8323; infusion, hypertonic saline overuse) &mdash; D5W + furosemide to facilitate free water excess</div></div>
 <div class="dv"></div>
-<div class="fml"><div class="fl">Free Water Deficit (FWD)</div>FWD (L) = 0.6 &times; TBW (kg) &times; [(Na/140) &minus; 1] &mdash; replace over 48&ndash;72hr; max rate 0.5 mEq/L/hr reduction (faster = cerebral edema)</div>
+<div class="fml"><div class="fl">Free Water Deficit (FWD)</div>FWD (L) = 0.6 &times; body weight (kg) &times; [(Na/140) &minus; 1] (use 0.5 in women and older men) &mdash; replace over 48&ndash;72hr; max rate 0.5 mEq/L/hr reduction (faster = cerebral edema)</div>
 <div class="al w" style="margin-top:6px"><span class="ali">&#9888;</span>"ICU Na drift" &mdash; hypernatremia develops insidiously in intubated patients from inadequate free water in tube feeds, hyperosmolar IV fluids, or excess insensible losses. Daily free water balance review prevents this.</div>
 </div></div>
 </div>
-<div class="safety-net"><strong>HypoNa overcorrection</strong> is the most dangerous complication &mdash; re-lower with DDAVP + D5W if corrected &gt;10 mEq/L in 24hr. Osmotic demyelination syndrome (ODS/CPM) can manifest 2&ndash;6 days post-correction with dysarthria, dysphagia, and flaccid quadriplegia. <strong>Seizure in hyponatremia:</strong> give 3% NaCl 150mL IV bolus immediately regardless of baseline Na+ &mdash; correct until seizure stops, then slow down aggressively. <strong>Beer potomania / tea-and-toast hyponatremia:</strong> severe HypoNa with very low urine osmolality (&lt;100); at risk for "desalination" if given normal fluids &mdash; water restriction + solute supplementation, NOT hypertonic saline as primary therapy.</div>
+<div class="safety-net"><strong>HypoNa overcorrection</strong> is the most dangerous complication &mdash; re-lower with DDAVP + D5W if the 24hr limit is passed (&gt;8 mEq/L if high ODS risk, otherwise &gt;10&ndash;12). Osmotic demyelination syndrome (ODS/CPM) can manifest 2&ndash;6 days post-correction with dysarthria, dysphagia, and flaccid quadriplegia. <strong>Seizure in hyponatremia:</strong> give 3% NaCl 150mL IV bolus immediately regardless of baseline Na+ &mdash; correct until seizure stops, then slow down aggressively. <strong>Beer potomania / tea-and-toast hyponatremia:</strong> severe HypoNa with very low urine osmolality (&lt;100); at risk for "desalination" if given normal fluids &mdash; water restriction + solute supplementation, NOT hypertonic saline as primary therapy.</div>
 `},
 }},
 scores:{label:"Scores &amp; Tools",icon:"&#x1F4CA;",subs:{
@@ -1181,46 +1186,18 @@ scores:{label:"Scores &amp; Tools",icon:"&#x1F4CA;",subs:{
 <div class="tr g3"><div class="dn">de Winter T-waves</div><div class="d2">Upsloping ST depression + tall peaked T V1&ndash;V6; no ST elevation</div><div class="d2">STEMI equivalent &mdash; activate cath lab immediately</div></div>
 <div class="tr g3"><div class="dn">Posterior STEMI</div><div class="d2">ST depression V1&ndash;V3 + tall R wave; confirm with V7&ndash;V9 leads</div><div class="d2">STEMI equivalent &mdash; activate cath lab immediately</div></div>
 <div class="tr g3"><div class="dn">Brugada Type 1</div><div class="d2">Coved ST elevation &ge;2mm V1&ndash;V2 + RBBB morphology</div><div class="d2">Sudden cardiac death risk; ICD referral; avoid Na-channel blockers</div></div>
-<div class="tr g3"><div class="dn">Hyperkalemia progression</div><div class="d2">Peaked T &rarr; PR &uarr; &rarr; QRS &uarr; &rarr; P-wave loss &rarr; sine wave</div><div class="d2">CaCl&#8322; 1g IV immediately; sodium bicarb, insulin, kayexalate</div></div>
-<div class="tr g3"><div class="dn">Sgarbossa (LBBB)</div><div class="d2">Concordant ST elevation &ge;1mm; concordant ST depression V1&ndash;V3 &ge;1mm; discordant ST elevation &ge;5mm</div><div class="d2">STEMI in LBBB &mdash; activate cath lab if 2+ criteria met</div></div>
+<div class="tr g3"><div class="dn">Hyperkalemia progression</div><div class="d2">Peaked T &rarr; PR &uarr; &rarr; QRS &uarr; &rarr; P-wave loss &rarr; sine wave</div><div class="d2">Calcium IV immediately; then insulin + dextrose, albuterol; bicarb only if acidotic. See Hyperkalemia</div></div>
+<div class="tr g3"><div class="dn">Sgarbossa (LBBB)</div><div class="d2">Concordant ST elevation &ge;1mm = 5pts; concordant ST depression V1&ndash;V3 &ge;1mm = 3pts; discordant ST elevation &ge;5mm = 2pts</div><div class="d2">Score &ge;3 = positive; activate cath lab. Modified rule: ST/S ratio &le; &minus;0.25</div></div>
 <div class="tr g3"><div class="dn">aVR STEMI / left main</div><div class="d2">ST elevation aVR + diffuse ST depression; reciprocal to LMCA/proximal LAD</div><div class="d2">STEMI equivalent &mdash; cath lab; high mortality</div></div>
 </div></div>
 </div>`},
-refs:{label:"References",updated:"2026",content:()=>`
-<div class="cf"><div class="card a6"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Sources &amp; Guidelines</span><span class="bd bd6">EM Pocket Guide v5</span></div><span class="ca o">&#9662;</span></div>
+  syncope:{label:"Syncope Risk (CSRS/SFSR)",updated:"CSRS 2020",content:()=>`
+<div class="cf"><div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Canadian Syncope Risk Score (CSRS)</span><span class="bd bd2">Validated 2020</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="sl">RESUSCITATION &amp; CARDIAC</div>
-<div class="tr g2"><div class="dn">AHA 2020</div><div class="dd">Guidelines for CPR and Emergency Cardiovascular Care. Circulation 2020;142(16 Suppl 2). doi:10.1161/CIR.0000000000000916</div></div>
-<div class="tr g2"><div class="dn">AHA 2023</div><div class="dd">Focused Updates to Adult Basic and Advanced Life Support. Circulation 2023;148:e5-e23. doi:10.1161/CIR.0000000000001117</div></div>
-<div class="sl" style="margin-top:8px">SEPSIS</div>
-<div class="tr g2"><div class="dn">SSC 2026</div><div class="dd">Evans L, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med 2026. doi:10.1097/CCM.0000000000006420</div></div>
-<div class="tr g2"><div class="dn">Seymour CW, et al. 2016</div><div class="dd">qSOFA validation for sepsis. JAMA 2016;315(8):762-774. doi:10.1001/jama.2016.0288</div></div>
-<div class="sl" style="margin-top:8px">AIRWAY &amp; CRITICAL CARE</div>
-<div class="tr g2"><div class="dn">ACEP 2023</div><div class="dd">ACEP Clinical Policies and Practice Guidelines 2023. acep.org/clinical</div></div>
-<div class="tr g2"><div class="dn">Kovacs G, Sowers N. 2018</div><div class="dd">Airway Management in Trauma. Emerg Med Clin North Am 2018;36(1):61-84. doi:10.1016/j.emc.2017.08.006</div></div>
-<div class="sl" style="margin-top:8px">TRAUMA</div>
-<div class="tr g2"><div class="dn">ATLS 11th Ed. 2024</div><div class="dd">Advanced Trauma Life Support Student Course Manual, 11th ed. American College of Surgeons 2024. ISBN 978-0-9966320-4-7</div></div>
-<div class="tr g2"><div class="dn">ACS-COT 2021</div><div class="dd">Resources for Optimal Care of the Injured Patient 2021. facs.org/quality-programs/trauma</div></div>
-<div class="tr g2"><div class="dn">CDC FTG 2021</div><div class="dd">2021 National Trauma Triage Protocol. MMWR Recomm Rep 2022;71(1):1-19. doi:10.15585/mmwr.rr7101a1</div></div>
-<div class="tr g2"><div class="dn">CRASH-2 2010</div><div class="dd">Effects of tranexamic acid on death in trauma patients. Lancet 2010;376(9734):23-32. doi:10.1016/S0140-6736(10)60835-5</div></div>
-<div class="tr g2"><div class="dn">PROPPR 2015</div><div class="dd">Holcomb JB, et al. Transfusion of Plasma, Platelets, and RBCs in 1:1:1 vs 1:1:2 ratio. JAMA 2015;313(5):471-482. doi:10.1001/jama.2015.12</div></div>
-<div class="sl" style="margin-top:8px">NEUROLOGY &amp; TOXICOLOGY</div>
-<div class="tr g2"><div class="dn">AHA/ASA 2019</div><div class="dd">Guidelines for Early Management of Acute Ischemic Stroke. Stroke 2019;50(12):e344-e418. doi:10.1161/STR.0000000000000211</div></div>
-<div class="tr g2"><div class="dn">Brophy GM, et al. 2012</div><div class="dd">Guidelines for Evaluation and Management of Status Epilepticus. Neurocrit Care 2012;17(1):3-23. doi:10.1007/s12028-012-9695-z</div></div>
-<div class="tr g2"><div class="dn">ACMT 2022</div><div class="dd">American College of Medical Toxicology Position Statements 2022. acmt.net</div></div>
-<div class="sl" style="margin-top:8px">POCUS</div>
-<div class="tr g2"><div class="dn">ACEP POCUS 2023</div><div class="dd">ACEP Emergency Ultrasound Guidelines 2023. Ann Emerg Med 2023. doi:10.1016/j.annemergmed.2023.06.015</div></div>
-<div class="tr g2"><div class="dn">Perera P, et al. 2010</div><div class="dd">The RUSH Exam. Emerg Med Clin North Am 2010;28(1):29-56. doi:10.1016/j.emc.2009.09.010</div></div>
-<div class="tr g2"><div class="dn">Lichtenstein DA. 2015</div><div class="dd">BLUE-Protocol and FALLS-Protocol. Chest 2015;147(6):1659-1670. doi:10.1378/chest.14-1313</div></div>
-<div class="tr g2"><div class="dn">Disclaimer</div><div class="dd">Educational reference only. Not a substitute for clinical judgment. Verify all protocols against current institutional guidelines and the most recent published evidence.</div></div>
-</div></div></div>`},
-  syncope:{label:"Syncope Risk (CSRS/SFSR)",updated:"ACEP 2023",content:()=>`
-<div class="cf"><div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Canadian Syncope Risk Score (CSRS)</span><span class="bd bd2">ACEP 2023</span></div><span class="ca o">&#9662;</span></div>
-<div class="cb">
-<div class="al i"><span class="ali">&#8505;</span>Predicts 30-day serious adverse event (SAE: arrhythmia, MI, structural intervention, or death). Validated in 4,030 patients; AUC 0.87. Apply after initial ED evaluation when cause undetermined.</div>
+<div class="al i"><span class="ali">&#8505;</span>Predicts 30-day serious adverse event (SAE: arrhythmia, MI, structural intervention, or death). Derived in 4,030 patients; validated in 3,819 (AUC 0.91). Apply after initial ED evaluation when cause undetermined.</div>
 <table class="stbl" style="margin-top:8px">
 <tr><th style="width:58%">Criterion</th><th style="width:14%">Points</th><th>Risk Level</th></tr>
-<tr class="score-lo"><td class="dn">Predisposition to vasovagal syncope (prolonged standing, warm environment, pain, emotional trigger)</td><td class="dd">&minus;1</td><td rowspan="9" style="vertical-align:middle;font-size:11px;color:var(--td)">Score &le;0<br>Very Low (&lt;0.4%)<br><br>Score 1&ndash;3<br>Low (1&ndash;3%)<br><br>Score &ge;4<br>High (&gt;10%)</td></tr>
+<tr class="score-lo"><td class="dn">Predisposition to vasovagal syncope (prolonged standing, warm environment, pain, emotional trigger)</td><td class="dd">&minus;1</td><td rowspan="9" style="vertical-align:middle;font-size:11px;color:var(--td)">&minus;3 to &minus;2<br>Very low<br><br>&minus;1 to 0<br>Low<br><br>1 to 3<br>Medium<br><br>4 to 5<br>High<br><br>&ge;6<br>Very high</td></tr>
 <tr><td class="dn">Heart disease history (known CAD, HF, valvular disease, prior arrhythmia, pacemaker/ICD)</td><td class="dd">+1</td></tr>
 <tr><td class="dn">SBP &lt;90 or &gt;180 mmHg at initial triage</td><td class="dd">+2</td></tr>
 <tr><td class="dn">Troponin elevated &gt;99th percentile (any hs-cTn or standard)</td><td class="dd">+2</td></tr>
@@ -1231,14 +1208,14 @@ refs:{label:"References",updated:"2026",content:()=>`
 <tr class="score-hi"><td class="dn">ED diagnosis: cardiac syncope (known arrhythmia, structural disease)</td><td class="dd">+2</td></tr>
 </table>
 <div class="dv"></div>
-<div class="disp-row"><strong>Score &le;0</strong> &mdash; Very Low Risk: &lt;0.4% SAE<span style="color:var(--a3);font-weight:700">&rarr; Safe discharge</span></div>
-<div class="disp-row"><strong>Score 1&ndash;3</strong> &mdash; Low Risk: 1&ndash;3% SAE<span style="color:var(--a4);font-weight:700">&rarr; Shared decision / short obs</span></div>
-<div class="disp-row"><strong>Score &ge;4</strong> &mdash; Moderate-High: &gt;10% SAE<span style="color:var(--ac);font-weight:700">&rarr; Admit / telemetry</span></div>
+<div class="disp-row"><strong>&minus;3 to 0</strong> &mdash; Very low / low risk (0.3% SAE in the very-low group)<span style="color:var(--a3);font-weight:700">&rarr; Discharge if no other concern</span></div>
+<div class="disp-row"><strong>1 to 3</strong> &mdash; Medium risk<span style="color:var(--a4);font-weight:700">&rarr; Shared decision / short obs</span></div>
+<div class="disp-row"><strong>&ge;4</strong> &mdash; High (4&ndash;5) / very high (&ge;6; 51.3% SAE)<span style="color:var(--ac);font-weight:700">&rarr; Admit / telemetry</span></div>
 </div></div></div>
 <div class="cg">
 <div class="card a5"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">San Francisco Syncope Rule (SFSR) &mdash; CHESS</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="al w"><span class="ali">&#9888;</span>Any ONE criterion = HIGH RISK (serious outcome within 7 days). Sensitivity ~98%, NPV ~99% when all negative.</div>
+<div class="al w"><span class="ali">&#9888;</span>Any ONE criterion = HIGH RISK (serious outcome within 7 days). Derivation sensitivity was high, but pooled sensitivity was only 87% in meta-analysis: do not use it alone to discharge.</div>
 <div class="crit"><div class="ct">CHESS Criteria (any positive = HIGH RISK)</div>
 <ul>
 <li><strong>C</strong> &mdash; CHF history (congestive heart failure diagnosis)</li>
@@ -1247,7 +1224,7 @@ refs:{label:"References",updated:"2026",content:()=>`
 <li><strong>S</strong> &mdash; Shortness of breath on presentation or recent dyspnea</li>
 <li><strong>S</strong> &mdash; Systolic BP &lt;90 mmHg at triage</li>
 </ul></div>
-<div class="ir" style="margin-top:6px"><div class="il">All 5 negative</div><div class="iv" style="color:var(--a3)">Low risk &mdash; discharge appropriate (with shared decision-making)</div></div>
+<div class="ir" style="margin-top:6px"><div class="il">All 5 negative</div><div class="iv" style="color:var(--a3)">Lower risk, not zero (about 1 in 8 serious outcomes missed) &mdash; combine with clinical judgment</div></div>
 <div class="ir"><div class="il">Any positive</div><div class="iv" style="color:var(--ac)">High risk &mdash; admit and monitor; cardiology consult</div></div>
 </div></div>
 <div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">High-Risk ECG Findings in Syncope</span></div><span class="ca o">&#9662;</span></div>
@@ -1273,18 +1250,19 @@ refs:{label:"References",updated:"2026",content:()=>`
 `},  hstropcard:{label:"Chest Pain / hs-cTn Algorithm",updated:"ESC 2023 · AHA 2025",content:()=>`
 <div class="cf"><div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">High-Sensitivity Troponin 0/1h Rule-Out / Rule-In</span><span class="bd bd2">ESC 2023</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="al i"><span class="ali">&#8505;</span>Values are for hs-cTnI (Abbott ARCHITECT assay). Thresholds vary by manufacturer &mdash; <strong>confirm with your local lab assay.</strong> Not applicable to standard (non-high-sensitivity) troponin assays. Both 0h and 1h samples required to use the rapid algorithm.</div>
+<div class="al i"><span class="ali">&#8505;</span>Values are for hs-cTnI (Abbott ARCHITECT assay). Thresholds vary by manufacturer &mdash; <strong>confirm with your local lab assay.</strong> Not applicable to standard (non-high-sensitivity) troponin assays. Two samples (0h and 1h) are needed unless the single-sample rule-out below applies.</div>
 <table class="stbl" style="margin-top:8px">
 <tr><th style="width:30%">0h Result</th><th style="width:28%">1h Change (&Delta;)</th><th>Action</th></tr>
-<tr class="score-lo"><td class="dn" style="color:var(--a3)">hs-cTnI &lt;5 ng/L</td><td class="dd" style="color:var(--a3)">&Delta; &lt;4 ng/L at 1h</td><td style="color:var(--a3)"><strong>RULE OUT:</strong> NSTEMI excluded &mdash; &lt;1% MACE at 30 days. Discharge if HEART &le;3 + no high-risk features.</td></tr>
-<tr class="score-hi"><td class="dn" style="color:var(--ac)">&ge;52 ng/L at 0h</td><td class="dd" style="color:var(--ac)">Any</td><td style="color:var(--ac)"><strong>RULE IN:</strong> NSTEMI confirmed &mdash; admit + cardiology. DAPT + anticoagulation.</td></tr>
-<tr class="score-hi"><td class="dn" style="color:var(--ac)">Any 0h value</td><td class="dd" style="color:var(--ac)">&Delta; &ge;6 ng/L at 1h</td><td style="color:var(--ac)"><strong>RULE IN:</strong> NSTEMI regardless of absolute value.</td></tr>
-<tr><td class="dn" style="color:var(--a4)">5&ndash;51 ng/L at 0h</td><td class="dd" style="color:var(--a4)">&Delta; 4&ndash;5 ng/L (observe zone)</td><td style="color:var(--a4)"><strong>OBSERVE:</strong> Serial troponin at 3h; add HEART score + clinical assessment.</td></tr>
+<tr class="score-lo"><td class="dn" style="color:var(--a3)">&lt;4 ng/L <strong>and</strong> onset &gt;3h ago</td><td class="dd" style="color:var(--a3)">Not needed</td><td style="color:var(--a3)"><strong>RULE OUT</strong> on a single sample, with low clinical risk and a non-ischemic ECG.</td></tr>
+<tr class="score-lo"><td class="dn" style="color:var(--a3)">&lt;5 ng/L</td><td class="dd" style="color:var(--a3)">&Delta; &lt;2 ng/L at 1h</td><td style="color:var(--a3)"><strong>RULE OUT:</strong> NSTEMI unlikely. Discharge only if HEART &le;3 + no high-risk features.</td></tr>
+<tr class="score-hi"><td class="dn" style="color:var(--ac)">&ge;64 ng/L</td><td class="dd" style="color:var(--ac)">Any</td><td style="color:var(--ac)"><strong>RULE IN:</strong> admit + cardiology; treat as NSTEMI unless another cause of myocardial injury is evident.</td></tr>
+<tr class="score-hi"><td class="dn" style="color:var(--ac)">Any 0h value</td><td class="dd" style="color:var(--ac)">&Delta; &ge;6 ng/L at 1h</td><td style="color:var(--ac)"><strong>RULE IN:</strong> same pathway regardless of absolute value.</td></tr>
+<tr><td class="dn" style="color:var(--a4)">Anything else</td><td class="dd" style="color:var(--a4)">Observe zone</td><td style="color:var(--a4)"><strong>OBSERVE:</strong> Serial troponin at 3h; add HEART score + clinical assessment.</td></tr>
 </table>
 <div class="dv"></div>
 <div class="crit"><div class="ct">Rapid Rule-Out Caveats &mdash; Do NOT discharge without ALL of these</div>
 <ul>
-<li>Symptom onset &ge;2hr before presentation (early presenters may have low initial hs-cTnI)</li>
+<li>Single-sample rule-out only if symptoms began &gt;3hr before the draw (early presenters may have a low initial hs-cTnI)</li>
 <li>HEART score &le;3 (low risk by full clinical assessment)</li>
 <li>No new ischemic ECG changes (de Winter, Wellens, ST depression &ge;0.5mm, new LBBB)</li>
 <li>No high-risk symptoms: rest pain &gt;20 min, exertional syncope, hemodynamic instability, new HF</li>
@@ -1299,7 +1277,7 @@ refs:{label:"References",updated:"2026",content:()=>`
 <div class="tr g3"><div class="dn">Wellens Type A</div><div class="d2">Biphasic T-waves (positive then negative) in V2&ndash;V3; occurs in chest-pain-free interval; classic reperfusion pattern</div><div class="dd">Critical proximal LAD stenosis &mdash; do NOT stress test; admit + urgent angiography</div></div>
 <div class="tr g3"><div class="dn">Wellens Type B</div><div class="d2">Deep symmetric T-wave inversion V2&ndash;V3; may extend to V4&ndash;V5; highest short-term STEMI risk of any ECG pattern</div><div class="dd">Critical proximal LAD &mdash; admit; cardiology emergent</div></div>
 <div class="tr g3"><div class="dn">Posterior STEMI</div><div class="d2">Horizontal ST depression V1&ndash;V3 + dominant R wave V1&ndash;V2 + upright T-waves; confirm with V7&ndash;V9 leads (ST elevation in posterior leads)</div><div class="dd">Posterior wall (RCA or circumflex) &mdash; activate cath lab; occurs in 15&ndash;20% of MI</div></div>
-<div class="tr g3"><div class="dn">Sgarbossa criteria (LBBB)</div><div class="d2">Concordant STE &ge;1mm = 3pts; concordant STD V1&ndash;V3 &ge;1mm = 3pts; discordant STE &ge;5mm = 2pts. Modified: ratio-based criterion &gt;0.25 also positive.</div><div class="dd">Any territory &mdash; score &ge;3 or any concordance = activate cath lab</div></div>
+<div class="tr g3"><div class="dn">Sgarbossa criteria (LBBB)</div><div class="d2">Concordant STE &ge;1mm = 5pts; concordant STD V1&ndash;V3 &ge;1mm = 3pts; discordant STE &ge;5mm = 2pts. Modified: discordant ST/S ratio &le; &minus;0.25 also positive.</div><div class="dd">Any territory &mdash; score &ge;3 = activate cath lab</div></div>
 <div class="tr g3"><div class="dn">aVR ST elevation</div><div class="d2">STE &ge;1mm in aVR + diffuse ST depression (&ge;8 leads) &mdash; global subendocardial ischemia pattern</div><div class="dd">LMCA or proximal LAD occlusion &mdash; highest in-hospital mortality; activate cath lab</div></div>
 </div></div>
 <div class="card a5"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">ACS Management Bundle</span><span class="bd bd5">AHA 2025</span></div><span class="ca o">&#9662;</span></div>
@@ -1308,7 +1286,7 @@ refs:{label:"References",updated:"2026",content:()=>`
 <li><span class="sn">1</span><span><strong>Aspirin 324mg PO</strong> (non-enteric, chewed) &mdash; give immediately on ACS suspicion; no contraindication except true allergy or active hemorrhage <span class="cite">AHA 2025</span></span></li>
 <li><span class="sn">2</span><span><strong>P2Y12 inhibitor:</strong> Ticagrelor 180mg PO preferred over clopidogrel (PLATO: 16% relative RRR in CV death/MI/stroke); Prasugrel 60mg if PCI planned + no stroke/TIA/age &ge;75 <span class="cite">AHA 2025</span></span></li>
 <li><span class="sn">3</span><span><strong>Anticoagulation:</strong> UFH 60 units/kg IV bolus (max 4,000u) + 12 units/kg/hr (max 1,000u/hr); bivalirudin for HIT or operator preference at PCI</span></li>
-<li><span class="sn">4</span><span><strong>Oxygen ONLY if SpO&#8322; &lt;90%</strong> &mdash; AVOID-HF and DETO2X-AMI confirm hyperoxia worsens infarct size in normoxic patients; targeted titration to 94&ndash;99%</span></li>
+<li><span class="sn">4</span><span><strong>Oxygen ONLY if SpO&#8322; &lt;90%</strong> &mdash; no benefit in normoxic patients: DETO2X-AMI found no 1-year mortality difference, and AVOID suggested larger infarcts with routine oxygen</span></li>
 <li><span class="sn">5</span><span><strong>Nitroglycerin:</strong> SL 0.4mg q5min x3 PRN for ongoing pain; IV for HTN emergency or flash pulm edema; <strong>AVOID in RV infarct</strong> (JVD + hypotension + clear lungs &#8594; preload-dependent) and phosphodiesterase-5 inhibitor use within 24&ndash;48hr</span></li>
 <li><span class="sn">6</span><span><strong>Avoid morphine in NSTEMI:</strong> delays P2Y12 intestinal absorption and associated with worse outcomes (CRUSADE registry). Use fentanyl 25&ndash;50 mcg IV for pain control if needed.</span></li>
 </ul>
@@ -1317,15 +1295,28 @@ refs:{label:"References",updated:"2026",content:()=>`
 </div>
 `}
 ,
-refs:{label:"References",icon:"&#x1F4DA;",content:()=>`
+refs:{label:"References",updated:"Dec 2026",content:()=>`
+<div class="cf"><div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Resuscitation, Trauma &amp; Core Guidelines</span></div><span class="ca o">&#9662;</span></div>
+<div class="cb">
+<div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Wigginton JG, et al. Part 9: Adult Advanced Life Support. <em>Circulation.</em> 2025;152(16_suppl_2):S538&ndash;S577. PMID: 41122884</div></div>
+<div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Hirsch KG, et al. Part 11: Post&ndash;Cardiac Arrest Care. <em>Circulation.</em> 2025;152(16_suppl_2):S673&ndash;S718. PMID: 41122894</div></div>
+<div class="ir"><div class="il"><span class="cite">Field triage</span></div><div class="iv">Newgard CD, et al. National guideline for the field triage of injured patients, 2021. <em>J Trauma Acute Care Surg.</em> 2022;93(2):e49&ndash;e60. PMID: 35475939</div></div>
+<div class="ir"><div class="il"><span class="cite">SCI MAP</span></div><div class="iv">Kwon BK, et al. Hemodynamic management of acute spinal cord injury: clinical practice guideline. <em>Global Spine J.</em> 2024. doi:10.1177/21925682231202348</div></div>
+<div class="ir"><div class="il"><span class="cite">Airway</span></div><div class="iv">Kovacs G, Sowers N. Airway Management in Trauma. <em>Emerg Med Clin North Am.</em> 2018;36(1):61&ndash;84. PMID: 29132582</div></div>
+<div class="ir"><div class="il"><span class="cite">ACEP US</span></div><div class="iv">ACEP. Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine. <em>Ann Emerg Med.</em> 2023;82(3):e115&ndash;e155. PMID: 37596025</div></div>
+<div class="ir"><div class="il"><span class="cite">RUSH</span></div><div class="iv">Perera P, et al. The RUSH Exam. <em>Emerg Med Clin North Am.</em> 2010;28(1):29&ndash;56. PMID: 19945597</div></div>
+<div class="ir"><div class="il"><span class="cite">APAP</span></div><div class="iv">Dart RC, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. <em>JAMA Netw Open.</em> 2023. PMID: 37552484</div></div>
+<div class="ir"><div class="il"><span class="cite">COPD O&#8322;</span></div><div class="iv">Austin MA, et al. Effect of high flow oxygen on mortality in COPD patients in prehospital setting. <em>BMJ.</em> 2010. PMID: 20959284</div></div>
+<div class="ir"><div class="il"><span class="cite">Thiamine</span></div><div class="iv">Schabelman E, Kuo D. Glucose before thiamine for Wernicke encephalopathy: a literature review. <em>J Emerg Med.</em> 2012. PMID: 22104258</div></div>
+<div class="ir"><div class="il"><span class="cite">Hyponatremia</span></div><div class="iv">Verbalis JG, et al. Diagnosis, evaluation, and treatment of hyponatremia: expert panel recommendations. <em>Am J Med.</em> 2013;126(10 Suppl 1):S1&ndash;S42. PMID: 24074529</div></div>
+</div></div></div>
 <div class="cf">
 <div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Sepsis &amp; Critical Care</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="ir"><div class="il"><span class="cite">SSC 2026</span></div><div class="iv">Evans L, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. <em>Intensive Care Med.</em> 2021;47(11):1181&ndash;1247. PMID: 34599691</div></div>
-<div class="ir"><div class="il"><span class="cite">SSC 2026</span></div><div class="iv">Levy MM, et al. The Surviving Sepsis Campaign Bundle: 2018 Update. <em>Crit Care Med.</em> 2018;46(6):997&ndash;1000. PMID: 29767636</div></div>
+<div class="ir"><div class="il"><span class="cite">SSC 2026</span></div><div class="iv">Prescott HC, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. <em>Crit Care Med.</em> 2026;54:725&ndash;812. PMID: 41869847</div></div>
 <div class="ir"><div class="il"><span class="cite">SSC 2026</span></div><div class="iv">Hernandez G, et al. Effect of a Resuscitation Strategy Targeting Peripheral Perfusion Status vs Serum Lactate on 28-Day Mortality [ANDROMEDA-SHOCK]. <em>JAMA.</em> 2019;321(7):654&ndash;664. PMID: 30772908</div></div>
-<div class="ir"><div class="il"><span class="cite">SSC 2026</span></div><div class="iv">Self WH, et al. Balanced Crystalloids versus Saline in Noncritically Ill Adults [SALT-ED]. <em>NEJM.</em> 2018;378(9):829&ndash;839. PMID: 29485926</div></div>
-<div class="ir"><div class="il"><span class="cite">SSC 2026</span></div><div class="iv">Self WH, et al. Balanced Crystalloids versus Saline in Critically Ill Adults [SMART]. <em>NEJM.</em> 2018;378(9):819&ndash;828. PMID: 29485925</div></div>
+<div class="ir"><div class="il"><span class="cite">SALT-ED</span></div><div class="iv">Self WH, et al. Balanced Crystalloids versus Saline in Noncritically Ill Adults [SALT-ED]. <em>NEJM.</em> 2018;378(9):819&ndash;828. PMID: 29485926</div></div>
+<div class="ir"><div class="il"><span class="cite">SMART</span></div><div class="iv">Semler MW, et al. Balanced Crystalloids versus Saline in Critically Ill Adults [SMART]. <em>NEJM.</em> 2018;378(9):829&ndash;839. PMID: 29485925</div></div>
 <div class="ir"><div class="il"><span class="cite">SSC 2026</span></div><div class="iv">PETAL Network. Balanced Crystalloids versus Normal Saline for Septic Shock [CLOVERS]. <em>NEJM.</em> 2023;388(6):499&ndash;510. PMID: 36688507</div></div>
 <div class="ir"><div class="il"><span class="cite">SSC 2026</span></div><div class="iv">Meyhoff TS, et al. Restriction of Intravenous Fluid in ICU Patients with Septic Shock [CLASSIC]. <em>NEJM.</em> 2022;386(26):2459&ndash;2470. PMID: 35709019</div></div>
 <div class="ir"><div class="il"><span class="cite">SSC 2026</span></div><div class="iv">Venkatesh B, et al. Adjunctive Glucocorticoid Therapy in Patients with Septic Shock [ADRENAL]. <em>NEJM.</em> 2018;378(9):797&ndash;808. PMID: 29347874</div></div>
@@ -1333,13 +1324,13 @@ refs:{label:"References",icon:"&#x1F4DA;",content:()=>`
 </div></div>
 <div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Cardiology &amp; ACS</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Writing Committee Members, et al. 2025 ACC/AHA Guideline for the Management of Patients With Non-ST-Elevation Acute Coronary Syndromes. <em>J Am Coll Cardiol.</em> 2025. doi:10.1016/j.jacc.2025.01.012</div></div>
+<div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Rao SV, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. <em>Circulation.</em> 2025;151:e771&ndash;e862. PMID: 40014670</div></div>
 <div class="ir"><div class="il"><span class="cite-eu">ESC 2023</span></div><div class="iv">Byrne RA, et al. 2023 ESC Guidelines for the Management of Acute Coronary Syndromes. <em>Eur Heart J.</em> 2023;44(38):3720&ndash;3826. PMID: 37622654</div></div>
 <div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Wallentin L, et al. Ticagrelor versus Clopidogrel in Patients with Acute Coronary Syndromes [PLATO]. <em>NEJM.</em> 2009;361(11):1045&ndash;1057. PMID: 19717846</div></div>
-<div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Stub D, et al. Air Versus Oxygen in ST-Segment Elevation Myocardial Infarction [AVOID]. <em>Circulation.</em> 2015;131(24):2143&ndash;2150. PMID: 25837524</div></div>
+<div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Stub D, et al. Air Versus Oxygen in ST-Segment Elevation Myocardial Infarction [AVOID]. <em>Circulation.</em> 2015;131(24):2143&ndash;2150. PMID: 26002889</div></div>
 <div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Hofmann R, et al. Oxygen Therapy in Suspected Acute Myocardial Infarction [DETO2X-AMI]. <em>NEJM.</em> 2017;377(13):1240&ndash;1249. PMID: 28844200</div></div>
 <div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Lopes RD, et al. Antithrombotic Therapy after Acute Coronary Syndrome or PCI in Atrial Fibrillation [AUGUSTUS]. <em>NEJM.</em> 2019;380(16):1509&ndash;1524. PMID: 30883055</div></div>
-<div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">de Winter RJ, et al. A New ECG Sign of Proximal LAD Occlusion [de Winter T-waves]. <em>NEJM.</em> 2008;359(19):2071&ndash;2073. PMID: 18987360</div></div>
+<div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">de Winter RJ, et al. A New ECG Sign of Proximal LAD Occlusion [de Winter T-waves]. <em>NEJM.</em> 2008;359(19):2071&ndash;2073. PMID: 18987380</div></div>
 <div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Sgarbossa EB, et al. Electrocardiographic Diagnosis of Evolving Acute MI in the Presence of LBBB. <em>NEJM.</em> 1996;334(8):481&ndash;487. PMID: 8559200</div></div>
 <div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">De Backer D, et al. Comparison of Dopamine and Norepinephrine in the Treatment of Shock [SOAP II]. <em>NEJM.</em> 2010;362(9):779&ndash;789. PMID: 20200382</div></div>
 <div class="ir"><div class="il"><span class="cite">AHA 2025</span></div><div class="iv">Thiele H, et al. Intraaortic Balloon Support for Myocardial Infarction with Cardiogenic Shock [IABP-SHOCK II]. <em>NEJM.</em> 2012;367(14):1287&ndash;1296. PMID: 22920912</div></div>
@@ -1354,29 +1345,30 @@ refs:{label:"References",icon:"&#x1F4DA;",content:()=>`
 </div></div>
 <div class="card a3"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Pulmonary / NIV</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="ir"><div class="il"><span class="cite">ATS 2024</span></div><div class="iv">Rochwerg B, et al. Official ERS/ATS Clinical Practice Guidelines: Noninvasive Ventilation for Acute Respiratory Failure. <em>Eur Respir J.</em> 2017;50(2):1602426. PMID: 28860265 (updated 2024)</div></div>
+<div class="ir"><div class="il"><span class="cite">ATS 2024</span></div><div class="iv">Rochwerg B, et al. Official ERS/ATS Clinical Practice Guidelines: Noninvasive Ventilation for Acute Respiratory Failure. <em>Eur Respir J.</em> 2017;50(2):1602426. PMID: 28860265 </div></div>
 <div class="ir"><div class="il"><span class="cite">ATS 2024</span></div><div class="iv">Frat JP, et al. High-Flow Oxygen through Nasal Cannula in Acute Hypoxemic Respiratory Failure [FLORALI]. <em>NEJM.</em> 2015;372(23):2185&ndash;2196. PMID: 25981908</div></div>
 <div class="ir"><div class="il"><span class="cite">ATS 2024</span></div><div class="iv">Brochard L, et al. Noninvasive Ventilation for Acute Exacerbations of COPD. <em>NEJM.</em> 1995;333(13):817&ndash;822. PMID: 7651472</div></div>
-<div class="ir"><div class="il"><span class="cite">ATS 2024</span></div><div class="iv">Gray AJ, et al. CPAP vs Standard Oxygen or BiPAP in Acute Cardiogenic Pulmonary Oedema [3CPO]. <em>Lancet.</em> 2008;371(9612):581&ndash;589. PMID: 18242412</div></div>
+<div class="ir"><div class="il"><span class="cite">ATS 2024</span></div><div class="iv">Gray AJ, et al. CPAP vs Standard Oxygen or BiPAP in Acute Cardiogenic Pulmonary Oedema [3CPO]. <em>NEJM.</em> 2008;359(2):142&ndash;151. PMID: 18614781</div></div>
 <div class="ir"><div class="il"><span class="cite">BLUE Protocol</span></div><div class="iv">Lichtenstein DA, Meziere GA. Relevance of Lung Ultrasound in the Diagnosis of Acute Respiratory Failure: The BLUE Protocol. <em>Chest.</em> 2008;134(1):117&ndash;125. PMID: 18403664</div></div>
 <div class="ir"><div class="il"><span class="cite">ATS 2024</span></div><div class="iv">Roca O, et al. Predicting Success of High-Flow Nasal Cannula in Pneumonia Patients with Hypoxemic Respiratory Failure: The Utility of the ROX Index. <em>J Crit Care.</em> 2016;35:200&ndash;205. PMID: 27481760</div></div>
-<div class="ir"><div class="il"><span class="cite">ATS 2024</span></div><div class="iv">Leuppi JD, et al. Short-term vs Conventional Glucocorticoid Therapy in Acute Exacerbations of COPD [REDUCE]. <em>JAMA.</em> 2013;309(21):2223&ndash;2231. PMID: 23695483</div></div>
+<div class="ir"><div class="il"><span class="cite">ATS 2024</span></div><div class="iv">Leuppi JD, et al. Short-term vs Conventional Glucocorticoid Therapy in Acute Exacerbations of COPD [REDUCE]. <em>JAMA.</em> 2013;309(21):2223&ndash;2231. PMID: 23695200</div></div>
 </div></div>
 <div class="card a6"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Neurology &amp; Stroke</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="ir"><div class="il"><span class="cite">AHA 2023</span></div><div class="iv">Powers WJ, et al. 2023 Guideline for the Early Management of Patients With Acute Ischemic Stroke. <em>Stroke.</em> 2023;54(7):e210&ndash;e303. PMID: 37039408</div></div>
+<div class="ir"><div class="il"><span class="cite">AHA/ASA 2026</span></div><div class="iv">Prabhakaran S, et al. 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke. <em>Stroke.</em> 2026;57:e316&ndash;e436. PMID: 41582814</div></div>
+<div class="ir"><div class="il"><span class="cite">AHA/ASA 2019</span></div><div class="iv">Powers WJ, et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update. <em>Stroke.</em> 2019;50:e344&ndash;e418. PMID: 31662037</div></div>
 <div class="ir"><div class="il"><span class="cite">ESETT 2019</span></div><div class="iv">Kapur J, et al. Randomized Trial of Three Anticonvulsant Medications for Status Epilepticus [ESETT]. <em>NEJM.</em> 2019;381(22):2103&ndash;2113. PMID: 31774955</div></div>
 </div></div>
 <div class="card a4"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Syncope &amp; Electrolytes</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="ir"><div class="il"><span class="cite">ACEP 2023</span></div><div class="iv">American College of Emergency Physicians. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the ED with Syncope. <em>Ann Emerg Med.</em> 2023. doi:10.1016/j.annemergmed.2023.07.024</div></div>
-<div class="ir"><div class="il"><span class="cite">CSRS 2022</span></div><div class="iv">Thiruganasambandamoorthy V, et al. Development of the Canadian Syncope Risk Score to Predict Serious Adverse Events after Emergency Department Assessment of Syncope. <em>CMAJ.</em> 2016;188(12):E289&ndash;E298. PMID: 27183667</div></div>
+<div class="ir"><div class="il"><span class="cite">ACEP 2007</span></div><div class="iv">Huff JS, et al. Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the ED with Syncope. <em>Ann Emerg Med.</em> 2007;49(4):431&ndash;444. PMID: 17371707</div></div>
+<div class="ir"><div class="il"><span class="cite">CSRS 2016</span></div><div class="iv">Thiruganasambandamoorthy V, et al. Development of the Canadian Syncope Risk Score to Predict Serious Adverse Events after Emergency Department Assessment of Syncope. <em>CMAJ.</em> 2016;188(12):E289&ndash;E298. PMID: 27378464</div></div>
+<div class="ir"><div class="il"><span class="cite">CSRS 2020</span></div><div class="iv">Thiruganasambandamoorthy V, et al. Multicenter Emergency Department Validation of the Canadian Syncope Risk Score. <em>JAMA Intern Med.</em> 2020;180(5):737&ndash;744. PMID: 32202605</div></div>
 <div class="ir"><div class="il"><span class="cite">SFSR</span></div><div class="iv">Quinn JV, et al. Derivation of the San Francisco Syncope Rule to Predict Patients with Short-Term Serious Outcomes. <em>Ann Emerg Med.</em> 2004;43(2):224&ndash;232. PMID: 14747812</div></div>
 <div class="ir"><div class="il"><span class="cite-eu">ESC 2023</span></div><div class="iv">Prandoni P, et al. Prevalence of Pulmonary Embolism among Patients Hospitalized for Syncope [PE-IT]. <em>NEJM.</em> 2016;375(16):1524&ndash;1531. PMID: 27797317</div></div>
-<div class="ir"><div class="il"><span class="cite-amb">NEJM 2018</span></div><div class="iv">Rafique Z, et al. Sodium Bicarbonate for the Treatment of Hyperkalemia: The Evidence. <em>Ann Emerg Med.</em> 2018. [Meta-analysis of limited efficacy in non-acidotic hyperkalemia]</div></div>
 </div></div>
 </div>
-<div class="al i" style="margin:12px 0 4px"><span class="ali">&#8505;</span>Guidelines reflect the most recent available evidence at time of publication. Clinical decision-making should incorporate patient-specific factors and local protocol. Cite chip labels [SSC 2026] indicate SSC Surviving Sepsis Campaign 2021/anticipated 2026 update; [AHA 2025] indicates 2025 ACC/AHA ACS guidelines; [ATS 2024] indicates American Thoracic Society 2024 update; [ESC 2023] indicates ESC 2023 ACS guidelines.</div>
+<div class="al i" style="margin:12px 0 4px"><span class="ali">&#8505;</span>Guidelines reflect the most recent available evidence at time of publication. Clinical decision-making should incorporate patient-specific factors and local protocol. Cite chip labels [SSC 2026] indicate the Surviving Sepsis Campaign 2026 guideline; [AHA 2025] indicates 2025 ACC/AHA ACS guidelines; [ESC 2023] indicates ESC 2023 ACS guidelines.</div>
 `}
 }},
 };
@@ -1406,7 +1398,7 @@ function sub(sk,uk){
   const el=document.getElementById(`si-${sk}-${uk}`);
   if(el)el.classList.add('on');
   const s=D[sk].subs[uk],p=D[sk];
-  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}`;
+  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}${NOTICE}`;
   document.getElementById('co').scrollTop=0;
   if(window.innerWidth<=640)closeSb();
 }

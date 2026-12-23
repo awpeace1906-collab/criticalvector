@@ -287,6 +287,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--fn);display:flex;fle
 </div>
 <script>
 const SRC="SCCM &middot; SSC 2026 &middot; PADIS 2025 &middot; ATS 2024 &middot; KDIGO";
+const NOTICE=`<div class="al i" style="margin:12px 0 4px"><span class="ali">&#8505;</span><div>Educational reference only, not a substitute for clinical judgment. Verify doses against current labeling and local protocol. <a href="mailto:thecriticalvector@gmail.com?subject=ICU%20Pocket%20Guide%20error%20report" style="color:inherit;text-decoration:underline">Report an error</a></div></div>`;
 const DRUGS=[
   {cat:"VASOPRESSORS",items:[
     {n:"Norepinephrine",d:"0.01&ndash;3 mcg/kg/min",t:"1st-line septic shock; &alpha;1&gg;&beta;1"},
@@ -301,7 +302,7 @@ const DRUGS=[
     {n:"Dexmedetomidine",d:"0.2&ndash;1.5 mcg/kg/hr",t:"Preferred over propofol (PADIS 2025); &alpha;2-agonist"},
     {n:"Propofol",d:"5&ndash;50 mcg/kg/min",t:"PRIS risk &gt;4 mg/kg/hr &gt;48h; check TGs"},
     {n:"Fentanyl",d:"25&ndash;200 mcg/hr",t:"Most common ICU opioid; hepatic metabolism"},
-    {n:"Hydromorphone",d:"0.5&ndash;3 mg/hr",t:"Safe in renal failure; 5&times; potency vs morphine"},
+    {n:"Hydromorphone",d:"0.5&ndash;3 mg/hr",t:"Safer than morphine in renal failure, but metabolite accumulates; ~5&times; morphine potency"},
     {n:"Ketamine",d:"0.1&ndash;0.5 mg/kg/hr",t:"Opioid-sparing adjunct; bronchodilator"},
   ]},
   {cat:"ANTIMICROBIALS",items:[
@@ -314,11 +315,11 @@ const DRUGS=[
     {n:"Protamine",d:"1mg/100u UFH (max 50mg)",t:"UFH reversal; slow IV over 10 min"},
     {n:"4F-PCC",d:"25&ndash;50 u/kg IV",t:"Warfarin + Vit K 10mg; also DOAC empiric"},
     {n:"Idarucizumab",d:"5g IV (2&times;2.5g)",t:"Dabigatran reversal only"},
-    {n:"Andexanet alfa",d:"Weight/dose-based",t:"Apixaban/rivaroxaban reversal"},
+    {n:"4F-PCC (Xa inhibitor bleed)",d:"50 u/kg IV",t:"Apixaban/rivaroxaban; off-label. Andexanet no longer sold in US"},
   ]},
   {cat:"ELECTROLYTES",items:[
-    {n:"KCl",d:"20&ndash;40 mEq IV/1&ndash;2hr",t:"Central &gt;20mEq/hr; target 4.0&ndash;4.5 in cardiac"},
-    {n:"MgSO&#8324;",d:"2g IV over 30&ndash;60 min",t:"Replace Mg before K; 4&ndash;8g for torsades"},
+    {n:"KCl",d:"10 mEq/hr IV peripheral; up to 20 mEq/hr central",t:"Continuous ECG above 10 mEq/hr; target 4.0&ndash;4.5 in cardiac"},
+    {n:"MgSO&#8324;",d:"2g IV over 30&ndash;60 min",t:"Replace Mg before K; torsades: 2g IV over 5&ndash;10 min, may repeat"},
     {n:"Phosphorus",d:"15&ndash;45 mmol/4&ndash;6hr",t:"Critical for vent weaning; RBC O&#8322; delivery"},
     {n:"CaCl&#8322;",d:"1g IV/10 min central",t:"3&times; more Ca than CaGluconate"},
   ]},
@@ -345,10 +346,10 @@ vent:{label:"Ventilation",icon:"&#x1F7EC;",subs:{
 <div class="cb">
 <div style="font-family:var(--fm);font-size:9px;color:var(--tm);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em">Lower PEEP / Higher FiO&#8322;</div>
 <table class="stbl"><tr><th>FiO&#8322;</th><th>.30</th><th>.40</th><th>.50</th><th>.60</th><th>.70</th><th>.80</th><th>1.0</th></tr>
-<tr><td class="dn">PEEP</td><td>5</td><td>5&ndash;8</td><td>8&ndash;10</td><td>10</td><td>10&ndash;12</td><td>14</td><td>18&ndash;24</td></tr></table>
+<tr><td class="dn">PEEP</td><td>5</td><td>5&ndash;8</td><td>8&ndash;10</td><td>10</td><td>10&ndash;14</td><td>14</td><td>18&ndash;24</td></tr></table>
 <div style="font-family:var(--fm);font-size:9px;color:var(--tm);margin:9px 0 5px;text-transform:uppercase;letter-spacing:.06em">Higher PEEP / Lower FiO&#8322;</div>
 <table class="stbl"><tr><th>FiO&#8322;</th><th>.30</th><th>.40</th><th>.50</th><th>.60</th><th>.70</th><th>.80</th><th>1.0</th></tr>
-<tr><td class="dn">PEEP</td><td>5</td><td>8</td><td>10&ndash;14</td><td>14&ndash;16</td><td>16&ndash;18</td><td>18&ndash;20</td><td>22&ndash;24</td></tr></table>
+<tr><td class="dn">PEEP</td><td>5&ndash;14</td><td>14&ndash;16</td><td>16&ndash;20</td><td>20</td><td>20</td><td>20&ndash;22</td><td>22&ndash;24</td></tr></table>
 </div></div>
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">ARDS Rescue Strategies</span><span class="bd bd6">ATS 2024</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
@@ -378,7 +379,7 @@ vent:{label:"Ventilation",icon:"&#x1F7EC;",subs:{
 <div class="thr g3"><div>Modality</div><div>Indication</div><div>Evidence</div></div>
 <div class="tr g3"><div class="dn">HFNC</div><div class="d2">Low&ndash;mod risk; preferred over conventional O&#8322; (SSC 2026 &mdash; also for sepsis)</div><div><span class="bd bd3">Strong</span></div></div>
 <div class="tr g3"><div class="dn">NIV post-extubation</div><div class="d2">High-risk: obesity, COPD, CHF, &gt;72hr intubated, hypercapnia</div><div><span class="bd bd3">Strong</span></div></div>
-<div class="tr g3"><div class="dn">Methylprednisolone</div><div class="d2">4mg/kg/d &times;3d if &gt;7d intubated &mdash; reduces stridor/reintubation</div><div><span class="bd bd4">Moderate</span></div></div>
+<div class="tr g3"><div class="dn">Methylprednisolone</div><div class="d2">If the cuff leak test fails in a high-risk patient: start &ge;4h before extubation (e.g. 20&ndash;40mg IV q4&ndash;6h, local protocol)</div><div><span class="bd bd4">ATS/CHEST 2017</span></div></div>
 </div></div>
 </div>`},
 }},
@@ -406,7 +407,7 @@ hemo:{label:"Hemodynamics",icon:"&#10084;&#65039;",subs:{
 <tr><td class="dn">Hypovolemic</td><td class="dd">&darr;&darr;</td><td>&uarr;&uarr;</td><td>&darr;&darr;</td><td>Balanced crystalloid; source control</td></tr>
 <tr><td class="dn">Obstructive (PE)</td><td class="dd">&darr;&darr;</td><td>&uarr;&uarr;</td><td>&darr;</td><td>AC &rarr; TPA if massive; embolectomy</td></tr>
 <tr><td class="dn">Obstructive (Tamponade)</td><td class="dd">&darr;&darr;</td><td>&uarr;&uarr;</td><td>&uarr;</td><td>Pericardiocentesis; avoid PPV</td></tr>
-<tr><td class="dn">Neurogenic</td><td class="dd">&uarr;/nl</td><td>&darr;&darr;</td><td>&darr;</td><td>Fluids, phenylephrine/NE; MAP &ge;85</td></tr>
+<tr><td class="dn">Neurogenic</td><td class="dd">&uarr;/nl</td><td>&darr;&darr;</td><td>&darr;</td><td>Fluids, norepinephrine; MAP &ge;75&ndash;80, not pushed past 90&ndash;95</td></tr>
 </table>
 </div></div></div>
 <div class="cg">
@@ -415,7 +416,7 @@ hemo:{label:"Hemodynamics",icon:"&#10084;&#65039;",subs:{
 <ul class="sl">
 <li><span class="sn">1</span><span>Measure lactate &mdash; remeasure if &gt;2 mmol/L</span></li>
 <li><span class="sn">2</span><span>Blood cultures &times;2 BEFORE antibiotics (no delay &gt;45 min for cultures)</span></li>
-<li><span class="sn">3</span><span>Broad-spectrum antibiotics within 1 hr (strong recommendation, SSC 2026)</span></li>
+<li><span class="sn">3</span><span>Broad-spectrum antibiotics within 1 hr for shock or probable sepsis; possible sepsis without shock: rapid workup, give within 3 hr if concern persists (SSC 2026)</span></li>
 <li><span class="sn">4</span><span>30 mL/kg balanced crystalloid for hypotension or lactate &ge;4 mmol/L</span></li>
 <li><span class="sn">5</span><span>Vasopressors <strong>concurrent with resuscitation</strong> if MAP &lt;65</span></li>
 <li><span class="sn">6</span><span>HFNC preferred for sepsis respiratory failure (SSC 2026); against antipyretics, prophylactic &beta;-blockers, probiotics</span></li>
@@ -470,7 +471,7 @@ sed:{label:"Sedation/Analgesia",icon:"&#128138;",subs:{
 <div class="tr g4"><div class="dn">Midazolam</div><div class="dd">0.02&ndash;0.1 mg/kg/hr</div><div><span class="bd bd2">Benzo</span></div><div class="d2">Avoid long-term &mdash; delirium; use for seizures/ETOH WD only</div></div>
 <div class="tr g4"><div class="dn">Ketamine (adjunct)</div><div class="dd">0.1&ndash;0.5 mg/kg/hr</div><div><span class="bd bd4">Dissociative</span></div><div class="d2">Opioid-sparing; bronchodilator; &uarr;secretions; check ICP</div></div>
 <div class="tr g4"><div class="dn">Fentanyl</div><div class="dd">25&ndash;200 mcg/hr</div><div><span class="bd bd6">Opioid</span></div><div class="d2">Most common ICU opioid; hepatic metabolism</div></div>
-<div class="tr g4"><div class="dn">Hydromorphone</div><div class="dd">0.5&ndash;3 mg/hr</div><div><span class="bd bd6">Opioid</span></div><div class="d2">Safe in renal failure; 5&times; potency vs morphine</div></div>
+<div class="tr g4"><div class="dn">Hydromorphone</div><div class="dd">0.5&ndash;3 mg/hr</div><div><span class="bd bd6">Opioid</span></div><div class="d2">Safer than morphine in renal failure, but its metabolite (H3G) accumulates: reduce dose, watch for neuroexcitation; ~5&times; morphine potency</div></div>
 </div></div>
 </div>`},
 }},
@@ -500,7 +501,7 @@ renal:{label:"Renal / AKI",icon:"&#x1FAD8;",subs:{
 <div class="ir"><div class="il">Preferred mode</div><div class="iv">CVVHDF (convection + diffusion)</div></div>
 <div class="ir"><div class="il">Dose target</div><div class="iv m">20&ndash;25 mL/kg/hr effluent</div></div>
 <div class="ir"><div class="il">Anticoagulation</div><div class="iv">Regional citrate preferred; UFH alternative</div></div>
-<div class="ir"><div class="il">Protein on CRRT</div><div class="iv m">2.5 g/kg/day</div></div>
+<div class="ir"><div class="il">Protein on CRRT</div><div class="iv m">up to 2.5 g/kg/day</div></div>
 </div></div>
 </div>`},
 }},
@@ -558,7 +559,7 @@ neuro:{label:"Neurology",icon:"&#x1F9E0;",subs:{
 <div class="thr g4"><div>Phase</div><div>Drug</div><div>Dose</div><div>Alternative</div></div>
 <div class="tr g4"><div class="dn">Phase 1 (0&ndash;5 min)</div><div class="dd">Lorazepam</div><div class="dd">0.1 mg/kg IV (max 4mg) q5min &times;2</div><div class="d2">Midazolam 10mg IM; 10mg IN; diazepam 20mg PR</div></div>
 <div class="tr g4"><div class="dn">Phase 2 (5&ndash;20 min)</div><div class="dd">Levetiracetam</div><div class="dd">60 mg/kg IV (max 4500mg)</div><div class="d2">Fosphenytoin 20 PE/kg OR valproate 40 mg/kg &mdash; equivalent (ESETT trial)</div></div>
-<div class="tr g4"><div class="dn">Phase 3 RSE (&gt;30 min)</div><div class="dd">Propofol</div><div class="dd">1&ndash;2 mg/kg bolus &rarr; 1&ndash;15 mg/kg/hr</div><div class="d2">Midazolam 0.2mg/kg &rarr; 0.05&ndash;2 mg/kg/hr; intubate</div></div>
+<div class="tr g4"><div class="dn">Phase 3 RSE (&gt;30 min)</div><div class="dd">Propofol</div><div class="dd">1&ndash;2 mg/kg bolus &rarr; 20&ndash;200 mcg/kg/min (1.2&ndash;12 mg/kg/hr). <strong>PRIS risk rises &gt;4 mg/kg/hr for &gt;48h</strong></div><div class="d2">Midazolam 0.2mg/kg &rarr; 0.05&ndash;2 mg/kg/hr; intubate</div></div>
 <div class="tr g4"><div class="dn">Phase 4 SRSE (&gt;24h)</div><div class="dd">Pentobarbital</div><div class="dd">5 mg/kg &rarr; 1&ndash;5 mg/kg/hr (burst suppression)</div><div class="d2">Ketamine 1&ndash;1.5mg/kg &rarr; 1&ndash;5 mg/kg/hr adjunct</div></div>
 </div></div></div>`},
 }},
@@ -569,7 +570,7 @@ metab:{label:"Metabolic",icon:"&#x2697;&#xFE0F;",subs:{
 <div class="al w"><span class="ali">&#9888;</span>Replace Mg before K. ICU glucose target 140&ndash;180 mg/dL. Avoid &lt;110 (NICE-SUGAR: &uarr; mortality).</div>
 <div class="thr g4"><div>Electrolyte</div><div>Trigger</div><div>Replacement</div><div>Notes</div></div>
 <div class="tr g4"><div class="dn">Potassium</div><div class="dd">&lt;3.5 mEq/L</div><div class="dd">20&ndash;40 mEq IV/1&ndash;2hr</div><div class="d2">Central only if &gt;20 mEq/hr; target 4.0&ndash;4.5 in cardiac</div></div>
-<div class="tr g4"><div class="dn">Magnesium</div><div class="dd">&lt;1.8 mg/dL</div><div class="dd">2g MgSO&#8324; IV/30&ndash;60 min</div><div class="d2">Replace before K; 4&ndash;8g for torsades</div></div>
+<div class="tr g4"><div class="dn">Magnesium</div><div class="dd">&lt;1.8 mg/dL</div><div class="dd">2g MgSO&#8324; IV/30&ndash;60 min</div><div class="d2">Replace before K; torsades: 2g IV over 5&ndash;10 min, may repeat</div></div>
 <div class="tr g4"><div class="dn">Phosphorus (mild)</div><div class="dd">1.0&ndash;2.0 mg/dL</div><div class="dd">15&ndash;20 mmol/4hr</div><div class="d2">Critical for vent weaning</div></div>
 <div class="tr g4"><div class="dn">Phosphorus (severe)</div><div class="dd">&lt;1.0 mg/dL</div><div class="dd">30&ndash;45 mmol/4&ndash;6hr</div><div class="d2">Refeeding syndrome; monitor Ca</div></div>
 <div class="tr g4"><div class="dn">Calcium (iCa)</div><div class="dd">&lt;1.1 mmol/L</div><div class="dd">CaCl&#8322; 1g IV/10 min central</div><div class="d2">3&times; more elemental Ca vs CaGluconate</div></div>
@@ -613,7 +614,7 @@ heme:{label:"Hematology",icon:"&#x1FA78;",subs:{
 <div class="tr g2"><div class="dn">LMWH (enoxaparin)</div><div class="dd">Protamine 1mg/1mg (~60% reversal)</div></div>
 <div class="tr g2"><div class="dn">Warfarin (life-threatening)</div><div class="dd">4F-PCC 25&ndash;50u/kg + Vitamin K 10mg IV slow</div></div>
 <div class="tr g2"><div class="dn">Dabigatran</div><div class="dd">Idarucizumab 5g IV (2&times;2.5g)</div></div>
-<div class="tr g2"><div class="dn">Apixaban / Rivaroxaban</div><div class="dd">Andexanet alfa OR 4F-PCC 50u/kg</div></div>
+<div class="tr g2"><div class="dn">Apixaban / Rivaroxaban</div><div class="dd">4F-PCC 50u/kg (off-label). Andexanet alfa is no longer sold in the US</div></div>
 </div></div>
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Transfusion Thresholds</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
@@ -808,7 +809,7 @@ scores:{label:"Scores &amp; Tools",icon:"&#x1F4CA;",subs:{
 <div class="cb">
 <div class="al e"><span class="ali">&#9888;</span>Rapid chronic hyponatremia correction &rarr; osmotic demyelination (ODS). Max 8 mEq/L per 24hr (chronic).</div>
 <div class="thr g2"><div>Scenario</div><div>Rate</div></div>
-<div class="tr g2"><div class="dn">Severe symptomatic (seizure/coma)</div><div class="dd">3% NaCl 1&ndash;2 mL/kg/hr; +4&ndash;6 mEq/L first 4&ndash;6hr</div></div>
+<div class="tr g2"><div class="dn">Severe symptomatic (seizure/coma)</div><div class="dd">3% NaCl 100&ndash;150 mL IV bolus over 10&ndash;20 min, repeat up to &times;2; goal is a total rise of 4&ndash;6 mEq/L, then hold</div></div>
 <div class="tr g2"><div class="dn">Chronic (&gt;48hr or unknown)</div><div class="dd">&le;8 mEq/L per 24hr; &le;18 mEq/L per 48hr</div></div>
 <div class="tr g2"><div class="dn">Hypernatremia correction</div><div class="dd">&le;0.5 mEq/L/hr; &le;10&ndash;12 mEq/L per 24hr</div></div>
 <div class="fml"><div class="fl">Effect of 1L on serum Na</div>&Delta;Na = (infusate Na &minus; serum Na) / (TBW + 1)</div>
@@ -818,7 +819,7 @@ refs:{label:"References",updated:"2026",content:()=>`
 <div class="cf"><div class="card a6"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Sources &amp; Guidelines</span><span class="bd bd6">ICU Pocket Guide v4</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="sl">SEPSIS &amp; HEMODYNAMICS</div>
-<div class="tr g2"><div class="dn">SSC 2026</div><div class="dd">Evans L, et al. Surviving Sepsis Campaign: International Guidelines 2026. Crit Care Med 2026. doi:10.1097/CCM.0000000000006420</div></div>
+<div class="tr g2"><div class="dn">SSC 2026</div><div class="dd">Prescott HC, et al. Surviving Sepsis Campaign: International Guidelines 2026. Crit Care Med 2026;54:725-812. doi:10.1097/CCM.0000000000007075</div></div>
 <div class="tr g2"><div class="dn">Seymour CW, et al. 2016</div><div class="dd">Assessment of Clinical Criteria for Sepsis (qSOFA). JAMA 2016;315(8):762-774. doi:10.1001/jama.2016.0288</div></div>
 <div class="sl" style="margin-top:8px">VENTILATION &amp; ARDS</div>
 <div class="tr g2"><div class="dn">ARDSNet 2000</div><div class="dd">Ventilation with Lower Tidal Volumes for Acute Lung Injury. NEJM 2000;342(18):1301-1308. doi:10.1056/NEJM200005043421801</div></div>
@@ -834,7 +835,7 @@ refs:{label:"References",updated:"2026",content:()=>`
 <div class="tr g2"><div class="dn">BTF 2016</div><div class="dd">Carney N, et al. Guidelines for Management of Severe TBI, 4th Ed. Neurosurgery 2017;80(1):6-15. doi:10.1227/NEU.0000000000001432</div></div>
 <div class="tr g2"><div class="dn">NCS 2023</div><div class="dd">Neurocritical Care Society Guidelines 2023. neurocriticalcare.org/guidelines</div></div>
 <div class="sl" style="margin-top:8px">POCUS</div>
-<div class="tr g2"><div class="dn">ASE 2022</div><div class="dd">American Society of Echocardiography Critical Care Guidelines 2022. J Am Soc Echocardiogr 2022. doi:10.1016/j.echo.2022.01.006</div></div>
+<div class="tr g2"><div class="dn">SCCM 2015</div><div class="dd">Frankel HL, et al. Bedside General and Cardiac Ultrasonography in the Critically Ill, Part I. Crit Care Med 2015;43(11):2479-2502. doi:10.1097/CCM.0000000000001216</div></div>
 <div class="tr g2"><div class="dn">Lichtenstein DA. 2015</div><div class="dd">BLUE-Protocol and FALLS-Protocol. Chest 2015;147(6):1659-1670. doi:10.1378/chest.14-1313</div></div>
 <div class="tr g2"><div class="dn">Disclaimer</div><div class="dd">Educational reference only. Not a substitute for clinical judgment. Verify all protocols against current institutional guidelines and the most recent published evidence.</div></div>
 </div></div></div>`},
@@ -868,7 +869,7 @@ function sub(sk,uk){
   const el=document.getElementById(`si-${sk}-${uk}`);
   if(el)el.classList.add('on');
   const s=D[sk].subs[uk],p=D[sk];
-  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}`;
+  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}${NOTICE}`;
   document.getElementById('co').scrollTop=0;
   if(window.innerWidth<=640)closeSb();
 }

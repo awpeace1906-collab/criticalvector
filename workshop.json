@@ -37,13 +37,13 @@
           "href": "tools/anesthesia_reference_v4.html",
           "type": "HTML Guide · Offline-Ready",
           "title": "Pocket Anesthesia Reference — Neuraxial, Local Anesthetics, LAST, OB, NMT, Nerve Blocks, Abx",
-          "meta": "ASRA 2023/2025 · ASA 2023 · ACOG 2023 · ASHP/IDSA 2023 · ASTM D4774-24 · v4 · 2026"
+          "meta": "ASRA 2020/2025 · ASA 2023 · ACOG · ASHP/IDSA 2013 · ASTM D4774 · v4 · 2026"
         },
         {
           "href": "tools/em_pocket_guide_v5.html",
           "type": "HTML Guide · Offline-Ready",
           "title": "Emergency Medicine Pocket Guide — Resuscitation, RSI, Airway, Toxicology, Stroke, Trauma",
-          "meta": "AHA 2020 · ACEP 2023 · ACS TQIP · ACMT · v5 · 2026"
+          "meta": "AHA 2025 · SSC 2026 · ACEP · ACS TQIP · ACMT · v5 · 2026"
         },
         {
           "href": "tools/icu_pocket_guide_v4.html",
@@ -61,7 +61,7 @@
           "href": "tools/neonatology_pocket_guide_v1.html",
           "type": "HTML Guide · Offline-Ready",
           "title": "Neonatology & Pediatrics Pocket Guide — NRP, Hypoglycemia, Seizures, Jaundice, Milestones",
-          "meta": "AAP 2022 · NRP/AHA 2020 · Sarnat/NICHD · PES 2015 · v1 · 2026"
+          "meta": "AAP 2022 · NRP/AHA 2025 · Sarnat/NICHD · PES 2015 · v1 · 2026"
         },
         {
           "href": "tools/vent_pocket_guide_v1.html",
@@ -88,7 +88,7 @@
           "href": "tools/pocus_nerve_block_reference_v1.html",
           "type": "Procedural Education",
           "title": "POCUS-Guided Nerve Block — Procedural Reference",
-          "meta": "Six-phase framework · 47-step checklist · LAST response · ASRA 2023"
+          "meta": "Six-phase framework · 47-step checklist · LAST response · ASRA 2020"
         }
       ]
     },

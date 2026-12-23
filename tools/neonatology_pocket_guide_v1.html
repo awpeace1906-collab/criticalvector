@@ -253,7 +253,8 @@ body{background:var(--bg);color:var(--tx);font-family:var(--fn);display:flex;fle
   <div class="qrp" id="qr"></div>
 </div>
 <script>
-const SRC="AAP 2022 &middot; NRP/AHA 2020 &middot; Sarnat 1976/NICHD &middot; PES 2015 &middot; CDC 2022";
+const SRC="AAP 2022 &middot; NRP/AHA 2025 &middot; Sarnat 1976/NICHD &middot; PES 2015 &middot; CDC 2022";
+const NOTICE=`<div class="al i" style="margin:12px 0 4px"><span class="ali">&#8505;</span><div>Educational reference only, not a substitute for clinical judgment. Verify doses against current labeling and local protocol. <a href="mailto:thecriticalvector@gmail.com?subject=Neonatology%20Pocket%20Guide%20error%20report" style="color:inherit;text-decoration:underline">Report an error</a></div></div>`;
 const DRUGS=[
   {cat:"NRP / RESUSCITATION",items:[
     {n:"Epinephrine (neonatal arrest)",d:"0.01&ndash;0.03 mg/kg IV/UVC (1:10,000) or 0.05&ndash;0.1 mg/kg via ETT",t:"If HR &lt;60 despite PPV + compressions x60sec; repeat q3&ndash;5min"},
@@ -401,7 +402,7 @@ growth:{label:"Growth &amp; Development",icon:"&#x1F4C8;",subs:{
 <div class="al i" style="margin-top:6px"><span class="ali">&#8505;</span>Use the same chart consistently for a given child; evaluate the trend over time rather than a single measurement.</div>
 </div></div></div>`},
   milestones:{label:"Developmental Milestones",updated:"Classical vs CDC/AAP 2022",content:()=>`
-<div class="updateflag">In February 2022 the CDC, in partnership with the AAP, revised the "Learn the Signs. Act Early." milestone checklists &mdash; moving from a <strong>50th-percentile</strong> ("average age") framework to a <strong>75th-percentile</strong> framework, and shifting several milestone ages later (e.g. concern for not walking moved from 12&ndash;18mo to 18mo; crawling was removed as a required milestone). <span class="cite">Zubler et al., Pediatrics 2022;150(1):e2021052138. PMID: 35132436</span><br><br><strong>Classical/board-exam milestones</strong> (Nelson Textbook of Pediatrics, USMLE/COMLEX content, most milestone mnemonics) still use the older 50th-percentile ages. Both tables are given below &mdash; label which framework you are using when you chart or counsel families, since they are not interchangeable.</div>
+<div class="updateflag">In February 2022 the CDC, in partnership with the AAP, revised the "Learn the Signs. Act Early." milestone checklists &mdash; moving from a <strong>50th-percentile</strong> ("average age") framework to a <strong>75th-percentile</strong> framework, and shifting several milestone ages later (e.g. concern for not walking moved from 12&ndash;18mo to 18mo; crawling was removed as a required milestone). <span class="cite">Zubler et al., Pediatrics 2022;149(3):e2021052138. PMID: 35132439</span><br><br><strong>Classical/board-exam milestones</strong> (Nelson Textbook of Pediatrics, USMLE/COMLEX content, most milestone mnemonics) still use the older 50th-percentile ages. Both tables are given below &mdash; label which framework you are using when you chart or counsel families, since they are not interchangeable.</div>
 <div class="cf"><div class="card a3"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Classical Milestones (50th percentile &mdash; board/teaching standard)</span><span class="bd bd3">NELSON / CLASSICAL</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="thr g4"><div>Age</div><div>Gross motor</div><div>Language</div><div>Social</div></div>
@@ -469,7 +470,7 @@ growth:{label:"Growth &amp; Development",icon:"&#x1F4C8;",subs:{
 </div></div></div>`},
 }},
 nrp:{label:"Neonatal Resuscitation",icon:"&#x1FA7A;",subs:{
-  algorithm:{label:"NRP Algorithm (ABCD)",updated:"AHA/AAP NRP 2021 (8th ed) / ILCOR 2020",content:()=>`
+  algorithm:{label:"NRP Algorithm (ABCD)",updated:"AHA/AAP 2025",content:()=>`
 <div class="cf"><div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Immediate Steps at Birth</span><span class="bd bd1">NRP 2021</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <p style="font-size:12px;color:var(--td);margin-bottom:6px">Three initial questions: <strong>Term gestation? Good tone? Breathing or crying?</strong> If yes to all &rarr; routine care (warm, dry, ongoing evaluation on mother). If no to any &rarr; begin warming/drying/stimulation and proceed down the algorithm.</p>
@@ -484,7 +485,7 @@ nrp:{label:"Neonatal Resuscitation",icon:"&#x1FA7A;",subs:{
 <div class="cb">
 <div class="thr g2"><div>Step</div><div>Action &amp; trigger</div></div>
 <div class="tr g2"><div class="dn">A &mdash; Airway</div><div class="d2">Warm, dry, position, clear airway if needed, stimulate, ongoing evaluation of HR/breathing/tone</div></div>
-<div class="tr g2"><div class="dn">B &mdash; Breathing</div><div class="d2">If apneic/gasping or HR&lt;100 &rarr; positive pressure ventilation (PPV). 21% O&#8322; (room air) for term, 21&ndash;30% for preterm as starting FiO&#8322;, titrate by pulse oximetry targets; rate 40&ndash;60 breaths/min</div></div>
+<div class="tr g2"><div class="dn">B &mdash; Breathing</div><div class="d2">If apneic/gasping or HR&lt;100 &rarr; positive pressure ventilation (PPV). Starting O&#8322;: 21% if &ge;35 wks, 21&ndash;30% if 32&ndash;34&#8310; wks, &ge;30% if &lt;32 wks (AHA/AAP 2025); titrate by pulse oximetry targets; rate 40&ndash;60 breaths/min</div></div>
 <div class="tr g2"><div class="dn">C &mdash; Circulation</div><div class="d2">If HR&lt;60 after 30 sec of effective PPV (with corrective steps/ETT if needed) &rarr; start chest compressions</div></div>
 <div class="tr g2"><div class="dn">D &mdash; Drugs</div><div class="d2">If HR&lt;60 despite 60 sec of coordinated compressions + ventilation with 100% O&#8322; &rarr; epinephrine</div></div>
 </div></div></div>
@@ -496,7 +497,7 @@ nrp:{label:"Neonatal Resuscitation",icon:"&#x1FA7A;",subs:{
 <div class="tr g2"><div class="dn">Depth</div><div class="dd">~1/3 of anterior-posterior chest diameter</div></div>
 <div class="tr g2"><div class="dn">FiO&#8322; during compressions</div><div class="dd">Increase to 100%</div></div>
 <div class="tr g2"><div class="dn">Reassess</div><div class="dd">Every 60 sec</div></div>
-<div class="al i" style="margin-top:6px"><span class="ali">&#8505;</span>3:1 ratio is current AHA/ILCOR 2020 guidance, though it is explicitly acknowledged as based on expert consensus rather than strong outcome-trial evidence; alternative techniques (continuous compressions with asynchronous ventilation) remain investigational. <span class="cite">ILCOR 2020; Wyckoff MH, et al. Circulation. 2020;142(16_suppl_2):S185&ndash;S221. PMID: 33081527</span></div>
+<div class="al i" style="margin-top:6px"><span class="ali">&#8505;</span>3:1 ratio is current AHA/ILCOR 2020 guidance, though it is explicitly acknowledged as based on expert consensus rather than strong outcome-trial evidence; alternative techniques (continuous compressions with asynchronous ventilation) remain investigational. <span class="cite">ILCOR 2020; Wyckoff MH, et al. Circulation. 2020;142(16_suppl_1):S185&ndash;S221. PMID: 33084392</span></div>
 </div></div></div>
 <div class="cf"><div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Medications</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
@@ -654,7 +655,7 @@ nutrition:{label:"Feeding &amp; Immunization",icon:"&#x1F37D;&#xFE0F;",subs:{
 <li>Loss of tongue-thrust reflex</li>
 </ul>
 <div class="dv"></div>
-<div class="d2">Introduce one new food at a time and watch for allergic reaction. Current AAP/AAAAI guidance (post-LEAP trial) actually recommends early introduction of allergenic foods (peanut, egg) around 4&ndash;6 months rather than delaying them, in infants without severe eczema/egg allergy &mdash; opposite of older advice to delay allergens. <span class="cite">Togias A, et al. NIAID-sponsored 2017 Addendum Guidelines for Peanut Allergy Prevention. J Allergy Clin Immunol. 2017;139(1):29&ndash;44. PMID: 28065278</span></div>
+<div class="d2">Introduce one new food at a time and watch for allergic reaction. Current AAP/AAAAI guidance (post-LEAP trial) actually recommends early introduction of allergenic foods (peanut, egg) rather than delaying them: with <strong>severe eczema and/or egg allergy</strong>, peanut as early as 4&ndash;6 months after allergy evaluation; with mild&ndash;moderate eczema, around 6 months; with neither, freely with other solids. This reverses older advice to delay allergens. <span class="cite">Togias A, et al. NIAID-sponsored 2017 Addendum Guidelines for Peanut Allergy Prevention. J Allergy Clin Immunol. 2017;139(1):29&ndash;44. PMID: 28065278</span></div>
 </div></div></div>`},
   immunization:{label:"Immunization",updated:"WHO EPI / ACIP-CDC schedule concepts",content:()=>`
 <div class="cf"><div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Active vs Passive Immunization</span></div><span class="ca o">&#9662;</span></div>
@@ -696,11 +697,11 @@ nutrition:{label:"Feeding &amp; Immunization",icon:"&#x1F37D;&#xFE0F;",subs:{
 <div class="tr g3"><div class="dn">Polio (OPV/IPV)</div><div class="dd">OPV live-oral; IPV inactivated-IM</div><div class="d2">OPV contraindicated if immunocompromised (vaccine-derived poliovirus risk); many countries now use IPV-only schedules</div></div>
 <div class="tr g3"><div class="dn">Rotavirus</div><div class="dd">Live attenuated; oral</div><div class="d2">Contraindicated: history of intussusception, severe combined immunodeficiency; first dose has an upper age limit (per product labeling, generally not started after 14&ndash;15 wks)</div></div>
 <div class="tr g3"><div class="dn">Pneumococcal conjugate (PCV)</div><div class="dd">Conjugate; IM</div><div class="d2">PCV for children &lt;2yr; PPSV23 supplements in high-risk children &gt;2yr</div></div>
-<div class="tr g3"><div class="dn">Hepatitis B</div><div class="dd">Recombinant; IM</div><div class="d2">Birth dose recommended within 24h regardless of maternal status; universal newborn screening for maternal HBsAg guides additional prophylaxis</div></div>
+<div class="tr g3"><div class="dn">Hepatitis B</div><div class="dd">Recombinant; IM</div><div class="d2">AAP: birth dose within 24h for all medically stable infants &ge;2,000g. CDC/ACIP changed this in Dec 2025 to individual decision-making when the mother is HBsAg-negative. If the mother is HBsAg-positive or unknown: vaccinate within 12h (add HBIG if positive); universal newborn screening for maternal HBsAg guides additional prophylaxis</div></div>
 <div class="tr g3"><div class="dn">Hib</div><div class="dd">Conjugate; IM</div><div class="d2">Series + booster in second year of life</div></div>
 <div class="tr g3"><div class="dn">Influenza</div><div class="dd">Inactivated-IM or LAIV-intranasal</div><div class="d2">LAIV contraindicated &lt;2yr, pregnancy, immunodeficiency, egg-severe-allergy history is no longer an absolute contraindication per current ACIP guidance</div></div>
 <div class="tr g3"><div class="dn">Varicella</div><div class="dd">Live attenuated; SC</div><div class="d2">Contraindicated: pregnancy, significant immunodeficiency</div></div>
-<div class="tr g3"><div class="dn">Yellow fever</div><div class="dd">Live attenuated; SC</div><div class="d2">Contraindicated &lt;9 months, pregnancy, immunodeficiency, egg allergy (grown in eggs)</div></div>
+<div class="tr g3"><div class="dn">Yellow fever</div><div class="dd">Live attenuated; SC</div><div class="d2">Contraindicated &lt;6 months, severe immunodeficiency, severe allergy to egg or a vaccine component; precaution at 6&ndash;8 months and in pregnancy/breastfeeding</div></div>
 </div>
 <div class="al i" style="margin-top:8px"><span class="ali">&#8505;</span>Exact schedules (dose timing/spacing) vary by country and are set by national EPI/ACIP-equivalent bodies &mdash; always confirm against your own country's current immunization schedule (e.g. CDC/ACIP for the US, or national EPI schedule) rather than a fixed age table, since these are revised periodically.</div>
 </div></div></div>`},
@@ -838,7 +839,7 @@ pathology:{label:"Neonatal Pathology",icon:"&#x1FA7A;",subs:{
 <div class="al w" style="margin-top:6px"><span class="ali">&#9888;</span>Guidance increasingly emphasizes confirming seizures with EEG/aEEG where available (clinical suspicion alone is unreliable in both directions), and treating confirmed electrographic seizures even if no clinical correlate is visible.</div>
 </div></div></div>`},
   jaundice:{label:"Neonatal Jaundice",updated:"AAP 2022 (supersedes 2004)",content:()=>`
-<div class="updateflag">The AAP substantially revised its hyperbilirubinemia guideline in August 2022 (valid through August 2027), replacing the 2004 guideline. Phototherapy thresholds were RAISED (modestly) based on evidence that neurotoxicity occurs at higher bilirubin levels than previously assumed, universal risk-factor-based screening was formalized, and a new "escalation of care" concept was introduced. If your teaching materials still show the flatter 2004-era thresholds or the old "rarely &gt;12mg/dL" physiologic-jaundice heuristic, they predate this update. <span class="cite">Kemper AR, et al. Pediatrics. 2022;150(3):e2022058859. PMID: 35910791</span></div>
+<div class="updateflag">The AAP substantially revised its hyperbilirubinemia guideline in August 2022 (valid through August 2027), replacing the 2004 guideline. Phototherapy thresholds were RAISED (modestly) based on evidence that neurotoxicity occurs at higher bilirubin levels than previously assumed, universal risk-factor-based screening was formalized, and a new "escalation of care" concept was introduced. If your teaching materials still show the flatter 2004-era thresholds or the old "rarely &gt;12mg/dL" physiologic-jaundice heuristic, they predate this update. <span class="cite">Kemper AR, et al. Pediatrics. 2022;150(3):e2022058859. PMID: 35927462</span></div>
 <div class="cf"><div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Definitions &amp; Screening</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="d2"><strong>Hyperbilirubinemia:</strong> total serum bilirubin (TSB) &gt;95th percentile for age in hours on the hour-specific (Bhutani) nomogram.<br><strong>Screening (AAP 2022, reaffirmed):</strong> universal TSB or transcutaneous bilirubin (TcB) measurement in infants &ge;35 weeks GA at 24&ndash;48h of life or before discharge if sooner.<br><strong>Jaundice before 24h of age is always pathologic and requires urgent evaluation.</strong></div>
@@ -1006,20 +1007,21 @@ refs:{label:"References",icon:"&#x1F4DA;",content:()=>`
 <div class="card a3"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Newborn Assessment &amp; Resuscitation</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="ir"><div class="il"><span class="cite">Apgar 1953</span></div><div class="iv">Apgar V. A Proposal for a New Method of Evaluation of the Newborn Infant. <em>Curr Res Anesth Analg.</em> 1953;32(4):260&ndash;267.</div></div>
-<div class="ir"><div class="il"><span class="cite">ACOG 2015</span></div><div class="iv">American College of Obstetricians and Gynecologists Committee on Obstetric Practice. The Apgar Score. Committee Opinion No. 644. <em>Obstet Gynecol.</em> 2015;126(4):e52&ndash;e55. PMID: 26375579</div></div>
-<div class="ir"><div class="il"><span class="cite">NRP 2021</span></div><div class="iv">Wyckoff MH, et al. Neonatal Life Support: 2020 International Consensus on CPR and ECC Science with Treatment Recommendations. <em>Circulation.</em> 2020;142(16_suppl_1):S185&ndash;S221. PMID: 33081527</div></div>
+<div class="ir"><div class="il"><span class="cite">ACOG 2015</span></div><div class="iv">American College of Obstetricians and Gynecologists Committee on Obstetric Practice. The Apgar Score. Committee Opinion No. 644. <em>Obstet Gynecol.</em> 2015;126(4):e52&ndash;e55. PMID: 26393460</div></div>
+<div class="ir"><div class="il"><span class="cite">ILCOR 2020</span></div><div class="iv">Wyckoff MH, et al. Neonatal Life Support: 2020 International Consensus on CPR and ECC Science with Treatment Recommendations. <em>Circulation.</em> 2020;142(16_suppl_1):S185&ndash;S221. PMID: 33084392</div></div>
+<div class="ir"><div class="il"><span class="cite">AHA/AAP 2025</span></div><div class="iv">Lee HC, et al. Part 5: Neonatal Resuscitation: 2025 AHA/AAP Guidelines. <em>Circulation.</em> 2025;152(16_suppl_2):S385&ndash;S423. PMID: 41122887</div></div>
 <div class="ir"><div class="il"><span class="cite">AAP NRP 8th ed</span></div><div class="iv">Weiner GM, Zaichkin J, eds. <em>Textbook of Neonatal Resuscitation</em>, 8th ed. American Academy of Pediatrics; 2021.</div></div>
 </div></div>
 <div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Growth, Development &amp; Milestones</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="ir"><div class="il"><span class="cite">CDC/AAP 2022</span></div><div class="iv">Zubler JM, Wiggins LD, Macias MM, et al. Evidence-Informed Milestones for Developmental Surveillance Tools. <em>Pediatrics.</em> 2022;150(1):e2021052138. PMID: 35132436</div></div>
+<div class="ir"><div class="il"><span class="cite">CDC/AAP 2022</span></div><div class="iv">Zubler JM, Wiggins LD, Macias MM, et al. Evidence-Informed Milestones for Developmental Surveillance Tools. <em>Pediatrics.</em> 2022;149(3):e2021052138. PMID: 35132439</div></div>
 <div class="ir"><div class="il"><span class="cite-eu">WHO 2006</span></div><div class="iv">World Health Organization. WHO Child Growth Standards: Length/Height-for-Age, Weight-for-Age, Weight-for-Length, Weight-for-Height and Body Mass Index-for-Age. Geneva: WHO; 2006.</div></div>
 </div></div>
 </div>
 <div class="cg">
 <div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Jaundice &amp; Bilirubin</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="ir"><div class="il"><span class="cite">AAP 2022</span></div><div class="iv">Kemper AR, Newman TB, Slaughter JL, et al. Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation. <em>Pediatrics.</em> 2022;150(3):e2022058859. PMID: 35910791</div></div>
+<div class="ir"><div class="il"><span class="cite">AAP 2022</span></div><div class="iv">Kemper AR, Newman TB, Slaughter JL, et al. Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation. <em>Pediatrics.</em> 2022;150(3):e2022058859. PMID: 35927462</div></div>
 <div class="ir"><div class="il"><span class="cite">Bhutani 1999</span></div><div class="iv">Bhutani VK, Johnson L, Sivieri EM. Predictive Ability of a Predischarge Hour-Specific Serum Bilirubin for Subsequent Significant Hyperbilirubinemia in Healthy Term and Near-Term Newborns. <em>Pediatrics.</em> 1999;103(1):6&ndash;14. PMID: 9917432</div></div>
 </div></div>
 <div class="card a5"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">HIE &amp; Therapeutic Hypothermia</span></div><span class="ca o">&#9662;</span></div>
@@ -1089,7 +1091,7 @@ function sub(sk,uk){
   const el=document.getElementById(`si-${sk}-${uk}`);
   if(el)el.classList.add('on');
   const s=D[sk].subs[uk],p=D[sk];
-  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}`;
+  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}${NOTICE}`;
   document.getElementById('co').scrollTop=0;
   if(window.innerWidth<=640)closeSb();
 }
