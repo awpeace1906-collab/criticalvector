@@ -270,7 +270,7 @@ const DRUGS=[
   {cat:"GYN EMERGENCIES",items:[
     {n:"Methotrexate (ectopic)",d:"50 mg/m&#178; IM single dose",t:"Check &beta;-hCG days 4 &amp; 7; &ge;15% fall required"},
     {n:"Doxycycline + Cefoxitin",d:"Doxy 100mg BID + cefoxitin 2g IV q6h",t:"PID/TOA; CDC 2021 preferred inpatient regimen"},
-    {n:"Clindamycin + Gentamicin",d:"Clinda 900mg IV q8h + gent 1.5mg/kg IV q8h",t:"Alternative PID/TOA regimen; adjust for renal Fx"},
+    {n:"Clindamycin + Gentamicin",d:"Clinda 900mg IV q8h + gent 2mg/kg load, then 1.5mg/kg IV q8h",t:"Alternative PID/TOA regimen; adjust for renal Fx"},
     {n:"Morphine + Ketorolac",d:"Morphine 4&ndash;8mg IV; ketorolac 30mg IV",t:"Ovarian torsion analgesia; do not withhold opioids"},
   ]},
 ];
@@ -590,9 +590,9 @@ gynemerg:{label:"GYN Emergencies",icon:"&#x1F6A8;",subs:{
 <div class="crit"><div class="ct">TOA Diagnosis</div><ul><li>PID clinical picture + pelvic mass on exam or imaging (TVUS/CT)</li><li>CT preferred if diagnosis uncertain (can see abscess walls, septations, complexity)</li><li>Indications for hospitalization: TOA, unable to rule out surgical emergency, pregnancy, severe illness, failure of outpatient therapy, non-compliance concern</li></ul></div>
 <div class="dv"></div>
 <div class="thr g3"><div>Setting</div><div>Regimen</div><div>Duration</div></div>
-<div class="tr g3"><div class="dn">Inpatient (TOA / severe PID)</div><div class="dd">Cefoxitin 2g IV q6h + doxycycline 100mg IV/PO q12h</div><div class="d2">Until clinical improvement &ge;24&ndash;48h &rarr; transition to doxy 100mg PO BID &times;14 days total</div></div>
-<div class="tr g3"><div class="dn">Inpatient (alt regimen)</div><div class="dd">Clindamycin 900mg IV q8h + gentamicin 1.5mg/kg IV q8h (or 5mg/kg q24h)</div><div class="d2">Transition to clinda 450mg PO QID or doxy 100mg PO BID &times;14 days</div></div>
-<div class="tr g3"><div class="dn">Outpatient (uncomplicated PID)</div><div class="dd">Ceftriaxone 500mg IM &times;1 + doxy 100mg PO BID + metro 500mg PO BID &times;14 days</div><div class="d2">Return in 72h if no improvement</div></div>
+<div class="tr g3"><div class="dn">Inpatient (TOA / severe PID)</div><div class="dd">Ceftriaxone 1g IV q24h + doxycycline 100mg q12h + metronidazole 500mg q12h; or cefoxitin 2g IV q6h (or cefotetan 2g q12h) + doxycycline</div><div class="d2">After 24&ndash;48h of improvement: doxy 100mg PO BID + metronidazole 500mg PO BID to finish 14 days</div></div>
+<div class="tr g3"><div class="dn">Inpatient (alt regimen)</div><div class="dd">Clindamycin 900mg IV q8h + gentamicin 2mg/kg IV load, then 1.5mg/kg q8h (or 3&ndash;5mg/kg q24h)</div><div class="d2">Transition to clinda 450mg PO QID or doxy 100mg PO BID to finish 14 days; for TOA use clinda, or add metronidazole to doxy</div></div>
+<div class="tr g3"><div class="dn">Outpatient (uncomplicated PID)</div><div class="dd">Ceftriaxone 500mg IM &times;1 (1g if &ge;150 kg) + doxy 100mg PO BID + metro 500mg PO BID &times;14 days</div><div class="d2">Return in 72h if no improvement</div></div>
 <div class="tr g3"><div class="dn">TOA &mdash; drainage indications</div><div class="dd">CT/US-guided drainage</div><div class="d2">Abscess &ge;8 cm; failure of IV abx after 72h; ruptured abscess (surgical emergency &rarr; OR)</div></div>
 </div></div></div>`},
   ectopic:{label:"Ectopic Pregnancy",updated:"ACOG 2023",content:()=>`
@@ -896,7 +896,7 @@ gyn:{label:"Gynecology",icon:"&#x1F52C;",subs:{
 <div class="cb">
 <table class="stbl">
 <tr><th>Method</th><th>Typical Use</th><th>Perfect Use</th><th>Key Points</th></tr>
-<tr><td class="dn">Implant (Nexplanon)</td><td class="dd">&lt;1%</td><td>&lt;1%</td><td>3 years; subdermal progestin rod; amenorrhea common; MEC 1 for most conditions</td></tr>
+<tr><td class="dn">Implant (Nexplanon)</td><td class="dd">&lt;1%</td><td>&lt;1%</td><td>Up to 5 years (FDA label, Jan 2026); subdermal progestin rod; amenorrhea common; MEC 1 for most conditions</td></tr>
 <tr><td class="dn">LNG-IUD (Mirena/Liletta)</td><td class="dd">&lt;1%</td><td>&lt;1%</td><td>5&ndash;8 yrs; reduced bleeding; effective for AUB; can insert anytime in cycle</td></tr>
 <tr><td class="dn">Copper IUD (Paragard)</td><td class="dd">&lt;1%</td><td>&lt;1%</td><td>10&ndash;12 yrs; non-hormonal; most effective EC if placed &le;5 days after unprotected sex</td></tr>
 <tr><td class="dn">Depo-Provera</td><td class="dd">4%</td><td>&lt;1%</td><td>150mg IM q12 wks; &darr;BMD with prolonged use; delayed return of fertility (9&ndash;18 months)</td></tr>
@@ -943,7 +943,7 @@ scores:{label:"Scores &amp; Tools",icon:"&#x1F4CA;",subs:{
 <div class="cb">
 <div class="fml"><div class="fl">Naegele's Rule &mdash; EDD</div>LMP + 9 months + 7 days (assumes 28-day cycle); or LMP + 280 days</div>
 <div class="fml"><div class="fl">Gestational Age from LMP</div>(Days since first day of LMP) &divide; 7 = weeks + days gestation</div>
-<div class="fml"><div class="fl">VBAC Success (Flamm)</div>Age &lt;40 (+2) + prior vaginal delivery (+4) + indication other than arrest (+1) + effacement &ge;75% (+2) + dilation &ge;4cm (+1). Score &ge;10 = ~85% success</div>
+<div class="fml"><div class="fl">VBAC Success (Flamm)</div>Age &lt;40 (+2); vaginal birth before and after first cesarean (+4), after only (+2), before only (+1); first cesarean not for failure to progress (+1); effacement &gt;75% (+2) or 25&ndash;75% (+1); dilation &ge;4 cm (+1). Success 49% at 0&ndash;2, 95% at 8&ndash;10</div>
 <div class="fml"><div class="fl">Bishop Score</div>Dilation + Effacement + Station + Consistency + Position (0&ndash;13; &ge;8 = favorable)</div>
 <div class="fml"><div class="fl">EFW (Hadlock Ultrasound)</div>log&#8321;&#8320;(EFW) = 1.326 &minus; 0.00326&times;(AC&times;FL) + 0.0107&times;HC + 0.0438&times;AC + 0.158&times;FL</div>
 </div></div>
@@ -980,6 +980,8 @@ refs:{label:"References",updated:"2026",content:()=>`
 <div class="tr g2"><div class="dn">AHA 2025</div><div class="dd">Cao D, et al. Part 10: Adult and Pediatric Special Circumstances of Resuscitation. Circulation 2025;152(16_suppl_2):S578-S672. doi:10.1161/CIR.0000000000001380</div></div>
 <div class="tr g2"><div class="dn">ACOG PB 183 2017</div><div class="dd">Postpartum Hemorrhage. ACOG Practice Bulletin 183. Obstet Gynecol 2017;130(4):e168-e186. doi:10.1097/AOG.0000000000002351</div></div>
 <div class="tr g2"><div class="dn">ACOG PB 222 2020</div><div class="dd">Gestational Hypertension and Preeclampsia. Obstet Gynecol 2020;135(6):e237-e260. doi:10.1097/AOG.0000000000003891</div></div>
+<div class="tr g2"><div class="dn">CDC STI 2021</div><div class="dd">Workowski KA, et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep 2021;70(4):1-187. doi:10.15585/mmwr.rr7004a1</div></div>
+<div class="tr g2"><div class="dn">Flamm 1997</div><div class="dd">Flamm BL, Geiger AM. Vaginal birth after cesarean delivery: an admission scoring system. Obstet Gynecol 1997;90(6):907-910. doi:10.1016/s0029-7844(97)00531-0</div></div>
 <div class="sl" style="margin-top:8px">FETAL MONITORING</div>
 <div class="tr g2"><div class="dn">NICHD 2023</div><div class="dd">NICHD Fetal Monitoring Workshop. EFM Research Guidelines for Interpretation. Updated 2023. Am J Obstet Gynecol.</div></div>
 <div class="tr g2"><div class="dn">ACOG PB 106 2009</div><div class="dd">Intrapartum Fetal Heart Rate Monitoring (reaffirmed 2024). ACOG Practice Bulletin 106. Obstet Gynecol 2009;114(1):192-202.</div></div>

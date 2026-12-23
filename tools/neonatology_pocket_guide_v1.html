@@ -259,10 +259,10 @@ const DRUGS=[
   {cat:"NRP / RESUSCITATION",items:[
     {n:"Epinephrine (neonatal arrest)",d:"0.01&ndash;0.03 mg/kg IV/UVC (1:10,000) or 0.05&ndash;0.1 mg/kg via ETT",t:"If HR &lt;60 despite PPV + compressions x60sec; repeat q3&ndash;5min"},
     {n:"Volume expansion",d:"10 mL/kg NS or O-neg PRBC over 5&ndash;10 min",t:"Suspected hypovolemia/blood loss, poor response to resuscitation"},
-    {n:"Naloxone",d:"0.1 mg/kg IV/IM/SC",t:"Not first-line for resuscitation; consider only after ventilation established if maternal opioids given"},
+    {n:"Naloxone",d:"0.1 mg/kg IV/IM/SC",t:"Not part of initial resuscitation: ventilate first. Avoid if mother is opioid-dependent (seizures)"},
   ]},
   {cat:"NEONATAL HYPOGLYCEMIA",items:[
-    {n:"D10W bolus (symptomatic)",d:"2 mL/kg IV push, then infuse GIR 6&ndash;8 mg/kg/min",t:"AAP 2011: treat if &lt;25 mg/dL (0&ndash;4h) or &lt;35 mg/dL (4&ndash;24h) in symptomatic infant"},
+    {n:"D10W bolus (symptomatic)",d:"2 mL/kg IV, then infuse GIR 5&ndash;8 mg/kg/min",t:"AAP 2011: symptomatic and &lt;40 mg/dL. Asymptomatic at-risk: IV if still &lt;25 (0&ndash;4h) or &lt;35 (4&ndash;24h) after feeding"},
     {n:"D10W maintenance GIR",d:"4&ndash;6 mg/kg/min typical start",t:"Titrate to glucose target; escalate if refractory"},
     {n:"Glucagon",d:"0.02&ndash;0.03 mg/kg IM/SC/IV (max 1 mg)",t:"Refractory hypoglycemia with adequate glycogen stores (e.g. IDM)"},
   ]},
@@ -278,7 +278,7 @@ const DRUGS=[
     {n:"IVIG (isoimmune hemolytic disease)",d:"0.5&ndash;1 g/kg over 2 hr",t:"Consider if TSB rising despite phototherapy in Rh/ABO disease"},
   ]},
   {cat:"VITAMIN K / PROPHYLAXIS",items:[
-    {n:"Vitamin K1 (phytonadione)",d:"0.5&ndash;1 mg IM once, within 6 hr of birth",t:"AAP-recommended; prevents vitamin K deficiency bleeding"},
+    {n:"Vitamin K1 (phytonadione)",d:"&gt;1500 g: 1 mg IM once. &le;1500 g: 0.3&ndash;0.5 mg/kg IM once. Within 6 hr of birth",t:"AAP 2022; prevents vitamin K deficiency bleeding"},
     {n:"Erythromycin ophthalmic 0.5%",d:"Applied once to both eyes at birth",t:"Gonococcal ophthalmia prophylaxis"},
   ]},
 ];
@@ -325,7 +325,7 @@ newborn:{label:"Normal Newborn",icon:"&#x1F476;",subs:{
 <ul class="sl">
 <li><span class="sn">1</span><span>Dry, remove wet linens, skin-to-skin or warmer</span></li>
 <li><span class="sn">2</span><span>Early breastfeeding initiation; 8&ndash;12 feeds/24h on demand</span></li>
-<li><span class="sn">3</span><span><strong>Vitamin K1</strong> 0.5&ndash;1 mg IM within 6h of birth &mdash; prevents vitamin K deficiency bleeding <span class="cite">AAP</span></span></li>
+<li><span class="sn">3</span><span><strong>Vitamin K1</strong> 1 mg IM within 6h of birth (&le;1500 g: 0.3&ndash;0.5 mg/kg IM) &mdash; prevents vitamin K deficiency bleeding <span class="cite">AAP</span></span></li>
 <li><span class="sn">4</span><span><strong>Eye prophylaxis:</strong> erythromycin 0.5% ophthalmic ointment (gonococcal ophthalmia)</span></li>
 <li><span class="sn">5</span><span>Umbilical cord care: keep clean and dry</span></li>
 <li><span class="sn">6</span><span>Glucose monitoring in at-risk infants (IDM, SGA/LGA, preterm, symptomatic)</span></li>
@@ -787,7 +787,7 @@ pathology:{label:"Neonatal Pathology",icon:"&#x1FA7A;",subs:{
 <div class="cf"><div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Management of Specific Complications</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="thr g2"><div>Complication</div><div>Approach</div></div>
-<div class="tr g2"><div class="dn">Symptomatic hypoglycemia</div><div class="d2">D10W 2 mL/kg IV bolus, then continuous infusion at glucose infusion rate (GIR) 6&ndash;8 mg/kg/min; recheck and titrate</div></div>
+<div class="tr g2"><div class="dn">Symptomatic hypoglycemia</div><div class="d2">D10W 2 mL/kg IV bolus, then continuous infusion at glucose infusion rate (GIR) 5&ndash;8 mg/kg/min; recheck and titrate</div></div>
 <div class="tr g2"><div class="dn">Asymptomatic, below threshold</div><div class="d2">Trial of oral feeding first if feasible, recheck within ~1h; if still low or symptomatic, treat as above</div></div>
 <div class="tr g2"><div class="dn">Hypocalcemia</div><div class="d2">10% calcium gluconate 1&ndash;2 mL/kg (100&ndash;200 mg/kg) IV slowly over 10 min with cardiac monitoring, may repeat</div></div>
 <div class="tr g2"><div class="dn">Polycythemia</div><div class="d2">Monitor hematocrit; partial exchange transfusion if symptomatic and Hct markedly elevated</div></div>
@@ -1035,6 +1035,7 @@ refs:{label:"References",icon:"&#x1F4DA;",content:()=>`
 <div class="cg">
 <div class="card a4"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Neonatal Hypoglycemia</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
+<div class="ir"><div class="il"><span class="cite">AAP 2022</span></div><div class="iv">Hand I, et al. Vitamin K and the Newborn Infant. <em>Pediatrics.</em> 2022;149(3):e2021056036. PMID: 35190810</div></div>
 <div class="ir"><div class="il"><span class="cite">AAP 2011</span></div><div class="iv">Adamkin DH; Committee on Fetus and Newborn. Postnatal Glucose Homeostasis in Late-Preterm and Term Infants. <em>Pediatrics.</em> 2011;127(3):575&ndash;579. PMID: 21357346</div></div>
 <div class="ir"><div class="il"><span class="cite">PES 2015</span></div><div class="iv">Thornton PS, Stanley CA, De Leon DD, et al. Recommendations from the Pediatric Endocrine Society for Evaluation and Management of Persistent Hypoglycemia in Neonates, Infants, and Children. <em>J Pediatr.</em> 2015;167(2):238&ndash;245. PMID: 25957977</div></div>
 </div></div>

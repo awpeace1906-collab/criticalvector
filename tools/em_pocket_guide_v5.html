@@ -269,7 +269,7 @@ const DRUGS=[
     {n:"Lidocaine (alt VF/pVT)",d:"1&ndash;1.5 mg/kg IV",t:"Alternative to amiodarone; 0.5&ndash;0.75mg/kg repeat"},
     {n:"Adenosine (SVT)",d:"6mg rapid IV &rarr; 12mg &rarr; 12mg",t:"Rapid push large bore; flush immediately"},
     {n:"Atropine (bradycardia)",d:"1mg IV q3&ndash;5min (max 3mg)",t:"AV block, symptomatic sinus brady"},
-    {n:"Calcium chloride",d:"1g IV over 3&ndash;5 min",t:"Hyperkalemia, hypocalcemia, CCB OD"},
+    {n:"Calcium chloride",d:"1g IV over 3&ndash;5 min",t:"Hyperkalemia, hypocalcemia. CCB poisoning: 2g (AHA 2023)"},
   ]},
   {cat:"RSI DRUGS",items:[
     {n:"Succinylcholine",d:"1.5 mg/kg IV",t:"Fastest NMB; CI: burns >48h, hyperK, denervation"},
@@ -293,7 +293,7 @@ const DRUGS=[
   ]},
   {cat:"TOXICOLOGY",items:[
     {n:"N-acetylcysteine (APAP)",d:"150mg/kg/60min &rarr; 50mg/kg/4hr &rarr; 100mg/kg/16hr",t:"Best <8hr; use Rumack nomogram"},
-    {n:"Naloxone (opioid OD)",d:"0.4&ndash;2mg IV/IM/IN q2&ndash;3min",t:"Titrate to respirations; infusion at 2/3 effective dose/hr"},
+    {n:"Naloxone (opioid OD)",d:"0.4&ndash;2mg IV/IM/IN q2&ndash;3min",t:"Opioid-dependent: start 0.04&ndash;0.1mg. Titrate to respirations; infusion at 2/3 effective dose/hr"},
     {n:"Physostigmine",d:"1&ndash;2mg IV slow (5 min)",t:"Pure anticholinergic toxidrome only. AVOID if TCA possible or QRS wide"},
     {n:"NaHCO3 (TCA)",d:"1&ndash;2 mEq/kg IV; target pH 7.50&ndash;7.55",t:"QRS >100ms, hypotension, or arrhythmia from TCA"},
   ]},
@@ -306,7 +306,7 @@ const DRUGS=[
 const D={
 resus:{label:"Resuscitation",icon:"&#x2764;&#xFE0F;",subs:{
   acls:{label:"ACLS / Cardiac Arrest",updated:"AHA 2025",content:()=>`
-<div class="cf"><div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Cardiac Arrest &mdash; Shockable vs Non-Shockable</span><span class="bd bd1">AHA 2020</span></div><span class="ca o">&#9662;</span></div>
+<div class="cf"><div class="card a1"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Cardiac Arrest &mdash; Shockable vs Non-Shockable</span><span class="bd bd1">AHA 2025</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="al e"><span class="ali">&#9888;</span>CPR quality is the most impactful intervention. Push hard (&ge;2 in / 5 cm), push fast (100&ndash;120/min), full recoil, minimize interruptions (&lt;10 sec). Avoid excessive ventilation.</div>
 <div class="c2">
@@ -354,7 +354,7 @@ resus:{label:"Resuscitation",icon:"&#x2764;&#xFE0F;",subs:{
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Bradycardia &amp; Tachycardia Management</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="thr g3"><div>Condition</div><div>First-line</div><div>Second-line</div></div>
-<div class="tr g3"><div class="dn">Symptomatic Bradycardia</div><div class="dd">Atropine 1mg IV q3&ndash;5min (max 3mg)</div><div class="d2">Transcutaneous pacing; dopamine 2&ndash;10 mcg/kg/min; epinephrine 2&ndash;10 mcg/min</div></div>
+<div class="tr g3"><div class="dn">Symptomatic Bradycardia</div><div class="dd">Atropine 1mg IV q3&ndash;5min (max 3mg)</div><div class="d2">Transcutaneous pacing; dopamine 5&ndash;20 mcg/kg/min; epinephrine 2&ndash;10 mcg/min</div></div>
 <div class="tr g3"><div class="dn">Stable Narrow SVT</div><div class="dd">Vagal maneuver &rarr; adenosine 6mg rapid IV</div><div class="d2">Repeat adenosine 12mg; rate-control (diltiazem, metoprolol)</div></div>
 <div class="tr g3"><div class="dn">Stable Wide Complex</div><div class="dd">Amiodarone 150mg IV over 10 min</div><div class="d2">Assume VT; avoid AV nodal agents if suspect VT</div></div>
 <div class="tr g3"><div class="dn">AFib (stable, HR control)</div><div class="dd">Diltiazem 0.25 mg/kg IV over 2 min</div><div class="d2">Metoprolol 5mg IV &times;3; digoxin if HFrEF</div></div>
@@ -371,7 +371,7 @@ resus:{label:"Resuscitation",icon:"&#x2764;&#xFE0F;",subs:{
 <li><span class="sn">2</span><span>Supine + O&#8322; high-flow; 2 large-bore IVs; 1&ndash;2L NS for hypotension</span></li>
 <li><span class="sn">3</span><span>Diphenhydramine 25&ndash;50mg IV (adjunct only &mdash; never replaces epi)</span></li>
 <li><span class="sn">4</span><span>Methylprednisolone 125mg IV (biphasic prevention; not for acute treatment)</span></li>
-<li><span class="sn">5</span><span>Refractory: Epinephrine infusion 0.05&ndash;0.5 mcg/kg/min + glucagon 1mg IV (if on beta-blockers)</span></li>
+<li><span class="sn">5</span><span>Refractory: Epinephrine infusion 0.05&ndash;0.5 mcg/kg/min + glucagon 1&ndash;5mg IV over 5 min, then 5&ndash;15 mcg/min (if on beta-blockers; causes vomiting, protect airway)</span></li>
 <li><span class="sn">6</span><span>Observe 4&ndash;8hr minimum; 24hr if severe/biphasic risk; discharge with auto-injector</span></li>
 </ul>
 </div></div></div>`},
@@ -602,7 +602,7 @@ sepsis:{label:"Sepsis / SSC 2026",updated:"SSC 2026",content:()=>`
 
 neuro:{label:"Neurology",icon:"&#x1F9E0;",subs:{
   stroke:{label:"Stroke / TIA",updated:"AHA/ASA 2026",content:()=>`
-<div class="cf"><div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Acute Ischemic Stroke &mdash; Time-Based Algorithm</span><span class="bd bd2">AHA 2023</span></div><span class="ca o">&#9662;</span></div>
+<div class="cf"><div class="card a2"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Acute Ischemic Stroke &mdash; Time-Based Algorithm</span><span class="bd bd2">AHA/ASA 2026</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <div class="al e"><span class="ali">&#9200;</span>Time = brain. ~1.9 million neurons die per minute during large vessel occlusion. Activate stroke team immediately on arrival.</div>
 <ul class="sl">
@@ -614,10 +614,11 @@ neuro:{label:"Neurology",icon:"&#x1F9E0;",subs:{
 </ul>
 </div></div></div>
 <div class="cg">
-<div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">IV Thrombolysis Exclusions</span><span class="bd bd1">AHA/ASA 2019</span></div><span class="ca o">&#9662;</span></div>
+<div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">IV Thrombolysis Exclusions</span><span class="bd bd1">AHA/ASA 2026</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
-<div class="crit"><div class="ct">Absolute Contraindications</div><ul><li>Intracranial hemorrhage on CT</li><li>Prior ICH; serious head trauma or intracranial surgery &lt;3 months</li><li>Ischemic stroke &lt;3 months</li><li>SBP &gt;185 or DBP &gt;110 after treatment attempts</li><li>Active internal bleeding; platelets &lt;100k; INR &gt;1.7</li><li>Dabigatran or factor Xa inhibitor use (unless &gt;48hr ago and tests normal)</li></ul></div>
-<div class="crit"><div class="ct">Extended Window (3&ndash;4.5hr): Additional Relative CI</div><ul><li>Prior stroke + diabetes combination</li><li>NIHSS &gt;25</li><li>Any anticoagulant use (any dose)</li></ul></div>
+<div class="crit"><div class="ct">Do Not Give</div><ul><li>Acute intracranial hemorrhage, or extensive clear hypodensity on CT that explains the deficit</li><li>Moderate&ndash;severe TBI &lt;14 days; intracranial or spinal surgery &lt;14 days</li><li>Acute spinal cord injury &lt;3 months</li><li>Intra-axial brain tumor; suspected infective endocarditis; aortic arch dissection</li><li>Platelets &lt;100k, INR &gt;1.7, aPTT &gt;40 s or PT &gt;15 s</li><li>Amyloid immunotherapy or ARIA</li><li>BP still &gt;185/110 after treatment</li></ul></div>
+<div class="crit"><div class="ct">Relative: Weigh Case by Case</div><ul><li>DOAC within 48 hr: safety unknown, no longer an automatic exclusion</li><li>Ischemic stroke &lt;3 months; any prior ICH (worse with amyloid angiopathy)</li><li>Moderate&ndash;severe TBI or neurosurgery 14 days&ndash;3 months ago</li><li>Major non-CNS surgery &lt;10 days; major non-CNS trauma 14 days&ndash;3 months ago</li><li>GI/GU bleed &lt;21 days; LP or non-compressible arterial puncture &lt;7 days</li><li>STEMI &lt;3 months, pericarditis, left heart thrombus; pregnancy or postpartum; active cancer</li></ul></div>
+<div class="d2" style="margin-top:6px">Treat disabling deficits whatever the NIHSS; use DAPT for non-disabling minor stroke. Do not delay for labs unless coagulopathy is suspected.</div>
 </div></div>
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">ICH Management</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
@@ -703,9 +704,9 @@ tox:{label:"Toxicology",icon:"&#x2697;&#xFE0F;",subs:{
 <div class="card"><div class="ch" onclick="tc(this)"><div class="chl"><span class="cn">Beta-Blocker / CCB Overdose</span></div><span class="ca o">&#9662;</span></div>
 <div class="cb">
 <ul class="sl">
-<li><span class="sn">1</span><span><strong>Calcium:</strong> CaCl&#8322; 1g IV q10min &times;3 (CCB); peripheral: CaGluconate 3g</span></li>
+<li><span class="sn">1</span><span><strong>Calcium:</strong> CaCl&#8322; 2g (20 mL of 10%) IV, central preferred (CCB); peripheral: Ca gluconate 6g (60 mL of 10%); then infuse or repeat to BP <span class="cite">AHA 2023</span></span></li>
 <li><span class="sn">2</span><span><strong>High-dose insulin (HIE):</strong> 1 unit/kg bolus &rarr; 1&ndash;10 units/kg/hr; supplement glucose + potassium</span></li>
-<li><span class="sn">3</span><span><strong>Glucagon:</strong> 2&ndash;5mg IV bolus &rarr; 1&ndash;10mg/hr infusion (beta-blocker specific)</span></li>
+<li><span class="sn">3</span><span><strong>Glucagon:</strong> 2&ndash;10mg IV bolus &rarr; 1&ndash;15mg/hr infusion (beta-blocker; expect vomiting) <span class="cite">AHA 2023</span></span></li>
 <li><span class="sn">4</span><span><strong>Intralipid 20%:</strong> 1.5mL/kg bolus for lipophilic agents (verapamil, diltiazem, amlodipine)</span></li>
 <li><span class="sn">5</span><span><strong>VA-ECMO/ECPR:</strong> Early consideration if refractory; do not delay while awaiting pharmacotherapy response</span></li>
 </ul>
@@ -1305,6 +1306,7 @@ refs:{label:"References",updated:"Dec 2026",content:()=>`
 <div class="ir"><div class="il"><span class="cite">Airway</span></div><div class="iv">Kovacs G, Sowers N. Airway Management in Trauma. <em>Emerg Med Clin North Am.</em> 2018;36(1):61&ndash;84. PMID: 29132582</div></div>
 <div class="ir"><div class="il"><span class="cite">ACEP US</span></div><div class="iv">ACEP. Ultrasound Guidelines: Emergency, Point-of-Care, and Clinical Ultrasound Guidelines in Medicine. <em>Ann Emerg Med.</em> 2023;82(3):e115&ndash;e155. PMID: 37596025</div></div>
 <div class="ir"><div class="il"><span class="cite">RUSH</span></div><div class="iv">Perera P, et al. The RUSH Exam. <em>Emerg Med Clin North Am.</em> 2010;28(1):29&ndash;56. PMID: 19945597</div></div>
+<div class="ir"><div class="il"><span class="cite">AHA 2023</span></div><div class="iv">Lavonas EJ, et al. 2023 AHA Focused Update on Cardiac Arrest or Life-Threatening Toxicity Due to Poisoning. <em>Circulation.</em> 2023;148:e149&ndash;e184. PMID: 37721023</div></div>
 <div class="ir"><div class="il"><span class="cite">APAP</span></div><div class="iv">Dart RC, et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement. <em>JAMA Netw Open.</em> 2023. PMID: 37552484</div></div>
 <div class="ir"><div class="il"><span class="cite">COPD O&#8322;</span></div><div class="iv">Austin MA, et al. Effect of high flow oxygen on mortality in COPD patients in prehospital setting. <em>BMJ.</em> 2010. PMID: 20959284</div></div>
 <div class="ir"><div class="il"><span class="cite">Thiamine</span></div><div class="iv">Schabelman E, Kuo D. Glucose before thiamine for Wernicke encephalopathy: a literature review. <em>J Emerg Med.</em> 2012. PMID: 22104258</div></div>
