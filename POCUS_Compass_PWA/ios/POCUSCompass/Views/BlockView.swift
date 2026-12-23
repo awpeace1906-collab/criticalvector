@@ -95,6 +95,8 @@ struct BlockView: View {
             ProbeViewBlockView(tone: tone, name: name, detail: detail)
         case let .image(image):
             ImageBlockView(image: image)
+        case .sweeps:
+            SweepViewer()
         case let .grid(columns, items):
             GridBlockView(columns: columns, items: items, context: context)
         case let .reference(n, inlines):

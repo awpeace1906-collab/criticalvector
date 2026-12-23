@@ -173,6 +173,7 @@ function renderSection(sid, subid){
   loadSectionHtml(sid).then(html => {
     body.innerHTML = html;
     addLabelToggles(body);
+    addSweeps(body);
     if(subid){
       const target = document.getElementById(subid);
       if(target){

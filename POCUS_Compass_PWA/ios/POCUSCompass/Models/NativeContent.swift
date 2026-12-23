@@ -81,6 +81,8 @@ indirect enum Block: Decodable, Hashable {
     case stats(items: [StatItem])
     case view(tone: Tone, name: Inlines, detail: Inlines)
     case image(ImageBlock)
+    /// The eFAST sweep viewer (native/sweeps.json).
+    case sweeps
     case grid(columns: Int, items: [Block])
     case reference(n: Int, inlines: Inlines)
     case divider
@@ -131,6 +133,8 @@ indirect enum Block: Decodable, Hashable {
                          detail: try c.decode(Inlines.self, forKey: .detail))
         case "image":
             self = .image(try ImageBlock(from: decoder))
+        case "sweeps":
+            self = .sweeps
         case "grid":
             self = .grid(columns: try c.decode(Int.self, forKey: .columns),
                          items: try c.decode([Block].self, forKey: .items))

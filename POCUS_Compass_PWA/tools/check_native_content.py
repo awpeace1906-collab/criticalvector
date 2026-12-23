@@ -33,6 +33,7 @@ def html_counts(soup):
     c["stat"] = sel("div.stat")
     c["view"] = sel("div.view")
     c["image"] = sel("div.imgblock")
+    c["sweeps"] = sel("div.sweeps")
     c["subsection"] = sel("div.sub-title")
     c["h4"] = sel("h4")
     c["list item"] = sel("li")
@@ -99,7 +100,7 @@ def json_counts(section):
             c["subsection" if b["level"] == 2 else "h4"] += 1
         elif t == "list":
             c["list item"] += len(b["items"])
-        elif t in ("card", "finding", "view", "image"):
+        elif t in ("card", "finding", "view", "image", "sweeps"):
             c[t] += 1
         for runs in runs_of(b):
             c["citation"] += sum(1 for r in runs if r["t"] == "cite")
