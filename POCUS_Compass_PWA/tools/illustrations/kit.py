@@ -1,5 +1,5 @@
 """Draws the POCUS app illustrations. Run `python3 cardiac.py` and `python3 rest.py` here; JPEGs go to out/."""
-import os; os.makedirs("out",exist_ok=True)
+import os; [os.makedirs(d,exist_ok=True) for d in('out','base','labels')]
 import cairocffi as cairo, numpy as np, cv2, math
 R=np.random.default_rng(7)
 TEAL=(0.24,0.80,0.76); AMB=(0.96,0.72,0.26); RED=(0.95,0.36,0.34); WHT=(0.96,0.97,0.98); BLU=(0.42,0.68,0.98)
@@ -37,6 +37,12 @@ class P:
         c.set_source_rgb(g,g,g); c.fill_preserve() if rim else c.fill()
         if rim: c.set_line_width(rw); c.set_source_rgb(rim,rim,rim); c.stroke()
     def shade(s,x0,x1,y,f,soft=9): s.fx.append((x0,x1,y,f,soft))     # shadow (f<1) or enhancement (f>1) deep to a reflector, along the beam
+    # curved-probe helpers: t = -1..1 across the fan, d = 0..1 depth from the probe face
+    def pt(s,t,d):
+        r=s.r0+d*(s.r1-s.r0); a=t*s.half; return ((s.ax+r*math.sin(a))/s.w,(s.ay+r*math.cos(a))/s.h)
+    def arc(s,d,t0,t1,g,w=3): s.line([s.pt(t0+(t1-t0)*i/24,d) for i in range(25)],g,w,False)
+    def band(s,d0,d1,g,t0=-1.05,t1=1.05): s.fill([s.pt(t0+(t1-t0)*i/24,d0) for i in range(25)]+[s.pt(t1-(t1-t0)*i/24,d1) for i in range(25)],g,False)
+    def beam(s,t0,t1,d,f,soft=9): s.fx.append(('ang',t0*s.half,t1*s.half,s.r0+d*(s.r1-s.r0),f,soft))
     def polar(s):
         yy,xx=np.mgrid[0:s.h,0:s.w].astype(np.float32)
         if s.kind in('linear','m'): return xx,yy,None
@@ -52,7 +58,10 @@ class P:
         elif s.kind!='linear':
             mx=((a/s.half+1)/2*(nt-1)).astype(np.float32); my=(b/ s.r1*(nr-1)).astype(np.float32); N=cv2.remap(N,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
         O=E*(1-.62*s.sp+.62*s.sp*N)
-        for x0,x1,y,f,soft in s.fx:
+        for q in s.fx:
+            if q[0]=='ang':
+                _,t0,t1,r,f,soft=q; k=soft/r; m=np.clip(np.minimum(a-t0,t1-a)/k+.5,0,1)*np.clip((b-r)/soft+.5,0,1); O*=1+(f-1)*m; continue
+            x0,x1,y,f,soft=q
             if s.kind in('linear','m'):
                 m=np.clip(np.minimum(a-x0*s.w,x1*s.w-a)/soft+.5,0,1)*np.clip((b-y*s.h)/soft+.5,0,1)
             else:
@@ -65,11 +74,15 @@ class P:
         g=(np.clip(O,0,1)**.95*255).astype(np.uint8); return g
     # labels: text at (tx,ty), pointing to (x,y)
     def t(s,txt,tx,ty,x=None,y=None,col=WHT,size=19,al='c'): s.lab.append((txt,tx,ty,x,y,col,size,al))
+LOCAL={'s01-1','s02-7','s02-13','s04-14','s04-16'}   # drawn and finished here, never sent to the image model
 def compose(name,panels,W=1000,H=720,extra=None,note=True):
     im=np.zeros((H,W,4),np.uint8); im[:,:,0],im[:,:,1],im[:,:,2]=13,8,5
     for p,x,y in panels:
         g=p.render(); r=im[y:y+p.h,x:x+p.w,:3]; np.maximum(r,g[:,:,None],out=r)
-    S=cairo.ImageSurface.create_for_data(bytearray(im.tobytes()),cairo.FORMAT_RGB24,W,H,W*4); c=cairo.Context(S)
+    cv2.imwrite(f'base/{name}.png',im[:,:,:3])               # label-free drawing
+    rf=f'refined/{name}.jpg'                                   # optional refined raster, same framing
+    if os.path.exists(rf): im[:,:,:3]=cv2.resize(cv2.imread(rf),(W,H),interpolation=cv2.INTER_AREA)
+    S=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(S)     # labels only, transparent
     c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD)
     def text(tx,x,y,col,size,al='c'):
         c.set_font_size(size); ls=tx.split('\n')
@@ -92,6 +105,11 @@ def compose(name,panels,W=1000,H=720,extra=None,note=True):
                     c.move_to(*B); c.line_to(B[0]-13*math.cos(an-.4),B[1]-13*math.sin(an-.4)); c.line_to(B[0]-13*math.cos(an+.4),B[1]-13*math.sin(an+.4)); c.close_path(); c.set_source_rgb(*col); c.fill()
             text(txt,*A,col,size,al)
     if extra: extra(c,text)
-    if note: text('Teaching illustration, not a patient scan',W-12,H-14,(.55,.62,.70),13,'r')
-    buf=np.frombuffer(S.get_data(),np.uint8).reshape(H,W,4)[:,:,:3]
+    S.write_to_png(f'labels/{name}.png')
+    ov=np.frombuffer(S.get_data(),np.uint8).reshape(H,W,4).astype(np.float32); S.finish()
+    T=cairo.ImageSurface.create_for_data(bytearray(im.tobytes()),cairo.FORMAT_RGB24,W,H,W*4); c=cairo.Context(T)
+    c.select_font_face('DejaVu Sans',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD)
+    if note: text('Teaching illustration, not a patient scan' if name in LOCAL else 'AI-refined teaching illustration, not a patient scan',W-12,H-14,(.55,.62,.70),13,'r')
+    buf=np.frombuffer(T.get_data(),np.uint8).reshape(H,W,4)[:,:,:3]
+    os.makedirs('both',exist_ok=True); cv2.imwrite(f'both/{name}.jpg',(buf*(1-ov[:,:,3:]/255)+ov[:,:,:3]).clip(0,255).astype(np.uint8))
     cv2.imwrite(f'out/{name}.jpg',buf,[cv2.IMWRITE_JPEG_QUALITY,86])

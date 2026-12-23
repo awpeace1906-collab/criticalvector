@@ -53,6 +53,36 @@ function metaFor(sid){
   return SECTIONS_META.find(s => s.id === sid);
 }
 
+// ===== Image labels =====
+// Labels are a separate transparent picture over each scan. One button per image,
+// plus one per section that also sets the default for later visits.
+function labelsDefault(){ try { return localStorage.getItem('imageLabels') !== 'off'; } catch(e){ return true; } }
+
+function addLabelToggles(body){
+  const blocks = [...body.querySelectorAll('.imgblock')].filter(b => b.querySelector('img.lbl'));
+  if(!blocks.length) return;
+  const all = el('button', {type:'button', class:'lbl-btn lbl-all'});
+  const setBlock = (b, on) => {
+    b.classList.toggle('nolbl', !on);
+    b.querySelector('.lbl-btn').textContent = on ? 'Hide labels' : 'Show labels';
+  };
+  const setAll = on => {
+    blocks.forEach(b => setBlock(b, on));
+    all.dataset.on = on ? '1' : '';
+    all.textContent = on ? 'Hide labels on every image' : 'Show labels on every image';
+  };
+  blocks.forEach(b => b.querySelector('img.lbl').after(
+    el('button', {type:'button', class:'lbl-btn', onclick: () => setBlock(b, b.classList.contains('nolbl'))})
+  ));
+  all.addEventListener('click', () => {
+    const on = !all.dataset.on;
+    setAll(on);
+    try { localStorage.setItem('imageLabels', on ? 'on' : 'off'); } catch(e){}
+  });
+  body.prepend(all);
+  setAll(labelsDefault());
+}
+
 // ===== Views =====
 
 function renderHome(filterText){
@@ -142,6 +172,7 @@ function renderSection(sid, subid){
 
   loadSectionHtml(sid).then(html => {
     body.innerHTML = html;
+    addLabelToggles(body);
     if(subid){
       const target = document.getElementById(subid);
       if(target){

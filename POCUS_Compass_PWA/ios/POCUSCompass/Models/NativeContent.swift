@@ -60,6 +60,8 @@ struct ImageBlock: Decodable, Hashable {
     let width: Int
     let height: Int
     let maxWidth: Int?
+    /// Transparent layer with the labels and arrows, same size as the image.
+    let labels: String?
 
     var aspectRatio: CGFloat { height > 0 ? CGFloat(width) / CGFloat(height) : 4.0 / 3.0 }
 }

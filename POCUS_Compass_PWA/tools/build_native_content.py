@@ -301,9 +301,10 @@ def view_block(el):
 
 def image_block(el):
     style = parse_style(el, {"max-width"})
-    imgs = [c for c in child_tags(el) if c.name == "img"]
+    lbl = child_with_class(el, "lbl", required=False)
+    imgs = [c for c in child_tags(el) if c.name == "img" and c is not lbl]
     cap = child_with_class(el, "imgcap", required=False)
-    if len(imgs) != 1 or len(child_tags(el)) != (2 if cap else 1):
+    if len(imgs) != 1 or len(child_tags(el)) != 1 + bool(cap) + bool(lbl):
         raise BuildError(f"unexpected image block shape {where(el)}")
     img = imgs[0]
     src = img.get("src", "")
@@ -320,6 +321,12 @@ def image_block(el):
     IMAGES[fname] = asset
     block = {"type": "image", "asset": asset, "alt": (img.get("alt") or "").strip(),
              "caption": only_text(cap) if cap else [], "width": w, "height": h}
+    if lbl:
+        lname = os.path.basename(lbl["src"])
+        with Image.open(os.path.join(CONTENT, "images", lname)) as im:
+            if im.size != (w, h):
+                raise BuildError(f"label layer {lname} is not the size of {fname}")
+        block["labels"] = IMAGES[lname] = os.path.splitext(lname)[0]
     if "max-width" in style:
         block["maxWidth"] = int(re.match(r"(\d+)px", style["max-width"]).group(1))
     return block

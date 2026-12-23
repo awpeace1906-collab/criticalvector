@@ -37,14 +37,22 @@ def s01_1():
                 if i==1: c.curve_to(x+44,330,x-44,330,x-f,318)
             c.close_path(); c.fill_preserve(); c.set_source_rgb(*TEAL); c.set_line_width(2.5); c.stroke(); t(d,x,620,(.82,.87,.92),17)
     compose('s01-1',[],extra=ex,note=False)
+def chestc(p,d=.20,rib=.62,lung=.13):   # curved probe between two ribs
+    p.band(-.02,.05,.60); p.band(.05,d,.36); [p.arc(k,-1,1,g,2) for k,g in((.07,.7),(.10,.55),(.135,.65))]; p.band(d,1.1,lung)
+    for t in(-rib,rib): p.arc(d-.05,t-.17,t+.17,.95,6); p.beam(t-.19,t+.19,d-.04,.14)
+    p.arc(d,-(rib-.19),rib-.19,1,7)
 def one(name,f,kind='curvi',ex=None,w=1000,h=690,**k):
     p=P(w,h,kind,**k); f(p); compose(name,[(p,(1000-w)//2,0)],extra=ex)
 def s01_2():
-    def f(p): chestw(p,.22,None or (.23,.77)); alines(p,.22,.30,.70,3); p.t('Pleural line',.88,.14,.66,.22,AMB); p.t('A-lines: evenly\nspaced repeats',.88,.60,.68,.44,AMB); p.t('',.88,.60); p.t('Rib shadow',.10,.62,.24,.50,AMB)
-    one('s01-2',f,'linear',w=820)
+    def f(p):
+        chestc(p,.20); [p.arc(.20*k,-.40,.40,g,5) for k,g in((2,.62),(3,.48),(4,.38))]
+        p.t('Pleural line',.90,.20,*p.pt(.40,.20),AMB); p.t('A-lines: evenly\nspaced repeats',.89,.42,*p.pt(.38,.40),AMB); p.t('Rib shadow',.10,.45,*p.pt(-.62,.50),AMB)
+    one('s01-2',f)
 def s01_3():
-    def f(p): chestw(p,.22,(.23,.77)); beams(p,(.38,.47,.56,.64),.22,.022,4.2); p.t('Pleural line',.88,.14,.66,.22,AMB); p.t('B-lines: start at the pleura,\nreach the bottom,\nerase A-lines',.80,.90,.565,.75,AMB)
-    one('s01-3',f,'linear',w=820)
+    def f(p):
+        chestc(p,.20); [p.beam(t-.035,t+.035,.20,4.6,7) for t in(-.27,-.05,.12,.31)]
+        p.t('Pleural line',.90,.20,*p.pt(.40,.20),AMB); p.t('B-lines: start at the\npleura, reach the bottom,\nerase A-lines',.83,.50,*p.pt(.31,.66),AMB)
+    one('s01-3',f)
 def mlung(name,sea):
     top=P(420,250,'linear',.3); chestw(top,.34,(.18,.82)); alines(top,.34,.26,.74,1)
     m=P(1000,450,'m',.16); r=np.random.default_rng(5)
@@ -65,11 +73,12 @@ def s04_14(): mlung('s04-14',True)
 def s04_16(): mlung('s04-16',False)
 def s04_15():
     def f(p):
-        a,b=chestw(p,.27,(.2,.8)); alines(p,.27,a,b,2)
-        p.t('Rib',.06,.08,.17,.185,AMB); p.t('Rib',.94,.08,.83,.185,AMB); p.t('Pleural line',.50,.40,.50,.28,AMB); p.t('Rib\nshadow',.20,.62,size=18); p.t('Rib\nshadow',.80,.62,size=18); p.t('A-line',.50,.63,.50,.55,AMB)
+        chestc(p,.24); [p.arc(.24*k,-.40,.40,g,5) for k,g in((2,.6),(3,.45))]
+        p.t('Rib',.13,.14,*p.pt(-.62,.18),AMB); p.t('Rib',.87,.14,*p.pt(.62,.18),AMB); p.t('Pleural line',.50,.46,*p.pt(0,.25),AMB); p.t('Rib\nshadow',*p.pt(-.62,.62),size=18); p.t('Rib\nshadow',*p.pt(.62,.62),size=18); p.t('A-line',.50,.74,*p.pt(0,.49),AMB)
     def ex(c,t):
-        c.set_source_rgb(*TEAL); c.set_line_width(3); c.set_dash([10,7]); smooth(c,[(150,150),(255,95),(355,165),(500,178),(645,165),(745,95),(850,150)],False); c.stroke(); c.set_dash([]); t('"Bat wings"',500,140,TEAL,20)
-    one('s04-15',f,'linear',ex)
+        q=P(1000,690,'curvi'); g=[q.pt(a,d) for a,d in((-.95,.24),(-.62,.10),(-.38,.20),(0,.21),(.38,.20),(.62,.10),(.95,.24))]
+        c.set_source_rgb(*TEAL); c.set_line_width(3); c.set_dash([10,7]); smooth(c,[(x*1000,y*690) for x,y in g],False); c.stroke(); c.set_dash([]); t('"Bat wings"',500,100,TEAL,19)
+    one('s04-15',f,ex=ex)
 def s04_17():
     def f(p):
         chestw(p,.24,(-.2,1.2)); alines(p,.24,.52,1.0,2); beams(p,(.12,.27,.40),.24,.022,4.2)
@@ -77,8 +86,8 @@ def s04_17():
     def ex(c,t): c.set_source_rgb(*RED); c.set_dash([10,8]); c.set_line_width(2.5); c.move_to(480,172); c.line_to(480,670); c.stroke(); c.set_dash([])
     one('s04-17',f,'linear',ex)
 def s04_18():
-    def f(p): chestw(p,.27,(.14,.86)); p.shade(.235,.765,.275,3.8,16); p.t('Pleural line',.89,.12,.68,.265,AMB); p.t('B-lines merge:\n"white lung"',.88,.55,.70,.62,AMB)
-    one('s04-18',f,'linear',w=820)
+    def f(p): chestc(p,.20); p.beam(-.43,.43,.205,4.0,14); p.t('Pleural line',.90,.20,*p.pt(.40,.20),AMB); p.t('B-lines merge:\n"white lung"',.88,.50,*p.pt(.36,.60),AMB)
+    one('s04-18',f)
 def liver_tex(p,g=.42,s=4,box=(.1,.9,.1,.8),n=16):
     r=np.random.default_rng(s)
     for _ in range(n): p.ell(r.uniform(*box[:2]),r.uniform(*box[2:]),.018,.009,.10,rot=r.uniform(-50,50),rim=.6,rw=1.3)
@@ -91,16 +100,16 @@ def s04_19():
     a.t('Consolidated lung\n(looks like liver)',.28,.26,size=16); a.t('Air\nbronchograms',.14,.86,.33,.60,AMB,16); a.t('Diaphragm',.80,.22,.575,.34,AMB,16); a.t('Spleen',.78,.52,size=17)
     b=P(500,640,'linear',.36); chestw(b,.20,(.12,.88)); z=[(.20,.205),(.80,.205),(.80,.42),(.73,.52),(.66,.46),(.60,.60),(.52,.52),(.45,.64),(.37,.50),(.29,.56),(.20,.44)]
     b.fill([(.2,.21),(.8,.21),(.8,1),(.2,1)],.60,False); b.fill(z,.33,False); b.line(z[2:],.98,6,False)
-    b.t('Consolidated\nlung',.50,.33,size=16); b.t('Shred sign:\nragged edge',.50,.88,.52,.535,AMB,17); b.t('Aerated lung',.50,.72,size=16)
+    b.t('Consolidated\nlung',.50,.33,size=16); b.t('Shred sign:\nragged edge',.50,.90,.56,.60,AMB,17); b.t('Aerated lung',.42,.72,size=16)
     def ex(c,t): t('Hepatization',250,28,WHT,19); t('Shred sign',750,28,WHT,19)
     compose('s04-19',[(a,0,30),(b,500,30)],extra=ex)
 def s04_20():
     def f(p):
         p.fill([(0,0),(1,0),(1,.10),(0,.10)],.55,False); p.fill([(.0,.10),(.60,.10),(.66,.42),(.58,.72),(.44,1),(0,1)],CA,False)
-        p.fill([(.20,.44),(.33,.36),(.50,.40),(.49,.52),(.36,.60),(.22,.56)],.46); bron(p,[[(.28,.47),(.36,.47)],[(.33,.53),(.41,.50)]])
+        p.fill([(-.05,.30),(.18,.33),(.36,.42),(.52,.565),(.36,.60),(.18,.66),(-.05,.72)],.46); bron(p,[[(.27,.46),(.35,.49)],[(.30,.55),(.39,.545)]])
         p.fill([(.66,.10),(1,.10),(1,1),(.46,1),(.60,.72),(.68,.42)],.44,False); liver_tex(p,box=(.74,.95,.2,.85)); p.line([(.62,.10),(.67,.30),(.665,.45),(.60,.70),(.45,1)],.96,7)
         p.fill([(.0,.86),(.30,.84),(.48,.86),(.46,1),(0,1)],.20,False)
-        p.t('Pleural effusion',.13,.18,.42,.24,AMB); p.t('Collapsed lung\nfloating in fluid',.12,.62,.26,.53,AMB); p.t('Diaphragm',.90,.12,.665,.33,AMB); p.t('Liver',.74,.55,size=20); p.t('head',.20,.965,size=15); p.t('feet',.80,.965,size=15)
+        p.t('Pleural effusion',.13,.18,.42,.24,AMB); p.t('Collapsed lung tip\nin the fluid',.11,.52,.33,.52,AMB); p.t('Diaphragm',.90,.12,.665,.33,AMB); p.t('Liver',.74,.55,size=20); p.t('head',.20,.965,size=15); p.t('feet',.80,.965,size=15)
     one('s04-20',f)
 def kidney(p,x,y,s=1,rot=20,cal=0):
     c=lambda pts:[(x+s*(a*math.cos(math.radians(rot))*1-b*math.sin(math.radians(rot))*.7),y+s*(a*math.sin(math.radians(rot))*1.35+b*math.cos(math.radians(rot)))) for a,b in pts]
@@ -124,9 +133,9 @@ def s05_21():
 def s05_22():
     def f(p):
         p.fill([(0,0),(1,0),(1,.10),(0,.10)],.55,False); p.fill([(0,.10),(.27,.10),(.34,.40),(.26,.75),(.1,1),(0,1)],.14,False)
-        p.fill([(.31,.34),(.42,.16),(.62,.14),(.80,.30),(.80,.55),(.64,.72),(.44,.72),(.31,.56)],CA)
-        p.fill([(.40,.40),(.50,.255),(.66,.27),(.755,.42),(.72,.57),(.58,.655),(.45,.60)],.50); p.line([(.29,.12),(.32,.30),(.30,.55),(.20,.85)],.95,6); kidney(p,.74,.79,.75,18)
-        p.t('Spleen',.58,.46,size=22); p.t('Free fluid around\nthe spleen',.12,.20,.375,.33,AMB); p.t('Diaphragm',.11,.50,.305,.50,AMB); p.t('Left kidney',.90,.62,.77,.75,AMB); p.t('head',.16,.955,size=15); p.t('feet',.84,.955,size=15)
+        p.fill([(.315,.42),(.345,.24),(.46,.135),(.62,.13),(.74,.19),(.70,.27),(.52,.30),(.44,.42),(.42,.58),(.40,.70),(.33,.60)],CA)
+        p.fill([(.405,.42),(.47,.27),(.60,.215),(.74,.27),(.80,.42),(.75,.59),(.58,.675),(.44,.61)],.50); p.line([(.29,.12),(.32,.30),(.30,.55),(.20,.85)],.95,6); kidney(p,.74,.79,.75,18)
+        p.t('Spleen',.61,.45,size=22); p.t('Free fluid under\nthe diaphragm',.12,.20,.37,.33,AMB); p.t('Diaphragm',.11,.50,.305,.50,AMB); p.t('Left kidney',.90,.62,.77,.75,AMB); p.t('head',.16,.955,size=15); p.t('feet',.84,.955,size=15)
     one('s05-22',f)
 def s05_23():
     def f(p):
@@ -196,7 +205,7 @@ def s12_30():
         skin(p,.05,.13); fibers(p,.05,.22,40); p.fill([(.06,.24),(.32,.20),(.62,.20),(.92,.26),(.88,.46),(.62,.40),(.38,.40),(.10,.46)],.50); tr(p,.40)
     a.ell(.73,.50,.075,.075,.30,rim=.75); a.line([(.665,.49),(.73,.44),(.795,.49)],1,7); a.shade(.665,.795,.47,.22,10)
     b.ell(.72,.52,.06,.055,.30,rim=.6,rw=5); b.ell(.72,.52,.022,.02,.7)
-    a.t('Trachea',.36,.88,size=18); a.t('Tube in\nesophagus',.76,.86,.735,.53,RED,18); b.t('Trachea',.40,.88,size=18); b.t('Esophagus,\ncollapsed',.78,.84,.725,.58,AMB,18)
+    a.t('Trachea',.36,.88,size=18); a.t('Tube in\nesophagus',.76,.86,.735,.53,RED,18); b.t('Trachea',.40,.88,size=18); b.t('Esophagus,\ncollapsed',.78,.84,.745,.535,AMB,18)
     def ex(c,t): t('Double tract: esophageal tube',245,28,RED,20); t('Normal: one air shadow',755,28,WHT,20)
     compose('s12-30',[(a,0,48),(b,510,48)],extra=ex)
 def s12_31():
@@ -216,12 +225,12 @@ def s14_33():
     ps=[]
     for i in range(3):
         p=P(327,500,'linear',.36); s=(0,.03,.06)[i]; skin(p,.05,.10); fibers(p,.05,.85,60); p.ell(.36,.42-s,.15,.10,CA,rim=.92,rw=5)
-        if i==0: p.ell(.62,.60,.20,.115,CA,rim=.7)
-        if i==1: p.ell(.62,.55,.20,.055,CA,rim=.7)
-        if i==2: p.line([(.42,.505),(.62,.50),(.82,.51)],.85,5)
+        if i==0: p.ell(.50,.625,.21,.095,CA,rim=.7)
+        if i==1: p.ell(.50,.545,.21,.045,CA,rim=.7)
+        if i==2: p.line([(.30,.485),(.50,.495),(.70,.485)],.85,5)
         p.t('FA',.36,.42-s,col=RED,size=20); 
-        if i<2: p.t('FV',.62,(.60,.55)[i],col=BLU,size=20)
-        else: p.t('FV closed',.62,.60,.62,.51,BLU,18)
+        if i<2: p.t('FV',.50,(.625,.545)[i],col=BLU,size=20)
+        else: p.t('FV closed',.50,.60,.50,.50,BLU,18)
         ps.append((p,3+i*334,45))
     def ex(c,t):
         for i,(n,d) in enumerate((('No pressure','Vein open'),('Too little pressure','Partly flat: press harder\nbefore calling it a clot'),('Full compression','Walls touch, artery stays\nround: no DVT here'))): t(n,166+334*i,26,WHT,19); t(d,166+334*i,600,(.82,.87,.92),16)
@@ -254,7 +263,7 @@ def s16_35():
     skin(b,.07,.10,.62,.5); b.fill([(.20,.40),(.30,.24),(.52,.20),(.74,.27),(.80,.42),(.72,.58),(.50,.63),(.28,.57)],.13); b.line([(.20,.40),(.30,.24),(.52,.20),(.74,.27),(.80,.42),(.72,.58),(.50,.63),(.28,.57)],.7,4,closed=True)
     for _ in range(12): b.ell(r.uniform(.32,.70),r.uniform(.30,.54),.02,.011,.34)
     b.shade(.26,.74,.62,1.75,16)
-    a.t('Fluid between\nfat lobules',.72,.88,.52,.545,AMB,18); b.t('Pus: dark,\nswirls when pressed',.50,.41,size=17); b.t('Brighter behind\n(enhancement)',.50,.86,size=17)
+    a.t('Fluid between\nfat lobules',.72,.88,.583,.537,AMB,18); b.t('Pus: dark,\nswirls when pressed',.50,.41,size=17); b.t('Brighter behind\n(enhancement)',.50,.86,size=17)
     def ex(c,t): t('Cellulitis: cobblestones',245,28,WHT,20); t('Abscess: a pocket',755,28,WHT,20); t('No pocket to drain',245,665,(.82,.87,.92),17); t('Check for vessels with color before I&D',755,650,(.82,.87,.92),17)
     compose('s16-35',[(a,0,48),(b,510,48)],extra=ex)
 if __name__=='__main__':

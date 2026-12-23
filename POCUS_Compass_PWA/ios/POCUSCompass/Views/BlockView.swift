@@ -410,15 +410,17 @@ struct ProbeViewBlockView: View {
 
 struct ImageBlockView: View {
     let image: ImageBlock
+    @AppStorage(DataStore.imageLabelsKey) private var labelsByDefault = true
+    @State private var labelsOverride: Bool?
     @State private var zoomed = false
+
+    private var showLabels: Bool { labelsOverride ?? labelsByDefault }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Group {
                 if UIImage(named: image.asset) != nil {
-                    Image(image.asset)
-                        .resizable()
-                        .aspectRatio(image.aspectRatio, contentMode: .fit)
+                    LabeledImage(image: image, showLabels: showLabels)
                 } else {
                     Rectangle().fill(Theme.panelDeep)
                         .aspectRatio(image.aspectRatio, contentMode: .fit)
@@ -429,6 +431,14 @@ struct ImageBlockView: View {
             .accessibilityAddTraits(.isImage)
             .accessibilityHint("Double-tap to zoom")
             .onTapGesture { zoomed = true }
+
+            if image.labels != nil {
+                Button(showLabels ? "Hide labels" : "Show labels") { labelsOverride = !showLabels }
+                    .font(.footnote.weight(.semibold))
+                    .foregroundColor(Theme.textDim)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(Theme.navyPanel)
+            }
 
             if !image.caption.isEmpty {
                 RichText(runs: image.caption, font: .caption2, color: Theme.textMuted)
@@ -443,13 +453,31 @@ struct ImageBlockView: View {
         .frame(maxWidth: image.maxWidth.map { CGFloat($0) } ?? .infinity)
         .frame(maxWidth: .infinity)
         .fullScreenCover(isPresented: $zoomed) {
-            ZoomableImageView(image: image)
+            ZoomableImageView(image: image, showLabels: showLabels)
         }
+    }
+}
+
+/// The scan with its optional label layer on top.
+struct LabeledImage: View {
+    let image: ImageBlock
+    let showLabels: Bool
+
+    var body: some View {
+        Image(image.asset)
+            .resizable()
+            .aspectRatio(image.aspectRatio, contentMode: .fit)
+            .overlay {
+                if showLabels, let labels = image.labels {
+                    Image(labels).resizable().accessibilityHidden(true)
+                }
+            }
     }
 }
 
 struct ZoomableImageView: View {
     let image: ImageBlock
+    let showLabels: Bool
     @Environment(\.dismiss) private var dismiss
     @State private var scale: CGFloat = 1
     @State private var lastScale: CGFloat = 1
@@ -461,9 +489,7 @@ struct ZoomableImageView: View {
             Color.black.ignoresSafeArea()
             VStack(spacing: 12) {
                 Spacer(minLength: 0)
-                Image(image.asset)
-                    .resizable()
-                    .aspectRatio(image.aspectRatio, contentMode: .fit)
+                LabeledImage(image: image, showLabels: showLabels)
                     .scaleEffect(scale)
                     .offset(offset)
                     .gesture(

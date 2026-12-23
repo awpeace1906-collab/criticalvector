@@ -13,6 +13,7 @@ final class DataStore: ObservableObject {
 
     /// Settings switch: render sections natively (default) or in the legacy web view.
     static let nativeRendererKey = "nativeRenderer"
+    static let imageLabelsKey = "imageLabels"
 
     init() {
         load()
