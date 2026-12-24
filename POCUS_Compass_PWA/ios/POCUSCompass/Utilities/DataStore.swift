@@ -13,6 +13,7 @@ final class DataStore: ObservableObject {
 
     /// Settings switch: render sections natively (default) or in the legacy web view.
     static let nativeRendererKey = "nativeRenderer"
+    static let imageLabelsKey = "imageLabels"
 
     init() {
         load()
@@ -75,7 +76,7 @@ final class DataStore: ObservableObject {
     /// The native JSON sits in a folder reference (native/), so it keeps its
     /// subdirectory in the bundle; fall back to the root in case a project
     /// regeneration flattens it like content/.
-    static func nativeFileURL(_ id: String) -> URL? {
+    nonisolated static func nativeFileURL(_ id: String) -> URL? {
         Bundle.main.url(forResource: id, withExtension: "json", subdirectory: "native")
             ?? Bundle.main.url(forResource: id, withExtension: "json", subdirectory: "Resources/native")
             ?? Bundle.main.url(forResource: id, withExtension: "json")

@@ -7,12 +7,14 @@ const path = require('path');
 
 const { buildWorkshop } = require('./build-workshop');
 const { buildSearch } = require('./build-search');
+const { buildFeed } = require('./build-feed');
 
 const ROOT  = path.join(__dirname, '..');
 const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'posts.json'), 'utf8'));
 
 // Sort newest first
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+buildFeed(posts);
 
 // ── Section pages ──────────────────────────────────────────────
 const SECTIONS = {

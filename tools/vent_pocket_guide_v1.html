@@ -231,6 +231,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--fn);display:flex;fle
   </div>
 </div>
 <script>
+const NOTICE=`<div class="al i" style="margin:12px 0 4px"><span class="ali">&#8505;</span><div>Educational reference only, not a substitute for clinical judgment. Verify doses against current labeling and local protocol. <a href="mailto:thecriticalvector@gmail.com?subject=Ventilator%20Pocket%20Guide%20error%20report" style="color:inherit;text-decoration:underline">Report an error</a></div></div>`;
 const SRC="Owens, Ventilator Books &middot; Tobin's Principles &amp; Practice &middot; ARDSNet/ART/EPVent-2 &middot; OSCILLATE/OSCAR/EOLIA &middot; IMPROVE/PROVHILO &middot; PROMIZING &middot; NAVA/ASV meta-analyses &middot; Ortiz SIMV &middot; Girard ABC &middot; MacIntyre/Boles &middot; Hernandez &middot; TracMan &middot; IHI/CDC";
 const EQUATIONS=[
   {cat:"PREDICTED BODY WEIGHT & TIDAL VOLUME",items:[
@@ -243,7 +244,7 @@ const EQUATIONS=[
     {n:"Minute ventilation (VE)",d:"RR &times; VT",t:"Total volume moved per minute"},
     {n:"Alveolar ventilation (VA)",d:"RR &times; (VT &minus; Deadspace)",t:"The volume that actually participates in gas exchange"},
     {n:"Anatomic dead space",d:"&asymp;1 mL per lb IBW",t:"Quick bedside estimate"},
-    {n:"Dead space fraction (Bohr-Enghoff)",d:"(PaCO2 &minus; EtCO2) / PaCO2",t:"Elevated fraction suggests V/Q mismatch, e.g. PE"},
+    {n:"Dead space fraction (Bohr-Enghoff)",d:"(PaCO2 &minus; mixed expired PCO2) / PaCO2",t:"Bedside stand-in uses EtCO2 (underestimates). High = V/Q mismatch, e.g. PE"},
   ]},
   {cat:"MECHANICS",items:[
     {n:"Static compliance",d:"VT / (Pplat &minus; PEEP)",t:"Normal 50&ndash;100 mL/cmH2O"},
@@ -427,7 +428,7 @@ loops:{label:"Ventilator Loops",icon:"&#x1F501;",subs:{
 <div class="cb">
 <div class="thr g3"><div>Pattern</div><div>Appearance</div><div>Interpretation</div></div>
 <div class="tr g3"><div class="dn">Normal</div><div class="d2">Smooth, open loop; minimal hysteresis</div><div class="d2">Normal compliance, minimal WOB</div></div>
-<div class="tr g3"><div class="dn">Decreased compliance</div><div class="d2">Narrower, more upright loop</div><div class="d2">Stiffer lung &mdash; ARDS, fibrosis, edema</div></div>
+<div class="tr g3"><div class="dn">Decreased compliance</div><div class="d2">Flatter loop, tilted toward the pressure axis (less volume per cmH2O)</div><div class="d2">Stiffer lung &mdash; ARDS, fibrosis, edema</div></div>
 <div class="tr g3"><div class="dn">Overdistension ("beaking")</div><div class="d2">Flattening/hook at top of inspiratory limb</div><div class="d2">Above upper inflection point &mdash; reduce VT or switch pressure-targeted</div></div>
 <div class="tr g3"><div class="dn">Right shift, recruitment attempt</div><div class="d2">Loop shifts right</div><div class="d2">Dynamic hyperinflation / auto-PEEP developing</div></div>
 <div class="tr g3"><div class="dn">Left shift, post-recruitment</div><div class="d2">Loop shifts left vs. prior</div><div class="d2">Recruitment effective, atelectasis reversed</div></div>
@@ -563,9 +564,9 @@ capno:{label:"Capnography",icon:"&#x3007;",subs:{
 <div class="cb">
 <div class="thr g3"><div>Pattern</div><div>Appearance</div><div>Cause</div></div>
 <div class="tr g3"><div class="dn">Obstructive ("shark fin")</div><div class="d2">Upsloping II, scooped III</div><div class="d2">Bronchospasm, partial ETT obstruction/kink</div></div>
-<div class="tr g3"><div class="dn">Hypoventilation</div><div class="d2">Elevated EtCO2 &gt;45, normal shape</div><div class="d2">Sedation, opioids, hypothermia, rebreathing</div></div>
+<div class="tr g3"><div class="dn">Hypoventilation</div><div class="d2">Elevated EtCO2 &gt;45, normal shape</div><div class="d2">Sedation, opioids, neuromuscular weakness (rebreathing raises the baseline too; hypothermia lowers EtCO2)</div></div>
 <div class="tr g3"><div class="dn">Hyperventilation</div><div class="d2">Decreased EtCO2 &lt;30, normal shape</div><div class="d2">Pain, anxiety, sepsis, pregnancy, compensation</div></div>
-<div class="tr g3"><div class="dn">Curare cleft</div><div class="d2">Notch mid-phase II</div><div class="d2">Spontaneous effort breaking through paralysis</div></div>
+<div class="tr g3"><div class="dn">Curare cleft</div><div class="d2">Notch in the phase III plateau</div><div class="d2">Spontaneous effort breaking through paralysis</div></div>
 <div class="tr g3"><div class="dn">Cardiogenic oscillations</div><div class="d2">Small regular ripples on plateau</div><div class="d2">Cardiac contraction transmitted to airway &mdash; usually reassuring</div></div>
 <div class="tr g3"><div class="dn">Rebreathing</div><div class="d2">Baseline doesn't return to zero</div><div class="d2">Exhausted CO2 absorber, low flow, circuit leak</div></div>
 <div class="tr g3"><div class="dn">Sudden fall to near-zero</div><div class="d2">Abrupt loss of waveform</div><div class="d2">Esophageal intubation, disconnection, mainstem, or cardiac arrest</div></div>
@@ -734,7 +735,7 @@ niv:{label:"NIV / HFNC",icon:"&#x1F62E;&#x200D;&#x1F4A8;",subs:{
 <div class="cb">
 <div class="thr g2"><div>Trial</div><div>Finding</div></div>
 
-<div class="tr g2"><div class="dn">3CPO (Lancet 2008)</div><div class="d2">CPAP and BiPAP both relieved dyspnea/metabolic derangement faster than standard O2 in cardiogenic pulmonary edema; no mortality difference between the two &mdash; either is reasonable first-line</div></div>
+<div class="tr g2"><div class="dn">3CPO (NEJM 2008)</div><div class="d2">CPAP and BiPAP both relieved dyspnea/metabolic derangement faster than standard O2 in cardiogenic pulmonary edema; no mortality difference between the two &mdash; either is reasonable first-line</div></div>
 <div class="tr g2"><div class="dn">Brochard (NEJM 1995)</div><div class="d2">NIV in acute COPD exacerbation reduced intubation rate, LOS, and in-hospital mortality &mdash; foundational evidence for BiPAP as first-line in COPD with acidosis</div></div>
 <div class="tr g2"><div class="dn">FLORALI (NEJM 2015)</div><div class="d2">HFNC reduced 90-day mortality vs. standard O2 or NIV in acute hypoxemic respiratory failure, concentrated in P/F &le;200</div></div>
 <div class="tr g2"><div class="dn">ROX index (J Crit Care 2016)</div><div class="d2">(SpO2/FiO2) &divide; RR. &ge;4.88 at 2/6/12h predicts HFNC success; lower predicts impending failure</div></div>
@@ -916,7 +917,7 @@ function sub(sk,uk){
   const el=document.getElementById(`si-${sk}-${uk}`);
   if(el)el.classList.add('on');
   const s=D[sk].subs[uk],p=D[sk];
-  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}`;
+  document.getElementById('co').innerHTML=`<div class="shdr"><div><div class="stitle">${p.icon} ${s.label}</div><div class="smeta">${p.label}</div></div><div><div class="supd">Updated: ${s.updated}</div><div class="ssrc">${SRC}</div></div></div>${s.content()}${NOTICE}`;
   document.getElementById('co').scrollTop=0;
   if(window.innerWidth<=640)closeSb();
 }
