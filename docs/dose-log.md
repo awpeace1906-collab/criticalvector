@@ -33,7 +33,7 @@ Checked 2026-12-23. Not published on the site (`docs/` is excluded).
 | Anesthesia | Hydralazine, OB | Max 30 mg | 5–10, then 10; max 20 | ACOG-based algorithms |
 | Anesthesia | Nifedipine, OB | q30 min | 10, 20, 20 mg at 20 min | ACOG-based algorithms |
 | Anesthesia | Nicardipine, OB | 0.5–10 mg/hr | 5–15 mg/hr | Same guide's adult dose; not traced |
-| Anesthesia | Methylergonovine | q5–10 min ×2 | q2–4 hr | Matches OB guide; not traced |
+| Anesthesia | Methylergonovine (card Dec 23; PPH table Dec 24, missed in the first pass) | q5–10 min ×2 | q2–4 hr | Methergine injection label |
 | Anesthesia | Naloxone, pediatric overdose | 0.01 mg/kg | 0.1 mg/kg, max 2 mg | Not traced |
 | Anesthesia | Ketorolac, ≥65, <50 kg or renal | "Reduce 50%" | 15 mg q6h, max 60 mg/day | Not traced |
 | Anesthesia | Insulin in DKA | Routine bolus | Bolus only if IV access is delayed | ADA/EASD 2024 |
